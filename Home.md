@@ -48,21 +48,21 @@ This device is provided for evaluation and development purposes only. It is not 
 
 ## EVALUATION PLATFORM OVERVIEW
 
-_Figure 1. Overview of ADI VSM Watch Platform_
+_Figure 1. Overview of ADI VSM Watch Platform_  (to be added)
 
-_Figure 2. VSM Watch Expanded View_
+_Figure 2. VSM Watch Expanded View_  (to be added)
 
-_Figure 3. Connections and Buttons – Top of Watch_
+_Figure 3. Connections and Buttons – Top of Watch_  (to be added)
 
-_Figure 4. Connections and Buttons – Bottom of Watch_
+_Figure 4. Connections and Buttons – Bottom of Watch_  (to be added)
 
-_Figure 5. Connections and Buttons - Sides_
+_Figure 5. Connections and Buttons - Sides_  (to be added)
 
-_Figure 6. Charging Cradle_
+_Figure 6. Charging Cradle_  (to be added)
 
-_Figure 7: Firmware Debug Board_
+_Figure 7: Firmware Debug Board_  (to be added)
 
-_Figure 8. Simplified Electrical Block Diagram_ 
+_Figure 8. Simplified Electrical Block Diagram_   (to be added)
 
 ***
 
@@ -88,7 +88,7 @@ The evaluation platform kit contains the following items:
 * A USB Type A to micro-USB cable  
 * Firmware Debug Board
 
-_Figure 9. Box Contents_
+_Figure 9. Box Contents_  (to be added)
 
 The USB cable is used for the following purposes:  
 1. Recharge the battery via the charging cradle (connecting the watch to a PC or wall adaptor)  
@@ -109,33 +109,51 @@ The watch is IP68 rated. Despite this rating, please exercise caution if showeri
 
 The VSM Watch platform leverages an off-the-shelf Nordic BLE dongle for communicating wirelessly with a PC. The nRF52840 is available for purchase separately through multiple online vendors. Custom FW for this dongle can be found at https://www.nordicsemi.com/Software-and-tools/Development-Kits/nRF52840-Dongle  
 
-_Figure 10. BLE USB PC Dongle (nRF52840)_  
+_Figure 10. BLE USB PC Dongle (nRF52840)_  (to be added)
 
 **BUTTONS**  
 
 Two buttons are found on the side of the watch. An explanation of their uses is found in the tables below.  
 
-_Table 1. Button Descriptions_  
+_Table 1. Button Descriptions_  (to be added)
 
 _Table 2. Button Usage in Watch App_  
 
+|  Button Combination  |  Button Actions  |  Button Press Timings (sec)  |
+|  :-------------  |  :-------------  |  :-------------  |		
+|  Action button Short press	 |  select current page action  |  0.05  |
+|  Action button Short press	 |  navigate to next page  |  0.05  |
+|  Action button Long press	 |  back to previous page action  |  3  |
+|  Navigate button Long press  |  call soft reset of watch app  |  3  |
+|  Action + Navigate button Long press  |  enter Bootloader  |  3  |
+|  Navigate button Long press when Watch is powered down  |  Watch wakes up  |  1  |
+
 _Table 3. Button Usage in Bootloader_  
+
+|  Button Combination  |  Button Actions  |  Button Press Timings (sec)  |
+|  :-------------  |  :-------------  |  :-------------  |	
+|  Action button Short press  |  No action  |  -  |
+|  Navigate button Short press  |  No action  |  -  |
+|  Action button Long press  |  No action  |  -  |
+|  Navigate button Long press  |  Enter Watch app  |  7  |
+|  Action + Navigate button Long press  |  Enter Watch app  |  7  |
+|  Action button Short press  |  No action  |  -  |
 
 **DISPLAY INDICATORS**  
 
-_Starting Up_  
+_Starting Up_  (to be added)
 
-_Restart from any Page_  
+_Restart from any Page_  (to be added)
 
-_Main Page Interface_  
+_Main Page Interface_  (to be added)
 
-_Heart Rate Page_  
+_Heart Rate Page_  (to be added)
 
-_Waveform Page_  
+_Waveform Page_  (to be added)
 
-_Low Touch Page_  
+_Low Touch Page_  (to be added)
 
-_Setting Page_  
+_Setting Page_  (to be added)
 
 **SOFTWARE TOOLS**  
 
@@ -156,7 +174,26 @@ Details regarding the hardware implementation are found in Table 3 and Table 4.
 
 _Table 3. Electrical Connections to the ADPD4100 Inputs_  
 
+|  Input Pin  |  Description  |
+|  :-------------  |  :-------------  |
+|  IN-1  |  VEMD8080 Photodiode 1  |
+|  IN-2  |  VEMD8080 Photodiode 2  |
+|  IN-3  |  Temp Sensor  |
+|  IN-4  |  Temp Sensor  |
+|  IN-5  |  ECG / Bio-Z  |
+|  IN-6  |  ECG / Bio-Z  |
+|  IN-7  |  ECG / Bio-Z  |
+|  IN-8  |  ECG / Bio-Z  |	
+
 _Table 4. Electrical Connections to the ADPD4100 LED Current Sinks_  
+
+|  Current Sink  |  Color  |  Wavelength  |  No. of LEDs  |
+|  :-------------  |  :-------------  |  :-------------  |   :-------------  |
+|  LED1A  |  Green  |  530 nm  |  1  |
+|  LED2A  |  Infrared  |  850 nm  |  1  |
+|  LED3A  |  Red  |  660 nm  |  1  |
+|  LED4A  |  Blue  |  470 nm  |  1  |
+
 
 For more details on how to configure various slots of ADPD4100 and other configuration information check ADPD4100 datasheet from below link https://www.analog.com/media/en/technical-documentation/data-sheets/adpd4100-4101.pdf  
 
@@ -170,7 +207,7 @@ Check ADXL362 datasheet for more details on various configuration options availa
 
 The AD8233 is a 50 µA 2.0 mm × 1.7 mm WLCSP low noise single lead analog output biopotential front end.  
 
-_Integrated ECG Electrodes_  
+**_Integrated ECG Electrodes_**  
 
 The  AD8233 is connected to the electrodes hosted in the top and bottom surfaces of the watch. The two electrodes on the top of the watch are connected to IN− pin and RLD pin, while the two electrodes on the bottom of the watch are shorted together (temporarily while this measurement is active) and connected to the IN+ input.  
 The quality of the contact of the bottom electrodes has a dramatic effect on the output waveform. Dry, hairy skin poses a challenge for this measurement until moisture accumulates between the skin and the electrodes. This usually happens a few minutes after the user puts on the device. Accumulated moisture decreases the contact impedance and, therefore, the quality of the output waveform improves.  
@@ -178,9 +215,21 @@ The configuration of this signal chain is like an ambulatory ECG device (Holter 
 
 _Table 5. Electrical Specifications of the ECG Signal Chain_  
 
+|  Specification  |  Value (Typ)  |  Unit  |
+|  :-------------  |  :-------------  |  :-------------  |
+|  Passing Bandwidth  |  0.4 to 42  |  Hz  |
+|  High-Pass Filter  |  First Order  |  N/A  |
+|  Low-Pass Filter  |  Second order (quality factor = 0.671)  |  N/A  |
+|  AD8233 Gain  |  151  |  V/V  |
+|  ADC Resolution  |  16  |  bits  |
+|  Noise RTI  |  TBD  |  µV p-p  |
+|  Sampling Rate  |  50 to 1000  |  SPS  |  
+
+\*N/A means not applicable.  
 Check AD8233 datasheet for more details of the part https://www.analog.com/media/en/technical-documentation/data-sheets/ad8233.pdf  
 
-_External ECG Cables_  
+
+**_External ECG Cables_**  
 
 The charging cradle provides a secondary micro-USB connection to be used with external wired electrodes.  
 
@@ -193,12 +242,14 @@ _Table 7. Electrical Specifications of the AD5940_
 |  Specification  |  Value (Typ)  |  Unit  |
 |  :-------------  |  :-------------  |  :-------------  |
 |  Conductivity Range  |  0.2 to 20  |  µS (3%)  |
-|  Conductivity Range  |  0.2 to 20  |  µS (3%)  |
-|  Conductivity Range  |  0.2 to 20  |  µS (3%)  |
-|  Conductivity Range  |  0.2 to 20  |  µS (3%)  |
-|  Conductivity Range  |  0.2 to 20  |  µS (3%)  |
-|  Conductivity Range  |  0.2 to 20  |  µS (3%)  |
-|  Conductivity Range  |  0.2 to 20  |  µS (3%)  | 
+|  Accuracy at 0.2 µs  |  3  |  %  |
+|  Accuracy at 1 µs  |  0.8  |  %  |
+|  Accuracy at 10 µs  |  0.1  |  %  |
+|  Accuracy at 20 µs  |  3  |  %  |
+|  Resolution at 1 µs  |  1  |  nS  |
+|  Resolution at 10 µs  |  2  |  nS  |
+|  Excitation Frequency  |  100  |  Hz  |
+|  Sampling Rate  |  30  |  SPS  |
 
 
 check AD5940 data sheet for more details on configuration and usage of the part https://www.analog.com/media/en/technical-documentation/data-sheets/AD5940-5941.pdf  
