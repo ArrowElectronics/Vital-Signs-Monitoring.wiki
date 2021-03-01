@@ -125,9 +125,7 @@ _Table 3. Button Usage in Bootloader_
 
 _Starting Up_  
 
-
 _Restart from any Page_  
-
 
 _Main Page Interface_  
 
@@ -143,7 +141,63 @@ _Setting Page_
 
 For information on the VSM Watch Software, please refer to the VSM Watch Software User Guide.
 
+***
 
+## Vital Signs Monitored  
+
+To minimize the power line interference (50 Hz/60 Hz) and improve the quality of the output signal, it is recommended to use the BLE link.
+
+**PHOTOPLETHYSMOGRAPHY (PPG) - ADPD4100**  
+
+The ADPD4100 operates as a complete multimodal sensor front end, stimulating up to eight LEDs (four on the VSM Watch) and measuring the return signal on up to eight separate current inputs. Twelve time slots are available, enabling 12 separate measurements per sampling period.  
+The data output and functional configuration utilize an I2C interface on the ADPD4001 or a serial port interface (SPI) on the ADPD4000. The control circuitry includes flexible LED signaling and synchronous detection. The devices use a 1.8 V analog core and 1.8 V/3.3 V compatible digital input/output (I/O).  
+Refer to the ADPD4100 product page and data sheet for further details.  
+Details regarding the hardware implementation are found in Table 3 and Table 4.  
+
+_Table 3. Electrical Connections to the ADPD4100 Inputs_  
+
+_Table 4. Electrical Connections to the ADPD4100 LED Current Sinks_  
+
+For more details on how to configure various slots of ADPD4100 and other configuration information check ADPD4100 datasheet from below link https://www.analog.com/media/en/technical-documentation/data-sheets/adpd4100-4101.pdf  
+
+**MOTION AND ACTIVITY - ADXL362**  
+
+Motion is sensed by the ADXL362, an ultra-low power, 3-axis, ±2 g/±4 g/±8 g digital output high resolution (1 mg/LSB) accelerometer. Its power consumption is 1.8 µA at 100 samples per second (SPS) and 3.0 µA at 400 SPS, while its motion activated wake-up mode only requires 270 nA.  
+A pedometer algorithm is embedded for evaluation that can be enabled in Wavetool.  
+Check ADXL362 datasheet for more details on various configuration options available for this part https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL362.pdf
+
+**ELECTROCARDIOGRAPHY - AD8233**  
+
+The AD8233 is a 50 µA 2.0 mm × 1.7 mm WLCSP low noise single lead analog output biopotential front end.  
+
+_Integrated ECG Electrodes_  
+
+The  AD8233 is connected to the electrodes hosted in the top and bottom surfaces of the watch. The two electrodes on the top of the watch are connected to IN− pin and RLD pin, while the two electrodes on the bottom of the watch are shorted together (temporarily while this measurement is active) and connected to the IN+ input.  
+The quality of the contact of the bottom electrodes has a dramatic effect on the output waveform. Dry, hairy skin poses a challenge for this measurement until moisture accumulates between the skin and the electrodes. This usually happens a few minutes after the user puts on the device. Accumulated moisture decreases the contact impedance and, therefore, the quality of the output waveform improves.  
+The configuration of this signal chain is like an ambulatory ECG device (Holter monitor).
+
+_Table 5. Electrical Specifications of the ECG Signal Chain_  
+
+Check AD8233 datasheet for more details of the part https://www.analog.com/media/en/technical-documentation/data-sheets/ad8233.pdf  
+
+_External ECG Cables_  
+
+The charging cradle provides a secondary micro-USB connection to be used with external wired electrodes.  
+
+**BIO-IMPEDANCE – AD5940**  
+
+Impedance is measured using the AD5940 Impedance AFE. Proper electrical contact between these two electrodes and the skin is critical for accurate and reliable long-term measurement. Adequate tightness of the watch strap helps achieve a proper contact and wearing the watch beside (but not on top of) the lunar styloid process (the protruding wrist bone) also helps ensure a reliable and high-quality measurement.  
+Note that these two electrodes are also used by the ECG measurement, which temporarily shorts them together. Therefore, the impedance measurement is not valid while the ECG measurement is ongoing.  
+
+_Table 7. Electrical Specifications of the AD5940_  
+
+check AD5940 data sheet for more details on configuration and usage of the part https://www.analog.com/media/en/technical-documentation/data-sheets/AD5940-5941.pdf  
+
+**SKIN AND AMBIENT TEMPERATURE**  
+
+The skin temperature measurement is based on a thermistor (NTCG104EF104FTDSX). The thermistor used in the skin temperature measurement is thermally coupled to the bottom of the watch. This thermistor is connected to one of the analog inputs of the ADPD4100 and its performance is heavily dependent on the mechanical connection that is made to the body.  
+
+_Table 8. Electrical Specifications of the Signal Chain That Measures Skin Temperature_
 
 
 
