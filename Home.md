@@ -190,6 +190,16 @@ Impedance is measured using the AD5940 Impedance AFE. Proper electrical contact 
 Note that these two electrodes are also used by the ECG measurement, which temporarily shorts them together. Therefore, the impedance measurement is not valid while the ECG measurement is ongoing.  
 
 _Table 7. Electrical Specifications of the AD5940_  
+|  Specification  |  Value (Typ)  |  Unit  |
+|  :-------------  |  :-------------  |  :-------------  |
+|  Conductivity Range  |  0.2 to 20  |  µS (3%)  |
+|  Conductivity Range  |  0.2 to 20  |  µS (3%)  |
+|  Conductivity Range  |  0.2 to 20  |  µS (3%)  |
+|  Conductivity Range  |  0.2 to 20  |  µS (3%)  |
+|  Conductivity Range  |  0.2 to 20  |  µS (3%)  |
+|  Conductivity Range  |  0.2 to 20  |  µS (3%)  |
+|  Conductivity Range  |  0.2 to 20  |  µS (3%)  | 
+
 
 check AD5940 data sheet for more details on configuration and usage of the part https://www.analog.com/media/en/technical-documentation/data-sheets/AD5940-5941.pdf  
 
@@ -198,10 +208,10 @@ check AD5940 data sheet for more details on configuration and usage of the part 
 The skin temperature measurement is based on a thermistor (NTCG104EF104FTDSX). The thermistor used in the skin temperature measurement is thermally coupled to the bottom of the watch. This thermistor is connected to one of the analog inputs of the ADPD4100 and its performance is heavily dependent on the mechanical connection that is made to the body.  
 
 _Table 8. Electrical Specifications of the Signal Chain That Measures Skin Temperature_
-
-
-
-
+|  Specification  |  Value (Typ)  |
+|  :------------- |  :-------------|
+|  Temperature Range  |  −30°C to +50°C  |
+|  Resolution at 25°C  |  TBD  |  
 
 
 
