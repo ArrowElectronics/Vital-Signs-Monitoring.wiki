@@ -48,21 +48,21 @@ This device is provided for evaluation and development purposes only. It is not 
 
 ## EVALUATION PLATFORM OVERVIEW
 
-Figure 1. Overview of ADI VSM Watch Platform
+_Figure 1. Overview of ADI VSM Watch Platform_
 
-Figure 2. VSM Watch Expanded View
+_Figure 2. VSM Watch Expanded View_
 
-Figure 3. Connections and Buttons – Top of Watch
+_Figure 3. Connections and Buttons – Top of Watch_
 
-Figure 4. Connections and Buttons – Bottom of Watch
+_Figure 4. Connections and Buttons – Bottom of Watch_
 
-Figure 5. Connections and Buttons - Sides
+_Figure 5. Connections and Buttons - Sides_
 
-Figure 6. Charging Cradle
+_Figure 6. Charging Cradle_
 
-Figure 7: Firmware Debug Board
+_Figure 7: Firmware Debug Board_
 
-Figure 8. Simplified Electrical Block Diagram 
+_Figure 8. Simplified Electrical Block Diagram_ 
 
 ***
 
@@ -88,7 +88,7 @@ The evaluation platform kit contains the following items:
 * A USB Type A to micro-USB cable  
 * Firmware Debug Board
 
-Figure 9. Box Contents 
+_Figure 9. Box Contents_
 
 The USB cable is used for the following purposes:  
 1. Recharge the battery via the charging cradle (connecting the watch to a PC or wall adaptor)  
@@ -109,7 +109,44 @@ The watch is IP68 rated. Despite this rating, please exercise caution if showeri
 
 The VSM Watch platform leverages an off-the-shelf Nordic BLE dongle for communicating wirelessly with a PC. The nRF52840 is available for purchase separately through multiple online vendors. Custom FW for this dongle can be found at https://www.nordicsemi.com/Software-and-tools/Development-Kits/nRF52840-Dongle  
 
-Figure 10. BLE USB PC Dongle (nRF52840)  
+_Figure 10. BLE USB PC Dongle (nRF52840)_  
+
+**BUTTONS**  
+
+Two buttons are found on the side of the watch. An explanation of their uses is found in the tables below.  
+
+_Table 1. Button Descriptions_  
+
+_Table 2. Button Usage in Watch App_  
+
+_Table 3. Button Usage in Bootloader_  
+
+**DISPLAY INDICATORS**  
+
+_Starting Up_  
+
+
+_Restart from any Page_  
+
+
+_Main Page Interface_  
+
+_Heart Rate Page_  
+
+_Waveform Page_  
+
+_Low Touch Page_  
+
+_Setting Page_  
+
+**SOFTWARE TOOLS**  
+
+For information on the VSM Watch Software, please refer to the VSM Watch Software User Guide.
+
+
+
+
+
 
 
 
