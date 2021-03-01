@@ -265,6 +265,74 @@ _Table 8. Electrical Specifications of the Signal Chain That Measures Skin Tempe
 |  Resolution at 25°C  |  TBD  |  
 
 
+## USE CASES
+
+Basic modes of operation have been designed for the VSM Watch that are selectable by supplied Device Configuration Files:
+* High Performance PPG
+* Synchronized PGG with EDA
+* Synchronized PPG with ECG spot-check
+* High Performance ECG spot-check
+* Multi-wavelength PPG
+* Future Use Cases will continue to be developed
+
+These modes of operation are intended to demonstrate the different types of configurations that are possible with the VSM Watch but are not specific to an end-application. The high configurability of the VSM Watch allows for the possibility to program a configuration that cannot be supported by the existing hardware, software, and firmware.  Users can load these Use Cases as a known-good starting to point to explore measurements of interest before modifying the platform for their specific purpose.  
+
+Please refer to the Software User Guide for details on how to evaluate and modify these Use Cases in Wavetool.  
+
+_Table 9. Use Case Table_  
+|  Use Case  |  PPG  |  Motion  |  Impedance  |  ECG  |  Temp.  |
+|  :-------------  |  :-------------  |  :-------------  |  :-------------  |  :-------------  |  :-------------  |	
+|  Shipment Mode  |  Off  |  Off  |  Off  |  Off  |  Off  |  
+|  Hibernate  |  Off  |  Off  |  Off  |  Off  |  Off  |  
+|  PPG – High Performance (1 LED)  |  500 SPS  |  50 SPS  |  -  |  -  |  1 SPS  |
+|  ECG – High Performance  |  50 SPS  |  50 SPS  |  -  |  1000 SPS  |  1 SPS  |  
+|  PPG + Impedance (1 LED)  |  100 SPS   |  50 SPS  |  30 SPS  |  -  |  1 SPS  |
+|  PPG + ECG (1 LED)  |  100 SPS  |  50 SPS  |  -  |  250 SPS  |  1 SPS  |  
+|  PPG – All LEDs  |  100 SPS  |  50 SPS  |  -  |  -  |  1 SPS  |  
+
+All Use Cases are designed to allow for automatic logging to the onboard NAND Flash when the watch detects that it is being worn based on its capacitive sensor. Logging in progress indicator on the watch display (as shown in the figure below) is seen only when this feature is used to indicate active logging and percent of memory used.
+
+_Figure 11. Nand Flash logging indicator with memory used in percent_ (to be added)  
+
+_Table 10. Default ADPD4100 Configuration for each Use Case:_  
+
+|  Use Case  |  Sampling Rate  |  TIA Gain CH1/CH2  |  Pulse width  |  Slot/Wavelength  |  Number of Pulses  |
+|  :-------------  |  :-------------  |  :-------------  |  :-------------  |  :-------------  |  :-------------  |	
+|  PPG – High Performance (1 LED)  |  500 SPS  |  50/50  |  2  |  F/530  |  64  |
+|  ECG – High Performance  |  50 SPS  |  50/50  |  2  |  F/530  |  64  |  
+|  PPG + Impedance (1 LED)  |  100 SPS   |  50/50  |  2  |  F/530  |  64  |
+|  PPG + ECG (1 LED)  |  100 SPS  |  50/50  |  2  |  F/530  |  64  |  
+|  PPG – All LEDs  |  100 SPS  |  50/50  |  2  |  F/530, G/660, H/850, I/470  |  64  |  
+
+_Table 11. Default ADXL362 configuration for each Use Case:_  
+
+|  Use Case  |  Sampling Rate  |  Measurement Range  |  
+|  :-------------  |  :-------------  |  :-------------  |  	
+|  PPG – High Performance (1 LED)  |  50 SPS  |  8g  |  
+|  ECG – High Performance  |  50 SPS  |  8g  |   
+|  PPG + Impedance (1 LED)  |  50 SPS   |  8g  |  
+|  PPG + ECG (1 LED)  |  50 SPS  |  8g  |  
+|  PPG – All LEDs  |  50 SPS  |  8g  |  
+
+_Table 12. Default AD5940 Configuration for each Use Case:_  
+
+|  Use Case  |  Sampling Rate  |  TIA Gain  |  
+|  :-------------  |  :-------------  |  :-------------  |  	
+|  PPG – High Performance (1 LED)  |  NA  |  -  |  
+|  ECG – High Performance  |  1000 SPS  |  -  |   
+|  PPG + Impedance (1 LED)  |  30 SPS   |  -  |  
+|  PPG + ECG (1 LED)  |  250 SPS  |  -  |  
+|  PPG – All LEDs  |  NA  |  -  |  
+
+_Table 13. Default AD8233 Configuration for each Use Case:_  
+
+|  Use Case  |  AC/DC coupling  |  FR mode  |  Gain  |  
+|  :-------------  |  :-------------  |  :-------------  |  :-------------  |  	
+|  PPG – High Performance (1 LED)  |  NA  |  NA  |  NA  |  
+|  ECG – High Performance  |  DC Coupling  |  On  |  150k  |     
+|  PPG + Impedance (1 LED)  |  NA  |  NA  |  NA  |  
+|  PPG + ECG (1 LED)  |  DC Coupling  |  On  |  150k  |
+|  PPG – All LEDs  |  NA  |  NA  |  NA  |  
 
 
 
