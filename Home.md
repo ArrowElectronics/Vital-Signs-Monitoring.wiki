@@ -58,6 +58,8 @@ This device is provided for evaluation and development purposes only. It is not 
   [7. BATTERY LIFE AND MEMORY FOOTPRINT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#battery-life-and-memory-footprint)  
   [8. FCC COMPLIANCE STATEMENT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#fcc-compliance-statement)  
 
+***
+
 ## EVALUATION PLATFORM OVERVIEW
 
 _Figure 1. Overview of ADI VSM Watch Platform_  (to be added)
