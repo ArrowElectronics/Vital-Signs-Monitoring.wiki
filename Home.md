@@ -1,6 +1,7 @@
 
+
 ***
-# Vital Signs Monitoring (VSM) Watch
+# VITAL SIGNS MONITORIGN (VSM) WATCH
 ***
 
 **FEATURES**
@@ -45,6 +46,17 @@ This device design is being provided as-is without any express or implied repres
 This device is provided for evaluation and development purposes only. It is not intended for use as, or as part of, a product. Any use of the device in such applications is at your own risk and you shall fully indemnify Analog Devices, its subsidiaries, employees, directors, officers, servants and agents for all liability and expenses arising from such unauthorized usage. You are solely responsible for compliance with all legal and regulatory requirements connected to such use.  
 
 ***
+
+### _TABLE OF CONTENTS_  
+  
+[1. VITAL SIGNS MONITORING (VSM) WATCH](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#vital-signs-monitoring-vsm-watch)  
+[2. EVALUATION PLATFORM OVERVIEW](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#evaluation-platform-overview)  
+[3. EVALUATION PLATFORM](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#evaluation-platform)  
+[4. VITAL SIGNS MONITORED](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#vital-signs-monitored)  
+[5. USE CASES](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#use-cases)
+[6. EMBEDDED ALGORITHMS FOR EVALUATION](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#embedded-algorithms-for-evaluation)
+[7. BATTERY LIFE AND MEMORY FOOTPRINT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#battery-life-and-memory-footprint)
+[8. FCC COMPLIANCE STATEMENT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#fcc-compliance-statement)
 
 ## EVALUATION PLATFORM OVERVIEW
 
@@ -161,7 +173,7 @@ For information on the VSM Watch Software, please refer to the VSM Watch Softwar
 
 ***
 
-## Vital Signs Monitored  
+## VITAL SIGNS MONITORED  
 
 To minimize the power line interference (50 Hz/60 Hz) and improve the quality of the output signal, it is recommended to use the BLE link.
 
