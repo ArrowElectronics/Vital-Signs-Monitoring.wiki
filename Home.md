@@ -47,16 +47,16 @@ This device is provided for evaluation and development purposes only. It is not 
 
 ***
 
-### _TABLE OF CONTENTS_  
+## TABLE OF CONTENTS  
   
-[1. VITAL SIGNS MONITORING (VSM) WATCH](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#vital-signs-monitoring-vsm-watch)  
-[2. EVALUATION PLATFORM OVERVIEW](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#evaluation-platform-overview)  
-[3. EVALUATION PLATFORM](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#evaluation-platform)  
-[4. VITAL SIGNS MONITORED](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#vital-signs-monitored)  
-[5. USE CASES](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#use-cases)
-[6. EMBEDDED ALGORITHMS FOR EVALUATION](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#embedded-algorithms-for-evaluation)
-[7. BATTERY LIFE AND MEMORY FOOTPRINT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#battery-life-and-memory-footprint)
-[8. FCC COMPLIANCE STATEMENT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#fcc-compliance-statement)
+  [1. VITAL SIGNS MONITORING (VSM) WATCH](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#vital-signs-monitoring-vsm-watch)  
+  [2. EVALUATION PLATFORM OVERVIEW](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#evaluation-platform-overview)  
+  [3. EVALUATION PLATFORM](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#evaluation-platform)  
+  [4. VITAL SIGNS MONITORED](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#vital-signs-monitored)  
+  [5. USE CASES](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#use-cases)  
+  [6. EMBEDDED ALGORITHMS FOR EVALUATION](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#embedded-algorithms-for-evaluation)  
+  [7. BATTERY LIFE AND MEMORY FOOTPRINT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#battery-life-and-memory-footprint)  
+  [8. FCC COMPLIANCE STATEMENT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#fcc-compliance-statement)  
 
 ## EVALUATION PLATFORM OVERVIEW
 
@@ -432,6 +432,11 @@ If this equipment does cause harmful interference to radio or television recepti
 
 
 ***
+
+  
+[Return - Table of Contents](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#table-of-contents)  
+[Return - Top of Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki)  
+
 
 
 
