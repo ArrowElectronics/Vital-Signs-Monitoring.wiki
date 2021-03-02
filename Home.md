@@ -264,6 +264,7 @@ _Table 8. Electrical Specifications of the Signal Chain That Measures Skin Tempe
 |  Temperature Range  |  −30°C to +50°C  |
 |  Resolution at 25°C  |  TBD  |  
 
+***
 
 ## USE CASES
 
@@ -334,8 +335,31 @@ _Table 13. Default AD8233 Configuration for each Use Case:_
 |  PPG + ECG (1 LED)  |  DC Coupling  |  On  |  150k  |
 |  PPG – All LEDs  |  NA  |  NA  |  NA  |  
 
+***
 
+## EMBEDDED ALGORITHMS FOR EVALUATION  
 
+Basic algorithms are included with the VSM Watch to demonstrate this type of functionality. More advanced algorithms with specific device configurations are provided here.  
+  
+**PEDOMETER**  
 
+A pedometer algorithm takes raw data from the 3-axis accelerometer and outputs the steps taken.  
+  
+
+**AUTOMATIC GAIN CONTROL**  
+
+The digitized output of the ADPD4100 is fed to this algorithm to ensure that the LED current and AFE gain is configured appropriately to maximize the usefulness of the Optical Signal. The default target is 70% of the allowable range for each LED (independently determined). This Gain Control is not optimized to achieve an ideal performance versus power. Further improvements can be made based on the end application’s requirements to achieve a better battery life.  
+
+**HEART RATE MONITORING**  
+
+This algorithm measures heart rate using PPG/ADPD signal while removing the motion-based interference. It operates on a single channel PPG/ADPD signal, together with 3-axis accelerometer data to produce the heart rate. The algorithm is provided as a pre-built Cortex-M4 library along with header file. It is designed to work with PPG and accelerometer data at 50Hz.  
+
+**SIGNAL QUALITY INDEX**  
+
+PPG signals collected via wearable devices are prone to noise sources and other artefacts that negatively impact the measurement accuracy of the sensor. The Signal Quality Index (SQI) algorithm gives a score (index) for each time window/segment of PPG data in order to determine if it is of a sufficiently high quality to be useful for other vital sign extraction or clinical diagnostic algorithms estimate of the heart rate. The SQI feature is supported for PPG signal frequencies ranging from 25-100Hz. The SQI score is a floating-point value between 0(poor signal quality) and 1(excellent quality). The Wavetool has option to display the SQI in all use-case views. The SQI can be calculated on any of the Green, Red, IR or Blue LEDs present on watch.  
+
+**ECG HEART RATE MONITORING**  
+
+This algorithm measures heart rate from the ECG signal by detecting the QRS peak of the ECG signal. The algorithm is provided as a pre-built Cortex-M4 library along with header file. It is designed to work with ECG signal with ODR up to 200Hz. 
 
 
