@@ -1,11 +1,11 @@
 
 
 ***
-# VITAL SIGNS MONITORIGN (VSM) WATCH
+# VITAL SIGNS MONITORING (VSM) WATCH
 ***
 
 **FEATURES**
-* Vital signs monitoring platform
+* Vital signs monitoring platform.
 * Wearable battery powered platform
 * Real-time live data view
 * Data storage to flash memory for offline analyses
@@ -33,12 +33,12 @@
 **GENERAL DESCRIPTION**  
 
 The vital signs monitoring (VSM) watch, EVAL-HCRWATCH4Z, is a modular development, demonstration, and data collection platform for high performance vital signs monitoring applications based on Analog Devices, Inc. analog front ends and sensors.
-It is a wearable, battery-powered device which enables the continuous monitoring and on-demand spot check measurement of photople¬thysmography (PPG), electrodermal activity (EDA, bioimpedance-based), skin temperature, electrocardiography (ECG, biopotential based), and motion/activity (based on a 3 axis accelerometer).
+It is a wearable, battery-powered device which enables the continuous monitoring and on-demand spot check measurement of photoplethysmography (PPG), electrodermal activity (EDA, bioimpedance-based), skin temperature, electrocardiography (ECG, biopotential based), and motion/activity (based on a 3-axis accelerometer).
 It allows for synchronized, multiparameter data storage on internal memory for later data retrieval and offline analysis and/or live monitoring on a PC (Windows® OS) or Android or iOS-based device.  
 
 **PREPARING THE VSM WATCH**  
 
-Before using the VSM Watch, proper preparations must be made. Ensure the battery of the watch is charged and the WaveTool program for PC is successfully installed. See the Powering Up the System for the First Time sections for installation instructions. The watch firmware must be upgraded using the VSM WaveTool.  
+Before using the VSM Watch, proper preparations must be made. Ensure the battery of the watch is charged and the WaveTool program for PC is successfully installed. See the Powering Up the System for the First-Time sections for installation instructions. The watch firmware must be upgraded using the VSM WaveTool.  
 
 **CONDITIONS REGARDING THE USE OF THIS PRODUCT IN HEALTHCARE APPLICATIONS**  
 
@@ -86,15 +86,15 @@ _Figure 8. Simplified Electrical Block Diagram_   (to be added)
 
 The VSM Watch is a modular development, demonstration, and data collection platform for high performance vital signs monitoring applications based on Analog Devices analog front ends and sensors.  
 The platform optimized electrical and mechanical design hosts all the required circuits to sense, condition, digitize, process, store, and wirelessly transmit real-time, vital sign related data. This platform does the following:  
-* Minimizes the risks associated with a new electronic design  
-* Minimizes the time to market for a new final product  
-* Facilitates the evaluation of a wide range of Analog Devices solutions in a single battery-powered wearable ecosystem  
-* Highlights and addresses the challenges associated with a wearable device  
-* Allows the developer to focus on other added value tasks such as algorithm development and the overall firmware for engineering and scientific research and validation
+* Minimizes the risks associated with a new electronic design.  
+* Minimizes the time to market for a new final product.  
+* Facilitates the evaluation of a wide range of Analog Devices solutions in a single battery-powered wearable ecosystem.  
+* Highlights and addresses the challenges associated with a wearable device.  
+* Allows the developer to focus on other added value tasks such as algorithm development and the overall firmware for engineering and scientific research and validation.
 
 This platform is NOT intended to do the following:  
 * Act as the final product for a specific application  
-* Demonstrate an application specific optimized design. Trade-offs have been made to allow platform flexibility
+* Demonstrate an application specific optimized design. Trade-offs have been made to allow platform flexibility.
 
 The evaluation platform kit contains the following items:  
 * The VSM platform (the watch)  
@@ -107,7 +107,7 @@ _Figure 9. Box Contents_  (to be added)
 The USB cable is used for the following purposes:  
 1. Recharge the battery via the charging cradle (connecting the watch to a PC or wall adaptor)  
 2. Upgrade the platform firmware (using the software tools provided and as explained in the Firmware Upgrade section)  
-3. Download data stored in the internal flash memory for offline data analyses or other purposes
+3. Download data stored in the internal flash memory for offline data analyses or other purposes.
 Only use the watch with the USB cable provided.  
 
 **POWERING UP THE SYSTEM FOR THE FIRST TIME**  
@@ -121,7 +121,7 @@ The watch is IP68 rated. Despite this rating, please exercise caution if showeri
 
 **BLUETOOTH USB PC DONGLE (NRF52840)**  
 
-The VSM Watch platform leverages an off-the-shelf Nordic BLE dongle for communicating wirelessly with a PC. The nRF52840 is available for purchase separately through multiple online vendors. Custom FW for this dongle can be found at https://www.nordicsemi.com/Software-and-tools/Development-Kits/nRF52840-Dongle  
+The VSM Watch platform leverages an off-the-shelf Nordic BLE dongle for communicating wirelessly with a PC. The nRF52840 is available for purchase separately through multiple online vendors. Custom FW for this dongle can be found at https://www.nordicsemi.com/Software-and-tools/Development-Kits/nRF52840-Dongle.  
 
 _Figure 10. BLE USB PC Dongle (nRF52840)_  (to be added)
 
@@ -215,7 +215,7 @@ For more details on how to configure various slots of ADPD4100 and other configu
 
 Motion is sensed by the ADXL362, an ultra-low power, 3-axis, ±2 g/±4 g/±8 g digital output high resolution (1 mg/LSB) accelerometer. Its power consumption is 1.8 µA at 100 samples per second (SPS) and 3.0 µA at 400 SPS, while its motion activated wake-up mode only requires 270 nA.  
 A pedometer algorithm is embedded for evaluation that can be enabled in Wavetool.  
-Check ADXL362 datasheet for more details on various configuration options available for this part https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL362.pdf
+Check ADXL362 datasheet for more details on various configuration options available for this part https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL362.pdf.
 
 **ELECTROCARDIOGRAPHY - AD8233**  
 
@@ -223,13 +223,13 @@ The AD8233 is a 50 µA 2.0 mm × 1.7 mm WLCSP low noise single lead analog outpu
 
 **_Integrated ECG Electrodes_**  
 
-The  AD8233 is connected to the electrodes hosted in the top and bottom surfaces of the watch. The two electrodes on the top of the watch are connected to IN− pin and RLD pin, while the two electrodes on the bottom of the watch are shorted together (temporarily while this measurement is active) and connected to the IN+ input.  
+The AD8233 is connected to the electrodes hosted in the top and bottom surfaces of the watch. The two electrodes on the top of the watch are connected to IN− pin and RLD pin, while the two electrodes on the bottom of the watch are shorted together (temporarily while this measurement is active) and connected to the IN+ input.  
 The quality of the contact of the bottom electrodes has a dramatic effect on the output waveform. Dry, hairy skin poses a challenge for this measurement until moisture accumulates between the skin and the electrodes. This usually happens a few minutes after the user puts on the device. Accumulated moisture decreases the contact impedance and, therefore, the quality of the output waveform improves.  
 The configuration of this signal chain is like an ambulatory ECG device (Holter monitor).
 
 _Table 5. Electrical Specifications of the ECG Signal Chain_  
 
-|  Specification  |  Value (Typ)  |  Unit  |
+|  Specification  |  Value (Type)  |  Unit  |
 |  :-------------  |  :-------------  |  :-------------  |
 |  Passing Bandwidth  |  0.4 to 42  |  Hz  |
 |  High-Pass Filter  |  First Order  |  N/A  |
@@ -240,7 +240,7 @@ _Table 5. Electrical Specifications of the ECG Signal Chain_
 |  Sampling Rate  |  50 to 1000  |  SPS  |  
 
 \*N/A means not applicable.  
-Check AD8233 datasheet for more details of the part https://www.analog.com/media/en/technical-documentation/data-sheets/ad8233.pdf  
+Check AD8233 datasheet for more details of the part https://www.analog.com/media/en/technical-documentation/data-sheets/ad8233.pdf.  
 
 
 **_External ECG Cables_**  
@@ -253,7 +253,7 @@ Impedance is measured using the AD5940 Impedance AFE. Proper electrical contact 
 Note that these two electrodes are also used by the ECG measurement, which temporarily shorts them together. Therefore, the impedance measurement is not valid while the ECG measurement is ongoing.  
 
 _Table 7. Electrical Specifications of the AD5940_  
-|  Specification  |  Value (Typ)  |  Unit  |
+|  Specification  |  Value (Type)  |  Unit  |
 |  :-------------  |  :-------------  |  :-------------  |
 |  Conductivity Range  |  0.2 to 20  |  µS (3%)  |
 |  Accuracy at 0.2 µs  |  3  |  %  |
@@ -266,14 +266,14 @@ _Table 7. Electrical Specifications of the AD5940_
 |  Sampling Rate  |  30  |  SPS  |
 
 
-check AD5940 data sheet for more details on configuration and usage of the part https://www.analog.com/media/en/technical-documentation/data-sheets/AD5940-5941.pdf  
+check AD5940 data sheet for more details on configuration and usage of the part https://www.analog.com/media/en/technical-documentation/data-sheets/AD5940-5941.pdf.  
 
 **SKIN AND AMBIENT TEMPERATURE**  
 
 The skin temperature measurement is based on a thermistor (NTCG104EF104FTDSX). The thermistor used in the skin temperature measurement is thermally coupled to the bottom of the watch. This thermistor is connected to one of the analog inputs of the ADPD4100 and its performance is heavily dependent on the mechanical connection that is made to the body.  
 
 _Table 8. Electrical Specifications of the Signal Chain That Measures Skin Temperature_
-|  Specification  |  Value (Typ)  |
+|  Specification  |  Value (Type)  |
 |  :------------- |  :-------------|
 |  Temperature Range  |  −30°C to +50°C  |
 |  Resolution at 25°C  |  TBD  |  
@@ -288,7 +288,7 @@ Basic modes of operation have been designed for the VSM Watch that are selectabl
 * Synchronized PPG with ECG spot-check
 * High Performance ECG spot-check
 * Multi-wavelength PPG
-* Future Use Cases will continue to be developed
+* Future Use Cases will continue to be developed.
 
 These modes of operation are intended to demonstrate the different types of configurations that are possible with the VSM Watch but are not specific to an end-application. The high configurability of the VSM Watch allows for the possibility to program a configuration that cannot be supported by the existing hardware, software, and firmware.  Users can load these Use Cases as a known-good starting to point to explore measurements of interest before modifying the platform for their specific purpose.  
 
@@ -370,7 +370,7 @@ This algorithm measures heart rate using PPG/ADPD signal while removing the moti
 
 **SIGNAL QUALITY INDEX**  
 
-PPG signals collected via wearable devices are prone to noise sources and other artefacts that negatively impact the measurement accuracy of the sensor. The Signal Quality Index (SQI) algorithm gives a score (index) for each time window/segment of PPG data in order to determine if it is of a sufficiently high quality to be useful for other vital sign extraction or clinical diagnostic algorithms estimate of the heart rate. The SQI feature is supported for PPG signal frequencies ranging from 25-100Hz. The SQI score is a floating-point value between 0(poor signal quality) and 1(excellent quality). The Wavetool has option to display the SQI in all use-case views. The SQI can be calculated on any of the Green, Red, IR or Blue LEDs present on watch.  
+PPG signals collected via wearable devices are prone to noise sources and other artefacts that negatively impact the measurement accuracy of the sensor. The Signal Quality Index (SQI) algorithm gives a score (index) for each time window/segment of PPG data to determine if it is of a sufficiently high quality to be useful for other vital sign extraction or clinical diagnostic algorithms estimate of the heart rate. The SQI feature is supported for PPG signal frequencies ranging from 25-100Hz. The SQI score is a floating-point value between 0(poor signal quality) and 1(excellent quality). The Wavetool has option to display the SQI in all use-case views. The SQI can be calculated on any of the Green, Red, IR or Blue LEDs present on watch.  
 
 **ECG HEART RATE MONITORING**  
 
@@ -398,7 +398,7 @@ _Table 10. System Battery Life for Several Use Cases_
   
 The VSM watch is powered by a rechargeable 200 mAh battery.  
 
-Note :  All the default use cases are designed to maximize the performance. By modifying various parameters of the AFEs one can achieve longer battery duration. For instance in ADPD4100, the default gain in AGC algorithm is set to 25K, so as to get best PPG performance with various skin tones.  Setting the gain to 100k/200k and lowering current value will result in significant improvement in battery duration for continuous usage.  
+Note:  All the default use cases are designed to maximize the performance. By modifying various parameters of the AFEs one can achieve longer battery duration. For instance, in ADPD4100, the default gain in AGC algorithm is set to 25K, to get best PPG performance with various skin tones.  Setting the gain to 100k/200k and lowering current value will result in significant improvement in battery duration for continuous usage.  
 
 **MEMORY FOOTPRINT**  
 
