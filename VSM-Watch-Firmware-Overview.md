@@ -50,10 +50,48 @@
 ***
 
 ## 1. INTRODUCTION  
+ADI VSM watch is a product designed to showcase the capabilities of the sensors for measuring the vital signs monitoring.  
+
 - **Purpose**  
+    This is a live document is to give an insight into the firmware configurations and settings of the ADI Watch.  
+
 - **Scope**  
+    The different sections covered in this document are:  
+    - Overview of VSM watch  
+    - Configurations and Settings  
+    - Wavetool Usage  
+    - FAQs  
+
 - **References**  
-- **Acronyms**  
+
+| **Section** | **Document Name** |
+| :--- | :--- |
+| BLE NUS | NordicNUS |
+
+- **Acronyms**   
+
+| **Short Name** | **Abbreviations** |
+| :--- | :--- |
+| ADI	| Analog Devices Inc |  
+| API	| Application Processing Interface |  
+| BLE	| Blue Tooth Low Energy |  
+| BSP 	| Board Support Package |  
+| DFU	| Device Firmware Upgrade |  
+| DCB	| Device Configuration Block |  
+| DCFG	| Device Configuration |  
+| ECG	| ElectroCardioGram |  
+| EDA	| Electro Dermal Activity |  
+| FW	| Firmware |  
+| LCD	| Liquid Crystal Display |  
+| LCFG	| Library Configuration |  
+| M2M2	| Machine to Machine Version2 |  
+| NUS	| Nordic UART Service |  
+| OTA	| Over The Air |  
+| PPG	| Photo Plethysmography |  
+| USB	| Universal Synchronous Bus |  
+| UX	| User Experience |  
+| WT	| Wavetool |  
+
 
 ***
 
