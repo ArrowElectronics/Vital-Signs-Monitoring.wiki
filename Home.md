@@ -143,7 +143,8 @@ _Figure 10. BLE USB PC Dongle (nRF52840)_
 
 Two buttons are found on the side of the watch. An explanation of their uses is found in the tables below.  
 
-_Table 1. Button Descriptions_  (to be added)
+![Table 1. Button Descriptions](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Table1ButtonDescriptions.PNG)  
+_Table 1. Button Descriptions_    
 
 _Table 2. Button Usage in Watch App_  
 
@@ -169,19 +170,27 @@ _Table 3. Button Usage in Bootloader_
 
 **DISPLAY INDICATORS**  
 
-_Starting Up_  (to be added)
+![Starting Up](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W1StartingUp.png)    
+_Starting Up_    
 
-_Restart from any Page_  (to be added)
+![Restart from any Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W2RestartfromAnyPage.png)    
+_Restart from any Page_     
 
-_Main Page Interface_  (to be added)
+![Main Page Interface](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W3MainPageInterface.png)    
+_Main Page Interface_     
 
-_Heart Rate Page_  (to be added)
+![Heart Rate Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W4HeartRatePage.png)     
+_Heart Rate Page_      
 
-_Waveform Page_  (to be added)
+![Waveform Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W5WaveformPage.png)    
+_Waveform Page_     
 
-_Low Touch Page_  (to be added)
+![Low Touch Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W6LowTouchPage.png)     
+_Low Touch Page_    
 
-_Setting Page_  (to be added)
+![Settings Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W7SettingsPage.png)    
+_Settings Page_    
+
 
 **SOFTWARE TOOLS**  
 
