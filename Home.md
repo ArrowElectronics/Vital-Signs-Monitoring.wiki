@@ -62,21 +62,30 @@ This device is provided for evaluation and development purposes only. It is not 
 
 ## EVALUATION PLATFORM OVERVIEW
 
-_Figure 1. Overview of ADI VSM Watch Platform_  (to be added)
+![Figure 1. Overview of ADI VSM Watch Platform](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure1.OverviewofADIVSMWatchPlatform.png)    
+_Figure 1. Overview of ADI VSM Watch Platform_    
 
-_Figure 2. VSM Watch Expanded View_  (to be added)
+![Figure 2. VSM Watch Expanded View](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure2.VSMWatchExpandedView.png)    
+_Figure 2. VSM Watch Expanded View_    
 
-_Figure 3. Connections and Buttons – Top of Watch_  (to be added)
+![Figure 3. Connections and Buttons – Top of Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure3.ConnectionsandButtons%E2%80%93TopofWatch.png)    
+_Figure 3. Connections and Buttons – Top of Watch_    
 
-_Figure 4. Connections and Buttons – Bottom of Watch_  (to be added)
+![Figure 4. Connections and Buttons – Bottom of Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure4.ConnectionsandButtons%E2%80%93BottomofWatch.png)    
+_Figure 4. Connections and Buttons – Bottom of Watch_    
 
-_Figure 5. Connections and Buttons - Sides_  (to be added)
+![Figure 5. Connections and Buttons - Sides](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure5.ConnectionsandButtons-Sides.png)    
+_Figure 5. Connections and Buttons - Sides_    
 
-_Figure 6. Charging Cradle_  (to be added)
+![Figure 6. Charging Cradle](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure6.ChargingCradle.png)    
+_Figure 6. Charging Cradle_     
 
-_Figure 7: Firmware Debug Board_  (to be added)
+![Figure 7: Firmware Debug Board](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure7.FirmwareDebugBoard.png)    
+_Figure 7: Firmware Debug Board_    
 
-_Figure 8. Simplified Electrical Block Diagram_   (to be added)
+![Figure 8. Simplified Electrical Block Diagram ](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure8.SimplifiedElectricalBlockDiagram.png)     
+_Figure 8. Simplified Electrical Block Diagram_     
+
 
 ***
 
@@ -102,7 +111,10 @@ The evaluation platform kit contains the following items:
 * A USB Type A to micro-USB cable  
 * Firmware Debug Board
 
-_Figure 9. Box Contents_  (to be added)
+
+![Figure 9. Box Contents ](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure9.BoxContents.png)    
+_Figure 9. Box Contents_      
+
 
 The USB cable is used for the following purposes:  
 1. Recharge the battery via the charging cradle (connecting the watch to a PC or wall adaptor)  
@@ -123,7 +135,9 @@ The watch is IP68 rated. Despite this rating, please exercise caution if showeri
 
 The VSM Watch platform leverages an off-the-shelf Nordic BLE dongle for communicating wirelessly with a PC. The nRF52840 is available for purchase separately through multiple online vendors. Custom FW for this dongle can be found at https://www.nordicsemi.com/Software-and-tools/Development-Kits/nRF52840-Dongle.  
 
-_Figure 10. BLE USB PC Dongle (nRF52840)_  (to be added)
+![Figure 10. BLE USB PC Dongle (nRF52840)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure10.BLEUSBPCDongle(nRF52840).jpg)    
+_Figure 10. BLE USB PC Dongle (nRF52840)_     
+
 
 **BUTTONS**  
 
