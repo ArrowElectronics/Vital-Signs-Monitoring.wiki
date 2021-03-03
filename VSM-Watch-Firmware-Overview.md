@@ -97,19 +97,156 @@ ADI VSM watch is a product designed to showcase the capabilities of the sensors 
 
 ## 2. OVERVIEW OF VSM WATCH  
 
-- **Functional Roles of Watch**  
-- **Firmware Architecture**  
-    1. Firmware Development  
-    2. Memory Layout  
-    3. Bootloader	  
-    4. Watch Application	  
-    5. M2M2 Protocol in VSM Watch	  
-        - M2M2 Message Passing – Header Structure	  
-        - M2M2 Message Passing Implementation	  
-    6. BLE Protocol in VSM Watch	  
-    7. Timestamps	  
-    8. Watch UX	  
-    9. Lightweight File System (LFS)	      
+
+### **Functional Roles of Watch**  
+
+_Figure 1 illustrates the main functional roles of the watch._ (to be added)
+
+_Figure 1: Functional roles of the watch_
+
+### **Firmware Architecture**  
+
+**1. Firmware Development**  
+_**nRF5_SDK_15.2.0**_ and _**FreeRTOS V10.0.0**_ source code is being used for the firmware development.  
+**_"SEGGER Embedded Studio for ARM Release 4.12 Build 2018112601.37855 Windows x64"_** is used for developing the Watch application binary.  
+
+For developer testing of the commands provided to the tools from the Watch, a command line interface using **_Python 2.7_** version is used. (the 32-bit is tested, 64-bit version might have some dependency problems so it is highly recommended to use 32-bit version)  
+The Watch Firmware is comprised of the bootloader, watch application and BLE Softdevice.  
+
+
+**2. Memory Layout**  
+
+_Figure 2: NOR Flash Memory Layout_ (to be added)   
+ 
+The internal NOR Flash of the nRF52840 is divided as shown in Figure 2 to host the Bootloader, Watch application and the SoftDevice for BLE protocol stack.  
+
+**3. Bootloader**	  
+
+The bootloader starts the Watch application that is located at a specific place in memory and initializes the device before the application is started. The most important feature provided by the bootloader module is the Device Firmware Update (DFU) functionality. Major features of DFU are:  
+- Updating the application, SoftDevice and bootloader  
+- Updates from authenticated source (signed updates)  
+- Various transports: (BLE, USBD)  
+
+
+**4. Watch Application**	  
+
+The Watch application is developed using the nRF52 SDK framework, having FreeRTOS and using the Softdevice BLE stack. The watch firmware architecture is shown in Figure 3.   
+
+_Figure 3: Firmware architecture_ (to be added)  
+
+The watch application is based on FreeRTOS operating system with BSP and libraries provided by nRF SDK 15.2.0 version. The nRF52840 ARM Cortex M4 core interacts with the sensors, external NAND Flash and has BLE & USB interfaces for data communication with the PC and mobile applications. The watch application comprises of system, biomedical and raw sensor applications. It has a lightweight filesystem (LFS) to manage the log file collection to the NAND Flash. The watch has the option to store application specific Device Configuration Block (DCB) within internal NOR Flash of nRF52840.   
+
+The interaction of the Watch application internals with the external Tools is as shown in Figure 4.   
+
+The Watch interacts with ADI’s evaluation tool “Application Wave Tool” which supports connecting the Watch to the tool either via USB or BLE. The Watch can also be evaluated using iOS application provided by ADI. The CLI utility is used by the developers for developer level testing of the Watch. Using the external tools, the supported applications may be started to view the graphs or log collection maybe started/stopped/retrieved.    
+
+_Figure 4: Tools and SW Interaction_ (to be added)
+
+Watch application firmware uses FreeRTOS Framework with ADXL, ADPD4x00, PPG, ECG, EDA, BCM, USBD CDC ACM, BLE and Post Office as FreeRTOS tasks. Post Office task is a routing task, which routes the M2M2 packets coming from external tools correctly to the intended internal task. The external M2M2 packets are handled by the USB or BLE Tasks according to the medium used for communication.  
+
+
+**5. M2M2 Protocol in VSM Watch**	  
+
+M2M2 stands for Machine to Machine Messaging Version2. This is a protocol from ADI designed to enable embedded systems to use the “micro-kernel” and “micro-services” system design architectures with minimal overhead and footprint. With this the system is broken up into well-defined applications, which are designed and implemented to be completely independent of each other.   
+
+Applications interact by passing messages:      
+1. Point-to-point messages   
+2. Publish-subscribe messages  
+&nbsp;  
+
+
+
+- **M2M2 Message Passing – Header Structure**	  
+M2M2 protocol uses an 8-byte UDP-style header (does NOT use a UDP stack). This has a variable length data field and the applications define their own payloads.  
+
+_Figure 5: M2M2 header structure_ (to be added)
+
+All applications have an M2M2 address and packets are dynamically routed between applications - and across machines - based on addresses. Each application stream also has an address.  
+
+- **M2M2 Message Passing Implementation**	
+
+    M2M2 provides two entities used to perform message passing.  
+1. Post Office - Provides message routing within a processor
+    - Messages are routed directly from one application to another   
+    - The message itself is not copied, a pointer is passed instead  
+    _Figure 6: Point to point M2M2 Messaging using Post Office_ (to be added)   
+2.	Mailbox - Provides many-to-many publish-subscribe messaging  
+    - Messages are sent by one or more “producer” applications to one or more “consumer” application  
+    - Message flow is one-way   
+    - “Producer” applications send messages to a mailbox   
+    - Consumer applications send a message to the Post Office requesting that they be subscribed to a mailbox   
+    - “Consumer” applications receive asynchronous messages from the mailbox   
+    _Figure 7: Publish-Subscribe M2M2 Messaging using Mailbox_ (to be added)  
+
+    Figure 8 illustrates how Watch application interacts with WT or a customer application developed using the Watch SDK and M2M2 messaging protocol.  
+
+    _Figure 8: Interaction of Watch applications with WT/SDK using M2M2 messaging_ (to be added)  
+    
+
+**6. BLE Protocol in VSM Watch**	  
+
+The study watch uses the SoftDevice – s140 from Nordic SDK, which is a precompiled and linked binary image implementing Bluetooth 5 Low Energy protocol stack for nRF52 series of SoCs. The Watch application uses the serial port emulation over BLE and includes the Nordic UART Service (NUS).   
+The Maximum BLE data throughput achieved from the Watch is 12 KB/sec at 10 meters.    
+
+To improve the performance throughput of the BLE connection and characterize the stable data rate, following parameters were changed in Study Watch firmware:    
+- BLE GAP data length: 251 (earlier it was 27) The SoftDevice handler will configure the stack with these parameters   
+- BLE Tx and Rx PHY: BLE_GAP_PHY_2MBPS (earlier it was BLE_GAP_PHY_AUTO)   
+- BLE Connection Interval: 7.5ms (earlier min and max connection interval was 10 and 40 ms). Now both min and max are set to 7.5ms and 35 respectively.   
+- BLE_COMMON_OPT_CONN_EVT_EXT option set to one, which is the parameter for enabling extended connection events   
+
+Following changes were made to the BLE Dongle:   
+- BLE scan max connection interval: 7.5ms   
+- BLE scan min connection interval: 7.5ms   
+- BLE GAP data length: 251 (earlier it was 27) The SoftDevice handler will configure the stack with these parameters   
+- BLE_COMMON_OPT_CONN_EVT_EXT option set to one, which is the parameter for enabling extended connection events   
+
+In BLE Tx path in firmware, packet combining is enabled upon entering the high data rate mode. High data rate mode is decided when the first STREAM_SUBSCRIBE response is detected within packet to be sent out. High data rate mode exit happens when last STREAM_UNSUBSCRIBE response from packet to be sent out is received. As of now, MAX_TX_PKT_COMB_CNT is 4 in high data rate mode and MIN_TX_PKT_COMB_CNT is 1 otherwise. The idea of packet combining is to make sure that the buffer submitted to ble_nus_data_send() api is used maximally, otherwise NRF_ERROR_RESOURCES was seen.  
+
+**7. Timestamps**	  
+
+Timestamps used in firmware serve the following purposes:   
+- Synchronization of data from multiple streams   
+- Synchronization of data with external sources   
+- Extraction of wall clock and calendar for samples   
+- Comparing the HR and other parameters with the reference devices   
+
+The resolution of timestamp is 0.03125ms but this value is divided by 32 to view it in 1ms resolution. This doesn’t lose the precision as the timestamp is in double precision value.   
+The timestamp tick starts from 1st January 2000. All the reference devices’ ticks also correspond to this date or can be made to correspond to this date as it is standard practice.  
+
+**Note:** The tool has been modified in such a way that the timestamp information is in UTC time zone irrespective of whether the date and time is in UTC or local time zone. The UTC offset is used for this purpose.  
+
+
+**8. Watch UX**	  
+
+The Watch UX can be used to view current status of the system such as battery status, NAND Flash used space, logging status and view waveforms.   
+Customisation of existing pages maybe done from the Watch application’s source code structure, which is organised as shown below:  
+_Figure 9: Watch UX Source code directory structure_ (to be added)
+
+Latest Watch UX design document would be captured as ADI_UX_xxxxxx_xx.x.pdf document available in the above directory path. To customize any page in Watch Display, one can go to the page/ folder and edit the page_xxx.c file.  
+
+**9. Lightweight File System (LFS)**
+
+Light weight file system (LFS) is implemented for logging purposes, maintain records of files created in Table of Contents (TOC) block, and it also enables the download of logs. LFS uses 1MB of flash to store file version, footprint, configuration files for low touch and stored file information. The blocks on the NAND flash is organized as   
+
+| Block0 | Block1 | Block2 | Block3 | Block4 | Block5 | ----- | ------- | Block2047 |    
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|   
+| RESERVED BLOCK | TOC BLOCK | CFG BLOCK | TMP BLOCK | DATA BLOCK | DATA BLOCK | DATA BLOCK | DATA BLOCK | DATA BLOCK |       
+| Stores the LFS version and revision | Stores information on data files and bad blocks | Configuration Files | Used as temporary block during block erasure and update | Log data | Log data | Log data | Log data | Log data |   
+
+
+Current version of LFS implements   
+- Circular buffer to write/erase data.   
+    - This helps to evenly spread writing/erasing throughout flash, thus minimizing write/erase cycles for area of flash.  
+    - Circular buffer pointers hold previous written page/erased block information which helps in minimizing traversal times in finding good area to write resulting in improved writing efficiency.  
+- Bad block management   
+    - Holds list of bad blocks   
+    - Used to skip writing/erasing area whenever bad block is found from list.    
+    - List is dynamically updated when write/erase to area fails.   
+    - This implementation avoids accessing of drivers for each area before writing to check bad block, thus minimizing read time, and improving writing/erasing efficiency.  
+
+**Note:** If the contents in TOC block gets corrupted (which is a remote chance), then users can request for a watch recovery firmware from ADI through healthcare-support@analog.com. The contents of the NAND flash will be erased by this recovery firmware and a new block will be assigned as TOC block.   
+
+
 
 ***
 
