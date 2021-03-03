@@ -330,7 +330,8 @@ _Table 9. Use Case Table_
 
 All Use Cases are designed to allow for automatic logging to the onboard NAND Flash when the watch detects that it is being worn based on its capacitive sensor. Logging in progress indicator on the watch display (as shown in the figure below) is seen only when this feature is used to indicate active logging and percent of memory used.
 
-_Figure 11. Nand Flash logging indicator with memory used in percent_ (to be added)  
+![Figure 11. Nand Flash logging indicator with memory used in percent](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure11.NandFlashloggingindicatorwithmemoryusedinpercent.png)   
+_Figure 11. Nand Flash logging indicator with memory used in percent_    
 
 _Table 10. Default ADPD4100 Configuration for each Use Case:_  
 
