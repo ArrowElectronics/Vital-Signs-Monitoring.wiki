@@ -11,7 +11,7 @@
     - Acronyms  
 2. [Overview of VSM Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#2-overview-of-vsm-watch)   
     - Functional Roles of Watch  
-    - Firmware Architecture  
+    - [Firmware Architecture](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#firmware-architecture)  
         1. Firmware Development  
         2. Memory Layout  
         3. Bootloader	  
@@ -79,7 +79,7 @@ ADI VSM watch is a product designed to showcase the capabilities of the sensors 
 | DFU	| Device Firmware Upgrade |  
 | DCB	| Device Configuration Block |  
 | DCFG	| Device Configuration |  
-| ECG	| ElectroCardioGram |  
+| ECG	| Electrocardiogram |  
 | EDA	| Electro Dermal Activity |  
 | FW	| Firmware |  
 | LCD	| Liquid Crystal Display |  
@@ -151,9 +151,7 @@ M2M2 stands for Machine to Machine Messaging Version2. This is a protocol from A
 
 Applications interact by passing messages:      
 1. Point-to-point messages   
-2. Publish-subscribe messages  
-&nbsp;  
-
+2. Publish-subscribe messages   
 
 
 - **M2M2 Message Passing – Header Structure**	  
@@ -219,7 +217,7 @@ The timestamp tick starts from 1st January 2000. All the reference devices’ ti
 **8. Watch UX**	  
 
 The Watch UX can be used to view current status of the system such as battery status, NAND Flash used space, logging status and view waveforms.   
-Customisation of existing pages maybe done from the Watch application’s source code structure, which is organised as shown below:  
+Customization of existing pages maybe done from the Watch application’s source code structure, which is organized as shown below:  
 _Figure 9: Watch UX Source code directory structure_ (to be added)
 
 Latest Watch UX design document would be captured as ADI_UX_xxxxxx_xx.x.pdf document available in the above directory path. To customize any page in Watch Display, one can go to the page/ folder and edit the page_xxx.c file.  
@@ -318,7 +316,6 @@ DCB Settings option in WT provides the facility to Write/Read/Erase of DCB block
 
 The DCB option from the Multiview of WT does the Write/Read/Erase of multiple blocks. Alert messages for DCB block present are provided by the WT for each of the applications.  
 
-&nbsp;  
 
 ***
 
@@ -562,8 +559,8 @@ _**How is the PPG and acceleration data synchronized?**_
 
 The PPG sensor (ADPD) and the acceleration sensor (ADXL) are synchronized by hardware on the PPG application. The PPG algorithm requires the same sampling frequency on both devices to perform properly under motion conditions.   
 The ADPD and ADXL devices are configured to run in external sampling mode. The MCU triggers both the devices based on the ODR configured. Since the trigger pulses are generated from a single clock source, both are synchronized. ADPD and ADXL are also tested for synchronization when they are integer multiples of the source clock.  
-ADPD has been tested at ODR values of 12.5,25,50,100,250,300,400,500 and 1000Hz.  
-ADXL has been tested at ODR values of 12.5,25,50,100,200,400Hz 
+ADPD has been tested at ODR values of 12.5, 25, 50, 100, 250, 300, 400, 500 and 1000Hz.  
+ADXL has been tested at ODR values of 12.5, 25, 50, 100, 200, 400Hz. 
 
 ***  
 
