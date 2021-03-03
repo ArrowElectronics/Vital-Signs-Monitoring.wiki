@@ -114,7 +114,74 @@ ADI VSM watch is a product designed to showcase the capabilities of the sensors 
 ***
 
 ## 3. CONFIGURATION AND SETTINGS  
-- **Device Configuration Block (DCB)**    
+
+After a reset, the VSM Watch comes up with default configurations for all the sensors. There are default dcfg files (with Register settings) which are loaded on to the sensors when an application is started. This may be changed from Wavetool.  
+&nbsp;  
+When a DCB is present for an application, it will take precedence over the default firmware configuration. DCBs for each application can be manipulated using Wavetool. 
+
+&nbsp;  
+**Device Configuration Block (DCB)**    
+
+Each deployment will likely require a unique configuration that is selected by the researchers such that the end users will receive the watches ready-to-go when turned on.  
+&nbsp;  
+For example, a deployment may require PPG and EDA only, while another deployment may require PPG, while a third may require PPG, ECG and Pedometer. In addition, the sensors may be tuned for each specific use case. It is important that for a specific deployment, the researchers be able to customize a group of watches. The watch has been designed to have a customizable start-up configuration.  
+&nbsp;  
+The watch APIs are defined by M2M2 commands. Hence, the configuration is defined by a series of M2M2 commands that will place the device into a desired state.
+The term device configuration block (DCB) is used to refer to the device configuration of sensors as well as application configuration of bio-medical applications.
+The general configuration block contains a series of M2M2 commands – this is used by the LT application.  
+&nbsp;  
+Other DCB blocks contain  
+- the register address-value pairs   
+    - ADI_DCB_ADPD4x00_BLOCK_IDX  
+    - ADI_DCB_ADXL362_BLOCK_IDX  
+    - ADI_DCB_AD7156_BLOCK_IDX   
+- library configurations   
+	- ADI_DCB_PPG_BLOCK_IDX  
+	- ADI_DCB_EDA_BLOCK_IDX  
+	- ADI_DCB_EDA_BLOCK_IDX  
+
+The various DCB available in the firmware are:  
+
+| DCB blocks used now |	DCB blocks that will be used in future |  
+|:---|:---|  
+| ADI_DCB_ADPD4x00_BLOCK_IDX | ADI_DCB_AD5940_BLOCK_IDX |  
+| ADI_DCB_ADXL362_BLOCK_IDX | ADI_DCB_PEDOMETER_BLOCK_IDX |  
+| ADI_DCB_PPG_BLOCK_IDX | ADI_DCB_TEMPERATURE_BLOCK_IDX |  
+| ADI_DCB_ECG_BLOCK_IDX | ADI_DCB_WRIST_DETECT_BLOCK_IDX |  
+| ADI_DCB_EDA_BLOCK_IDX | ADI_DCB_UI_CONFIG_BLOCK_IDX |  
+| ADI_DCB_AD7156_BLOCK_IDX | ADI_DCB_USER0_BLOCK_IDX |  
+| ADI_DCB_GENERAL_BLOCK_IDX | ADI_DCB_USER1_BLOCK_IDX |  
+| |	ADI_DCB_USER2_BLOCK_IDX |  
+| |	ADI_DCB_USER3_BLOCK_IDX |  
+
+The DCB is based on the FDS library provided by the nRF5 SDK. 
+For more information, refer:[Nordic Infocenter](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.sdk5.v15.2.0%2Flib_fds.html&cp=7_5_2_3_55)    
+&nbsp;  
+The data content in each of the DCB blocks is different and dependent on the DCB block index. Each DCB block, has a DCB entry with WORD size of 4 bytes in size. Allowable maximum number of words in each DCB block is also different between the DCB block indices. DCB read, write, delete access is given to the user through WT. The template files for the DCB blocks maybe located in WT installation directory, “cfg/DCB_Config” path.
+
+DCB block information is captured in the table below:  
+
+| DCB blocks used now |	Data content | Maximum entries | Template DCB file name |  
+|:---|:---|:---|:---|  
+| ADI_DCB_ADPD4x00_BLOCK_IDX | register address-value pair | 58 | 	adpd4000_dcb.dcfg |  
+| ADI_DCB_ADXL362_BLOCK_IDX | register address-value pair | 25 | 	adxl_dcb.dcfg |  
+| ADI_DCB_PPG_BLOCK_IDX | PPG lcfg | 53 | ppg_dcb.lcfg |  
+| ADI_DCB_ECG_BLOCK_IDX | ECG lcfg | 2 | ecg_dcb.lcfg |  
+| ADI_DCB_EDA_BLOCK_IDX | EDA lcfg | 2 | eda_dcb.lcfg |  
+| ADI_DCB_AD7156_BLOCK_IDX | register address-value pair | 20 | Not Available yet |     
+
+&nbsp;  
+_Table 2: DCB block information_  
+Once a DCB block is written, it will be persistent between watch resets, until it is explicitly deleted. The application would work with DCB configuration, if available (default firmware configuration is overridden)   
+
+DCB Settings option in WT provides the facility to Write/Read/Erase of DCB blocks.  
+- Write DCB option lets to choose the DCB file to be written to the DCB block  
+- Read DCB option reads the DCB block and saves it as a file  
+- Erase option clears the DCB block, such that firmware default dcfg could be used thereafter.  
+
+The DCB option from the Multiview of WT does the Write/Read/Erase of multiple blocks. Alert messages for DCB block present are provided by the WT for each of the applications.  
+
+&nbsp;  
 
 ***
 
