@@ -100,9 +100,9 @@ ADI VSM watch is a product designed to showcase the capabilities of the sensors 
 
 ### **Functional Roles of Watch**  
 
-_Figure 1 illustrates the main functional roles of the watch._ (to be added)
-
-_Figure 1: Functional roles of the watch_
+_Figure 1 illustrates the main functional roles of the watch._   
+![Figure 1: Functional roles of the watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure1Functionalrolesofthewatch.png)   
+_Figure 1: Functional roles of the watch_    
 
 ### **Firmware Architecture**  
 
@@ -116,7 +116,9 @@ The Watch Firmware is comprised of the bootloader, watch application and BLE Sof
 
 **2. Memory Layout**  
 
-_Figure 2: NOR Flash Memory Layout_ (to be added)   
+![Figure 2: NOR Flash Memory Layout](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure2NORFlashMemoryLayout.png)    
+_Figure 2: NOR Flash Memory Layout_   
+
  
 The internal NOR Flash of the nRF52840 is divided as shown in Figure 2 to host the Bootloader, Watch application and the SoftDevice for BLE protocol stack.  
 
@@ -132,7 +134,8 @@ The bootloader starts the Watch application that is located at a specific place 
 
 The Watch application is developed using the nRF52 SDK framework, having FreeRTOS and using the Softdevice BLE stack. The watch firmware architecture is shown in Figure 3.   
 
-_Figure 3: Firmware architecture_ (to be added)  
+![Figure 3: Firmware architecture](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure3Firmwarearchitecture.png)   
+_Figure 3: Firmware architecture_     
 
 The watch application is based on FreeRTOS operating system with BSP and libraries provided by nRF SDK 15.2.0 version. The nRF52840 ARM Cortex M4 core interacts with the sensors, external NAND Flash and has BLE & USB interfaces for data communication with the PC and mobile applications. The watch application comprises of system, biomedical and raw sensor applications. It has a lightweight filesystem (LFS) to manage the log file collection to the NAND Flash. The watch has the option to store application specific Device Configuration Block (DCB) within internal NOR Flash of nRF52840.   
 
@@ -140,7 +143,8 @@ The interaction of the Watch application internals with the external Tools is as
 
 The Watch interacts with ADI’s evaluation tool “Application Wave Tool” which supports connecting the Watch to the tool either via USB or BLE. The Watch can also be evaluated using iOS application provided by ADI. The CLI utility is used by the developers for developer level testing of the Watch. Using the external tools, the supported applications may be started to view the graphs or log collection maybe started/stopped/retrieved.    
 
-_Figure 4: Tools and SW Interaction_ (to be added)
+![Figure 4: Tools and SW Interaction](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure4ToolsandSWInteraction.png)    
+_Figure 4: Tools and SW Interaction_   
 
 Watch application firmware uses FreeRTOS Framework with ADXL, ADPD4x00, PPG, ECG, EDA, BCM, USBD CDC ACM, BLE and Post Office as FreeRTOS tasks. Post Office task is a routing task, which routes the M2M2 packets coming from external tools correctly to the intended internal task. The external M2M2 packets are handled by the USB or BLE Tasks according to the medium used for communication.  
 
@@ -157,7 +161,9 @@ Applications interact by passing messages:
 - **M2M2 Message Passing – Header Structure**	  
 M2M2 protocol uses an 8-byte UDP-style header (does NOT use a UDP stack). This has a variable length data field and the applications define their own payloads.  
 
-_Figure 5: M2M2 header structure_ (to be added)
+![Figure 5: M2M2 header structure](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure5M2M2headerstructure.PNG)
+_Figure 5: M2M2 header structure_   
+
 
 All applications have an M2M2 address and packets are dynamically routed between applications - and across machines - based on addresses. Each application stream also has an address.  
 
@@ -167,14 +173,17 @@ All applications have an M2M2 address and packets are dynamically routed between
 1. Post Office - Provides message routing within a processor
     - Messages are routed directly from one application to another   
     - The message itself is not copied, a pointer is passed instead  
-    _Figure 6: Point to point M2M2 Messaging using Post Office_ (to be added)   
+
+![Figure 6: Point to point M2M2 Messaging using Post Office](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure6PointtopointM2M2MessagingusingPostOffice.png)   
+
+    _Figure 6: Point to point M2M2 Messaging using Post Office_    
 2.	Mailbox - Provides many-to-many publish-subscribe messaging  
     - Messages are sent by one or more “producer” applications to one or more “consumer” application  
     - Message flow is one-way   
     - “Producer” applications send messages to a mailbox   
     - Consumer applications send a message to the Post Office requesting that they be subscribed to a mailbox   
     - “Consumer” applications receive asynchronous messages from the mailbox   
-    _Figure 7: Publish-Subscribe M2M2 Messaging using Mailbox_ (to be added)  
+    _Figure 7: Publish-Subscribe M2M2 Messaging using Mailbox_  
 
     Figure 8 illustrates how Watch application interacts with WT or a customer application developed using the Watch SDK and M2M2 messaging protocol.  
 
