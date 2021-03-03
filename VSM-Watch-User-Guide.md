@@ -3,16 +3,16 @@
 ***  
 
 ## Table of Contents
-1. [Introduction]()	  
+1. [Introduction](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#1-introduction)	  
     - Purpose	  
     - Scope	  
 
-2. [Hardware]()	  
+2. [Hardware](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#2-hardware)	  
     - Watch Connections	  
         - Boot mode Buttons	  
     - Nordic BLE Dongle Setup	  
 
-3. [Quick Start Guide]()	  
+3. [Quick Start Guide](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#3-quick-start-guide)	  
     1. Updating Firmware	  
     2. Connecting to the Watch	  
         - Connecting using USB (Cradle)	  
@@ -28,7 +28,7 @@
         - Logging in NAND Flash	  
         - Retrieving data from NAND Flash	  
 
-4. [Terminology]()	    
+4. [Terminology](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#terminology)	    
   
 ***
   
@@ -382,5 +382,5 @@ _Figure 32: Download Log from NAND Flash_ (to be added)
 
 *** 
 
-[Return - Table of Contents](https://www.google.com)  
-[Return - Top of the Page](https://www.google.com)    
+[Return - Table of Contents](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#table-of-contents)  
+[Return - Top of the Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide)    
