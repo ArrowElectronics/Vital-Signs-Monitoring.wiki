@@ -186,16 +186,129 @@ The DCB option from the Multiview of WT does the Write/Read/Erase of multiple bl
 ***
 
 ## 4. FIRMWARE APPLICATIONS AND PACKET FORMAT  
-- **Applications**   
-    1. ADPD
-        - AUTOMATIC GAIN CONTROL (AGC)  
-    2. ADXL  
-    3. Electrocardiogram (ECG)	
-    4. Electro Dermal Activity (EDA)  
-    5. Bio Impedance Activity (BIA)	
-    6. Low Touch (LT) Application	
-    7. System application	
-- **Packet format**    
+
+
+## **Applications**   
+
+The study watch comes with several applications integrated. These can be sensor applications which produce raw sensor data, bio-medical applications which processes the raw sensor data and generate vital signs/activity parameters such as heart rate, step count, low-touch application or system control applications.   
+
+### **1. ADPD**  
+
+This is the optical sensor application using ADI’s ADPD4000/ADPD4100 sensor. It is configured to run in external sampling mode. Hence, based on the output data rate (ODR) set, it will be externally triggered by the MCU.  
+
+1. Output Data Rate (ODR): Default - 50 Hz
+     ODR tested – 12.5Hz, 25 Hz, 50 Hz, 100 Hz, 250 Hz, 300Hz, 400 Hz, 500Hz  
+2. Slots: Out of 12 slots, first 6 slots (A to F) are enabled by default.  
+Slot - D & Slot - E is configured to be used for temperature application and only channel-1 is enabled for it.  
+Slot - F is configured to be used for PPG application with both channel-1 and channel-2 enabled.  
+3. Following slots are used for each LED -  
+    Slot – F: Green LED  
+    Slot – G: Red LED  
+    Slot – H: IR LED  
+    Slot – I: Blue LED  
+    For each of these slots, both the channels are enabled.  
+4. LED Pulse Count: Default – 64 pulses set for each of the four LEDs.  
+
+&nbsp;  
+**AUTOMATIC GAIN CONTROL (AGC)**   
+
+ADPD application includes the feature of automatic gain control (AGC) which helps in optimizing the ADPD signal. This feature is available for all the four LEDs - green, red, IR and blue. It involves collecting first 10 samples from both channel-1 and channel-2 of the configured slot(s) and optimizing the channel TIA gain and LED current for the slot(s). There is also an option for AGC recalibration, whenever user requires, which will recalculate and adjust the TIA gain and LED current of the LED slot(s), using a new set of 10 samples.  
+
+### **2. ADXL**  
+
+This is the motion detection application using ADI’s accelerometer ADXL362. It is configured to run in external sampling mode. Hence, based on the output data rate (ODR) set, it will be externally triggered by the MCU.   
+1. Measurement Range – Default: +/-8g  
+Other supported range: +/-2g, +/-4g
+2. Output Data Rate (ODR) – Default: 50 Hz  
+ODR tested – 12.5Hz, 25Hz, 50Hz, 100Hz, 200Hz, 400Hz
+
+### **3. Electrocardiogram (ECG)**	
+
+This is the ECG sensor application and it is responsible for configuring the AD5940 + AD8233 with certain configuration options.  
+1.	SAMPLING FREQUENCY - This is specific to AD5940 application.
+ Sampling frequencies tested - 100Hz, 200Hz, 300Hz, 400Hz, 500Hz, 1000Hz.  
+2.	PGA Gain – This is specific to the AD5940 configuration
+ PGA gain tested - 1, 1.5, 2  
+3.	AFE Power Modes - Power Modes for AD5940 + AD8233 is tested - Low power mode.  
+
+### **4. Electro Dermal Activity (EDA)**  
+
+This is EDA skin impedance measurement application and it is responsible for configuring the AD5940 with certain configurable options. The default excitation frequency used is 100Hz while the sampling frequency is 400Hz.  
+1.	Output Data Rate (ODR) - ODR of EDA to be set.
+ODR tested – 4Hz,8Hz,16Hz,25Hz,30Hz  
+2.	DFT Number - Number of frequency points/resolution of measurement.  
+DFT points tested - 8,16,32  
+If EDA Sampling frequency is set > 16, default DFT Number is 8.  
+3.	Decimation Factor - Number of packets to be sent or effective sample rate of packets.  
+ Decimation factors tested - Decimation factor of 1/2.  
+4.	Dynamic Scaling - Auto scale Enable -> RTIA Auto Calibration Enable / Disable  
+If RTIA Auto scale Enable  
+    - Min scale -> Minimum scale of resistance to be calibrated.  
+    - Max scale -> Maximum scale of resistance to be calibrated.    
+    - Lprtiasel -> Resistance mid vale between Min and Max scales. Measurements are normally calibrated from Lprtiasel to max scale  
+
+### **5. Bio Impedance Activity (BIA)**	
+
+This is BIA body impedance measurement application and it is responsible for configuring the AD5940 with certain configurable options  
+1.	Output Data Rate (ODR) - ODR of BIA to be set.
+ ODR tested – 4Hz,8Hz,16Hz,20Hz,25Hz  
+2.	PGA Gain - This is specific to the AD5940 configuration.
+ PGA gain tested - 1, 1.5, 2   
+3.	AFE Power Modes - Power Modes for AD5940 is tested -	Low power mode and High-power mode.   
+4.	DFT Number - Number of frequency points/resolution of measurement.   
+ Frequency tested points - 8192, 16384   
+5.	Sine Frequency setting - Frequency Tested – 50KHz   
+
+### **6. Low Touch (LT) Application**	
+
+Low touch (LT) allows for a few unique features when using the watch. It essentially allows the watch to be preconfigured to automatically log specific data streams if the watch is on the user’s wrist – when it is off the wrist, the device will stop logging and then go to a lower power state.  
+The LT application uses the cap sensor AD7156 for person/touch detection. The configuration of the AD7156 will be available either through a default configuration or a customer configuration – such that the device can be tuned to specific customer requirements.  
+The LT application makes use of either the DCB block, ADI_DCB_GENERAL_BLOCK_IDX in the NOR flash or the USER_CONFIG.LOG present in the NAND Flash to run the preconfigured M2M2 commands upon person’s wrist detect ON and OFF. When both the DCB config as well as USER_CONFIG are present, the former config takes precedence.  
+WT is to be used to write the LT configuration file – either the DCB file or the NAND config file onto the Watch. Deletion of the config file is also done with the tool. When Watch is turned ON, the Low Touch application also gets launched, if the config files are present. This means that with Wrist ON or Wrist OFF detected, LT logging also happens for the combination as put in the config files. LT application could be enabled or disabled from the LT application page on the Watch display.     
+Currently the config files supported from the WT for LT application is for the various use-cases UC1,2,3,4,5 supported from the MultiView.   
+
+### **7. System application**	
+
+System application is a house keeping application in the Watch firmware. It sends out periodic battery information streams, has the system information along with BLE MAC address, is a place holder for low touch application – wherein it gets current status of all other sensor application and initiates the start or stop command sequence of Low Touch application. It also includes handling the control commands for setting power state of the watch, resetting the flash, resetting the watch, getting chip ID of various chips in the watch, entering bootloader mode, etc.  
+
+## **Packet format**    
+
+Each application/stream in the study watch has a different packet structure and it depends on the kind of data that is to be send out. The details of the packet structure are available in the interface files for each application/stream. The table below details the packet size of each application/stream.  
+
+| Application | M2M2 Packet Size(bytes) | Sample Rate(Hz) | Samples/Packet | Bytes/second |  
+|:---|:---|:---|:---|:---|   
+| ADPD4K | 44 | 50 | 2 | 1100* |   
+| ADPD4K | 44 | Above 50 | 6 | 733**  |   
+| ADXL | 55 | 50 | 5 | 550 |   
+| Syncppg | 72 | 50 | 4 | 900 |   
+| PPG | 46 | 1 | 1 | 46 |   
+| Temperature | 20 | 1 | 1 | 20 |   
+| Pedometer | 23 | 1 | 1 | 23 |   
+| ECG | 61 | 100 | 11 | 555 |   
+| EDA | 61 | 4 | 6 | 41 |   
+| BCM | 65 | 1 | 1 | 65 |   
+
+_Table 3: Packet Format_
+
+\* -> The rate given for ADPD4K is for one channel of one slot. The rate will increase linearly with increase in slots and channels.  
+Eg: At 50Hz, for 2 channels of one slot, the rate will be 2200bytes/sec, while for two slots with both channels, it will be 4400bytes/sec.  
+\** -> calculated for 100Hz  
+
+
+| ADPD | ADXL | Syncppg | PPG | Temperature | Pedometer | ECG | EDA | BCM |   
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|   
+| 50 | 50 | 50 | 50 | 1 | 25 | 100 | 4 | 20 |   
+| 100 | 100 |  |  |  |  | 200 | 8 |  | 	
+| 200 | 200 |  |  |  |  | 250 | 16 |  | 
+| 250 | 400 |  |  |  |  | 300 | 25 |  | 
+| 300 |  |  |  |  |  | 400 | 30	| 
+| 400 |  |  |  |  |  | 500 |  | 
+| 500 |  |  |  |  |  | 1000 |  |  
+| 1000 |  |  |  |  |  |  |  |  | 						
+
+
+_Table 4: Supported Sampling Rates (Hz)_
+
 
 ***
 
