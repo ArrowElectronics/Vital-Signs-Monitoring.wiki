@@ -200,8 +200,15 @@ The DCB option from the Multiview of WT does the Write/Read/Erase of multiple bl
 ***
 
 ## 5. EMBEDDED ALGORITHMS ON WATCH  
+
+The study watch comes embedded with couple of algorithms, which process the raw data obtained from sensor applications to output certain vital sign parameter(s).  
+
 - **Heart Rate Monitoring (HRM) algorithm**  
+This algorithm measures heart rate using PPG/ADPD signal while removing the motion-based interference. It operates on a single channel PPG/ADPD signal, together with 3-axis accelerometer data to produce the heart rate. The algorithm is provided as a pre-built Cortex-M4 library along with header file. It is designed to work with PPG and accelerometer data at 50Hz.    
+
 - **Pedometer algorithm**  
+The pedometer algorithm processes the data from the accelerometer and determines the step count. Since the algorithm requires data at 25Hz, the incoming accelerometer data is decimated to get this rate.
+  
 
 ***
 
