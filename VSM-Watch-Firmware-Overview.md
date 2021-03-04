@@ -188,7 +188,7 @@ _Figure 6: Point to point M2M2 Messaging using Post Office_
 ![Figure 7: Publish-Subscribe M2M2 Messaging using Mailbox](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure7Publish-SubscribeM2M2MessagingusingMailbox.png)    
 _Figure 7: Publish-Subscribe M2M2 Messaging using Mailbox_    
 
-    Figure 8 illustrates how Watch application interacts with WT or a customer application developed using the Watch SDK and M2M2 messaging protocol.   
+Figure 8 illustrates how Watch application interacts with WT or a customer application developed using the Watch SDK and M2M2 messaging protocol.   
 
 ![Figure 8: Interaction of Watch applications with WT/SDK using M2M2 messaging](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure8InteractionofWatchapplicationswithWTorSDKusingM2M2messaging.png)    
 _Figure 8: Interaction of Watch applications with WT/SDK using M2M2 messaging_    
