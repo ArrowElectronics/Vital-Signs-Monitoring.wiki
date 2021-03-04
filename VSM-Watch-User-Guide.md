@@ -28,7 +28,9 @@
         - Logging in NAND Flash	  
         - Retrieving data from NAND Flash	  
 
-4. [Terminology](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#terminology)	    
+4. [FAQs](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#faqs)	    
+
+5. [Terminology](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#terminology)	    
   
 ***
   
@@ -364,7 +366,37 @@ _Figure 32: Download Log from NAND Flash_ (to be added)
 
 ***
 
-## TERMINOLOGY	  
+## 4. FAQs
+
+
+**Q. What happens when a connection fails?**   
+
+If the connection fails, the following alert will be displayed.   
+
+_Figure 33 : Connection Failed_ (to be added)  
+
+If BLE doesn’t respond the following alert will be displayed.  
+
+_Figure 34 : BLE Connection Failure_ (to be added)   
+  
+
+**Q. Can I stream data when NAND flash logging is enabled?**   
+Yes. We can stream the data when NAND flash logging is enabled.   
+
+**Q. What are the restrictions of streaming data using BLE?**   
+The maximum rate that can be streamed over BLE is 6.5KB/sec. Any configuration to run more that that rate will result in noisy signal and packet loss.    
+
+**Q. How do I change the Filter settings in JSON file?**   
+To change an existing filter property, edit the **‘<WAVETOOL_INSTALL_FOLDER >\etc\FilterConfig\FilterType.json’** file.   
+**‘FilterName’**: Some specific name for the filter to be listed in the dropdown of the Wavetool FilterType options    
+**‘PassType’**: Type of filter such as MOVING_AVG, DELAY, BPF, LPF, BIQUAD. Currently these are the only filter types supported in the Wavetool.    
+**‘LowFrequency_3db’**: This is the Low frequency cut off of the LPF and BPF filters   
+**‘HighFrequency_3db’**: This is the High frequency cut off of the BPF filter   
+
+
+***
+
+## 5. TERMINOLOGY	  
 
 
 | **Term** | **Description** |
