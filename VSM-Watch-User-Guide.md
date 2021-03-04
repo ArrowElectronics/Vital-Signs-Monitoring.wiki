@@ -135,7 +135,8 @@ _Figure 9: Firmware Update Window in Wavetool_
 
 ![F10](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure10USBCableconnectiontotheWatch.png)    
 _Figure 10: USB Cable connection to the Watch_     
-
+  
+- 
     - On successful connection the following message will be displayed after that WT will display the supported applications.   
 
 ![F11](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure11DeviceConnected.png)    
@@ -153,12 +154,11 @@ _Figure 12 : Application Selection_
     - Select the appropriate COM port and click on ‘Scan’.  
 
 ![F13](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure13BLEConnection.png)    
-_Figure 13 ; BLE Connection_     
-   
+_Figure 13 : BLE Connection_     
+
+- 
     - Select the BLE device from the list shown and double click to connect.  
     - On successful connection “Watch Found” message will be displayed after that WT displays the supported applications.   
-
-
 
 **iii. Running the PPG View**  
 
