@@ -12,13 +12,13 @@
 * Easy configuration
 
 **DEVICES HOSTED IN THE VSM WATCH**
-* nRF52840
-* ADP5360
-* ADXL362
-* ADPD4100
-* AD8233
-* AD5940
-* AD7156
+* [nRF52840](https://www.nordicsemi.com/Products/Low-power-short-range-wireless/nRF52840)
+* [ADP5360](https://www.analog.com/en/products/adp5360.html)
+* [ADXL362](https://www.analog.com/en/products/adxl362.html)
+* [ADPD4100](https://www.analog.com/en/products/adpd4100.html)
+* [AD8233](https://www.analog.com/en/products/ad8233.html)
+* [AD5940](https://www.analog.com/en/products/AD5940.html)
+* [AD7156](https://www.analog.com/en/products/AD7156.html)
 
 **EVALUATION KIT CONTENTS**
 * The VSM Watch
@@ -27,7 +27,7 @@
 * Firmware Debug Board
 
 **SOFTWARE NEEDED**
-* VSM Wavetool
+* [VSM Wavetool](https://www.analog.com/media/en/evaluation-boards-kits/evaluation-software/adi_applications-wavetool.exe)
 
 
 **GENERAL DESCRIPTION**  
