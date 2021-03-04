@@ -100,7 +100,7 @@ ADI VSM watch is a product designed to showcase the capabilities of the sensors 
 
 ### **Functional Roles of Watch**  
 
-_Figure 1 illustrates the main functional roles of the watch._   
+Figure 1 illustrates the main functional roles of the watch.   
 ![Figure 1: Functional roles of the watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure1Functionalrolesofthewatch.png)   
 _Figure 1: Functional roles of the watch_    
 
@@ -174,20 +174,24 @@ All applications have an M2M2 address and packets are dynamically routed between
     - Messages are routed directly from one application to another   
     - The message itself is not copied, a pointer is passed instead  
 
-![Figure 6: Point to point M2M2 Messaging using Post Office](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure6PointtopointM2M2MessagingusingPostOffice.png)   
+![Figure 6: Point to point M2M2 Messaging using Post Office](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure6PointtopointM2M2MessagingusingPostOffice.png)    
+_Figure 6: Point to point M2M2 Messaging using Post Office_     
 
-    _Figure 6: Point to point M2M2 Messaging using Post Office_    
-2.	Mailbox - Provides many-to-many publish-subscribe messaging  
+
+2. Mailbox - Provides many-to-many publish-subscribe messaging  
     - Messages are sent by one or more “producer” applications to one or more “consumer” application  
     - Message flow is one-way   
     - “Producer” applications send messages to a mailbox   
     - Consumer applications send a message to the Post Office requesting that they be subscribed to a mailbox   
     - “Consumer” applications receive asynchronous messages from the mailbox   
-    _Figure 7: Publish-Subscribe M2M2 Messaging using Mailbox_  
 
-    Figure 8 illustrates how Watch application interacts with WT or a customer application developed using the Watch SDK and M2M2 messaging protocol.  
+![Figure 7: Publish-Subscribe M2M2 Messaging using Mailbox](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure7Publish-SubscribeM2M2MessagingusingMailbox.png)    
+_Figure 7: Publish-Subscribe M2M2 Messaging using Mailbox_    
 
-    _Figure 8: Interaction of Watch applications with WT/SDK using M2M2 messaging_ (to be added)  
+    Figure 8 illustrates how Watch application interacts with WT or a customer application developed using the Watch SDK and M2M2 messaging protocol.   
+
+![Figure 8: Interaction of Watch applications with WT/SDK using M2M2 messaging](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure8InteractionofWatchapplicationswithWTorSDKusingM2M2messaging.png)    
+_Figure 8: Interaction of Watch applications with WT/SDK using M2M2 messaging_    
     
 
 **6. BLE Protocol in VSM Watch**	  
@@ -226,8 +230,10 @@ The timestamp tick starts from 1st January 2000. All the reference devices’ ti
 **8. Watch UX**	  
 
 The Watch UX can be used to view current status of the system such as battery status, NAND Flash used space, logging status and view waveforms.   
-Customization of existing pages maybe done from the Watch application’s source code structure, which is organized as shown below:  
-_Figure 9: Watch UX Source code directory structure_ (to be added)
+Customization of existing pages maybe done from the Watch application’s source code structure, which is organized as shown below:   
+
+![Figure 9: Watch UX Source code directory structure](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure9WatchUXSourcecodedirectorystructure.png)     
+_Figure 9: Watch UX Source code directory structure_    
 
 Latest Watch UX design document would be captured as ADI_UX_xxxxxx_xx.x.pdf document available in the above directory path. To customize any page in Watch Display, one can go to the page/ folder and edit the page_xxx.c file.  
 
