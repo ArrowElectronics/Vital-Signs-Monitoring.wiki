@@ -38,7 +38,9 @@
 
 ADI VSM watch is a product designed to showcase the capabilities of the sensors for measuring the vital signs monitoring.  
 
-_Figure 1: VSM Watch Framework_ (to be added)
+![Figure 1: VSM Watch Framework](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure1VSMWatchFramework.png)   
+_Figure 1: VSM Watch Framework_   
+
 
 **Purpose**  
 
@@ -57,12 +59,15 @@ The different sections covered in this document are:
 
 Please refer to the product datasheet for detailed hardware information. The watch comes with a charging cradle – with micro USB charging capability.
 
-_Figure 2: Watch with charging cradle_ (to be added)
+![Figure 2: Watch with charging cradle](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure2Watchwithchargingcradle.png)   
+_Figure 2: Watch with charging cradle_ 
 
 
 **Watch Connections**  
 - **Boot mode Buttons**  
-    _Figure 3: Navigate and Action Buttons_ (to be added)
+
+![F3](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure3NavigateandActionButtons.png)    
+_Figure 3: Navigate and Action Buttons_   
 
 **Nordic BLE Dongle Setup**  
 
@@ -71,29 +76,39 @@ To connect the watch in the Wavetool software using BLE the user needs to progra
 1. Install nRfConnect from the given link - 
 https://www.nordicsemi.com/Software-and-tools/Development-Tools/nRF-Connect-for-desktop - Download the latest version for Windows.
 
-2. Install the Programmer and open the Programmer  
-_Figure 4: nRF Connect App_  (to be added)  
+2. Install the Programmer and open the Programmer   
 
-3. Plug in the BLE dongle and put the device in Boot mode by pressing the black button as shown in the figure. A LED will start blinking red.  
-_Figure 5: Nordic BLE Dongle_  (to be added)  
+![F4](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure4nRFConnectApp.jpg)    
+_Figure 4: nRF Connect App_      
+  
+3. Plug in the BLE dongle and put the device in Boot mode by pressing the black button as shown in the figure. A LED will start blinking red.   
 
+![F5](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure5NordicBLEDongle.jpg)    
+_Figure 5: Nordic BLE Dongle_      
+   
 4. Select the dongle via the nRF Connect Programmer  
-_Figure 6: Connecting the BLE Dongle in Boot mode_  (to be added)  
 
+![F6](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure6ConnectingtheBLEDongleinBootmode.jpg)    
+_Figure 6: Connecting the BLE Dongle in Boot mode_      
+  
 5. Add HEX file from the path – <WAVETOOL_INSTALL_FOLDER> \etc\BLEDongle\ADIBLEDongle_S140.hex  
 
-6. Write the firmware to the dongle. The messages as shown in the figure below will indicate the completion of the firmware update.  
-_Figure 7: Firmware Update Completion_  (to be added)  
+6. Write the firmware to the dongle. The messages as shown in the figure below will indicate the completion of the firmware update.   
 
+![F7](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure7FirmwareUpdateCompletion.jpg)    
+_Figure 7: Firmware Update Completion_      
+  
 7.	Unplug and re-plug the dongle.  
  
 ***  
 
 ## 3. QUICK START GUIDE	  
 
-The below sections will detail the steps involved in connecting the Wavetool to the watch and successfully running the VSM applications.  
-_Figure 8: Wavetool Software Main Window_  (to be added)  
+The below sections will detail the steps involved in connecting the Wavetool to the watch and successfully running the VSM applications.   
 
+![F8](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure8WavetoolSoftwareMainWindow.png)    
+_Figure 8: Wavetool Software Main Window_      
+  
 **i. Updating Firmware**
 
 Please follow the steps below to update the firmware for the watch.
@@ -105,9 +120,9 @@ Please follow the steps below to update the firmware for the watch.
 - Hold down both the ‘Navigation’ and ‘Action’ buttons for 5 seconds.  
 - Click on ‘Continue’ to finish the Firmware update.  
 
-_Figure 9: Firmware Update Window in Wavetool_  (to be added)  
-
-
+![F9](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure9FirmwareUpdateWindowinWavetool.png)    
+_Figure 9: Firmware Update Window in Wavetool_      
+  
 **ii. Connecting to the Watch**
 
 - **Connecting using USB (Cradle)**	  
@@ -117,10 +132,17 @@ _Figure 9: Firmware Update Window in Wavetool_  (to be added)
     - Open Wavetool Software.  
     - Click on Connect, then select Cable option.  
     - Select the appropriate COM port and connect.  
-    _Figure 10: USB Cable connection to the Watch_  (to be added)  
+
+![F10](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure10USBCableconnectiontotheWatch.png)    
+_Figure 10: USB Cable connection to the Watch_     
+
     - On successful connection the following message will be displayed after that WT will display the supported applications.   
-    _Figure 11 : Device Connected_  (to be added)  
-    _Figure 12 : Application Selection_  (to be added)  
+
+![F11](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure11DeviceConnected.png)    
+_Figure 11 : Device Connected_   
+   
+![F12](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure12ApplicationSelection.png)    
+_Figure 12 : Application Selection_    
 
 - **Connecting using BLE**	  
 
@@ -129,7 +151,10 @@ _Figure 9: Firmware Update Window in Wavetool_  (to be added)
     - Open Wavetool Software.  
     - Click Connect, then select BLE option.  
     - Select the appropriate COM port and click on ‘Scan’.  
-    _Figure 13 ; BLE Connection_ (to be added)   
+
+![F13](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure13BLEConnection.png)    
+_Figure 13 ; BLE Connection_     
+   
     - Select the BLE device from the list shown and double click to connect.  
     - On successful connection “Watch Found” message will be displayed after that WT displays the supported applications.   
 
@@ -147,7 +172,8 @@ _Figure 9: Firmware Update Window in Wavetool_  (to be added)
     - AGC ON  
 - Press Play to analyse the data stream and the check the HR.  
 
-_Figure 14: PPG Application View_ (to be added)
+![F14](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure14PPGApplicationView.png)    
+_Figure 14: PPG Application View_   
 
 The controls of the view are as explained below:
 1.	Play: Start streaming data from the sensors.  
@@ -156,11 +182,13 @@ The controls of the view are as explained below:
 4.	Log: Save the data from the sensors into a JSON and CSV file in local PC.  
 5.	Debug: The console to get specific PPG algorithm parameter and debug information.  
 
-_Figure 15: Debug Console for PPG_ (to be added)
+![F15](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure15DebugConsoleforPPG.png)     
+_Figure 15: Debug Console for PPG_   
 
 6.	DCB (Device Configuration Block): The nRF52840 MCU has a NOR flash which enables user to save and load the config in the local flash. This utility will enable users to write, read, erase or combine the config in the NOR flash.  
 
-_Figure 16: DCB Access for NOR flash_ ( to be added)
+![F16](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure16DCBAccessforNORflash.png)    
+_Figure 16: DCB Access for NOR flash_    
 
 Read: Read config from NOR flash.  
 Write: Write the config into NOR flash (existing DCFG).  
@@ -191,7 +219,8 @@ This is the Application which will enable users to analyse a combination of the 
         c.	“Freq”: Sampling rate for each of these applications.  
         d.	“LOG_Default”: Whether to log the data in NAND flash by default.  
 
-_Figure 17: Multiview Use-case Definition File_ (to be added)
+![F17](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure17MultiviewUse-caseDefinitionFile.png)    
+_Figure 17: Multiview Use-case Definition File_  
 
 - **Running Use-cases for the Multiview**	  
  
@@ -204,8 +233,8 @@ _Figure 17: Multiview Use-case Definition File_ (to be added)
     - Press ‘Play’ to analyse the data streams.  
     - Press the Log icon to log all the data streams into CSV and JSON files.  
 
-    _Figure 18: Multiview showing PPG + ECG use-case_ (to be added)
-
+![F18](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure18MultiviewshowingPPGandECGuse-case.png)    
+_Figure 18: Multiview showing PPG + ECG use-case_    
 
 - **Configuring Settings for the Applications  Multiview**	  
 
@@ -214,9 +243,8 @@ _Figure 17: Multiview Use-case Definition File_ (to be added)
     - Save the current config in a new file.  
     - Apply the modified config to the system.  
 
-    _Figure 19: Multi-view Configuration_ (to be added)
-
-.  
+![F19](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure19Multi-viewConfiguration.png)    
+_Figure 19: Multi-view Configuration_     
 
 
 **v. AWT Extension Modules**  
@@ -253,12 +281,18 @@ Wavetool allows user to transfer ADPD data via UDP to an external application fo
 The ADPD data is packetized and sent via the port settings as specified in the Settings window.  
 
 &nbsp;  
-_Figure 20: UDP Settings for Data Transfer_ (to be added)  
+
+![F20](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure20UDPSettingsforDataTransfer.png)    
+_Figure 20: UDP Settings for Data Transfer_   
+
 &nbsp;  
 In the ADPD view the UDP transfer is enabled as shown in figure below.  
 
 &nbsp;  
-_Figure 21: UDP Transfer Enable_  (to be added)  
+
+![F21](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure21UDPTransferEnable.png)    
+_Figure 21: UDP Transfer Enable_   
+  
 &nbsp;  
 
 The AWT External Modules which contains the parser to extract the data from the Wavetool to different applications such as:
@@ -276,23 +310,35 @@ https://github.com/analogdevicesinc/ApplicationsWaveTool.
 Raw data can be logged in local files which are stored in JSON or CSV file format.  
 
 &nbsp;  
-_Figure 22 : Open Log_ (to be added)  
+
+![F22](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure22OpenLog.png)    
+_Figure 22 : Open Log_   
+
 &nbsp;  
 
 After the log stops the click to open log hyperlink showed in the bottom of the view. By clicking the hyperlink opens the location where the log stored.  
 The log folder can be opened from the open logs folder in settings window logging tab.  
 
 &nbsp;  
-_Figure 23 : Logging Settings_  (to be added)  
+
+![F23](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure23LoggingSettings.png)    
+_Figure 23 : Logging Settings_  
+  
 &nbsp;    
 &nbsp;  
   
 The log folder contains the m2m2, JSON and CSV files  
 
 &nbsp;  
-_Figure 24 : Log Folder_  (to be added)  
+
+![F24](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure24LogFolder.png)    
+_Figure 24 : Log Folder_   
+  
 &nbsp;  
-_Figure 25 : Log Files_  (to be added)  
+
+![F25](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure25LogFiles.png)    
+_Figure 25 : Log Files_   
+  
 &nbsp;  
 
 The m2m2 file is the log file that was retrieved from the device   
@@ -301,25 +347,36 @@ The CSV and JSON folders contain equivalent files generated from the m2m2 file
 The CSV folder contains the logging data and summary  
   
 &nbsp;  
-_Figure 26 : CSV Folder_  (to be added)  
+
+![F26](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure26CSVFolder.png)    
+_Figure 26 : CSV Folder_    
+  
 &nbsp;  
 &nbsp;  
 
 ADPDAppStream_Combined_CSV log file is shown below  
 &nbsp;  
-_Figure 27 : CSV Data_  (to be added)  
+![F27](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure27CSVData.png)    
+_Figure 27 : CSV Data_      
+  
 &nbsp;  
 &nbsp;  
 
 JSON folder contains the JSON file which is converted from the m2m2 file  
 
 &nbsp;  
-_Figure 28 : JSON Folder_  (to be added)  
+
+![F28](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure28JSONFolder.png)    
+_Figure 28 : JSON Folder_      
+  
 &nbsp;  
 &nbsp;  
 
 &nbsp;  
-_Figure 29 : JSON Data_  (to be added)  
+
+![F29](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure29JSONData.png)    
+_Figure 29 : JSON Data_      
+  
 &nbsp;  
 &nbsp;  
 
@@ -337,13 +394,19 @@ Logging of data into the Nand flash can be enabled by modifying the settings in 
     - Open Wavetool Main window  
     - Open Settings -> Log -> Logging  
 &nbsp;  
-    - _Figure 30: Logging Settings in Main window_ (to be added)  
+
+![F30](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure30LoggingSettingsinMainwindow.png)    
+_Figure 30: Logging Settings in Main window_     
+  
 &nbsp;  
     - Select what will be logged and enter a use ID which will be stored in summary file for reference  
     - Turn logging on in the respective view.
 
 &nbsp;  
-_Figure 31: NAND Flash Logging Settings_ (to be added)  
+
+![F31](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure31NANDFlashLoggingSettings.png)    
+_Figure 31: NAND Flash Logging Settings_     
+  
 &nbsp;  
 &nbsp;  
 
@@ -360,7 +423,10 @@ _Figure 31: NAND Flash Logging Settings_ (to be added)
     - The CSV and JSON files folders contain equivalent files generated from the M2M2 file in the Wavetool.  
 
 &nbsp;   
-_Figure 32: Download Log from NAND Flash_ (to be added)
+
+![F32](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure32DownloadLogfromNANDFlash.png)    
+_Figure 32: Download Log from NAND Flash_     
+  
 &nbsp;   
 &nbsp;   
 
@@ -373,13 +439,14 @@ _Figure 32: Download Log from NAND Flash_ (to be added)
 
 If the connection fails, the following alert will be displayed.   
 
-_Figure 33 : Connection Failed_ (to be added)  
-
+![F33](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure33ConnectionFailed.png)    
+_Figure 33 : Connection Failed_     
+  
 If BLE doesn’t respond the following alert will be displayed.  
 
-_Figure 34 : BLE Connection Failure_ (to be added)   
-  
-
+![F34](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure34BLEConnectionFailure.png)    
+_Figure 34 : BLE Connection Failure_     
+   
 **Q. Can I stream data when NAND flash logging is enabled?**   
 Yes. We can stream the data when NAND flash logging is enabled.   
 
