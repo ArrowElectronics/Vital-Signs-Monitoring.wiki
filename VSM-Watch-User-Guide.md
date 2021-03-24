@@ -9,7 +9,8 @@
 
 2. [Hardware](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#2-hardware)	  
     - Watch Connections	  
-        - Boot mode Buttons	  
+        - Boot mode Buttons	
+        - USB Connections	  
     - Nordic BLE Dongle Setup	  
 
 3. [Quick Start Guide](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#3-quick-start-guide)	  
@@ -69,9 +70,17 @@ _Figure 2: Watch with charging cradle_
 ![F3](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure3NavigateandActionButtons.png)    
 _Figure 3: Navigate and Action Buttons_   
 
+- **Boot mode Buttons**    
+There are two micro USB ports in the cradle.    
+* Data micro USB port for charging and connecting to the Wavetool   
+* External electrode micro USB port for connecting to the external electrode  
+
+_Figure 3A: Navigate and Action Buttons_    
+
+   
 **Nordic BLE Dongle Setup**  
 
-To connect the watch in the Wavetool software using BLE the user needs to program the nRF52840 Dongle. Please follow the steps below to program the BLE dongle to be discovered as a COM port in Wavetool.  
+To connect the watch in the Wavetool software using BLE the user needs to program the [nRF52840 Dongle](https://www.nordicsemi.com/Software-and-tools/Development-Kits/nRF52840-Dongle/Download#infotabs). Please follow the steps below to program the BLE dongle to be discovered as a COM port in Wavetool.  
 
 1. Install nRfConnect from the given link - 
 https://www.nordicsemi.com/Software-and-tools/Development-Tools/nRF-Connect-for-desktop - Download the latest version for Windows.
