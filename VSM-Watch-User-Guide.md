@@ -72,10 +72,10 @@ _Figure 3: Navigate and Action Buttons_
 
 - **USB Connections**    
 There are two micro USB ports in the cradle.    
-* Data micro USB port for charging and connecting to the Wavetool   
-* External electrode micro USB port for connecting to the external electrode  
+> * Data micro USB port for charging and connecting to the Wavetool   
+> * External electrode micro USB port for connecting to the external electrode  
 
-_Figure 3A: Navigate and Action Buttons_    
+_Figure 3A: USB Connection_    
 
    
 **Nordic BLE Dongle Setup**  
