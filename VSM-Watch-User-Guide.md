@@ -70,7 +70,7 @@ _Figure 2: Watch with charging cradle_
 ![F3](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure3NavigateandActionButtons.png)    
 _Figure 3: Navigate and Action Buttons_   
 
-- **Boot mode Buttons**    
+- **USB Connections**    
 There are two micro USB ports in the cradle.    
 * Data micro USB port for charging and connecting to the Wavetool   
 * External electrode micro USB port for connecting to the external electrode  
