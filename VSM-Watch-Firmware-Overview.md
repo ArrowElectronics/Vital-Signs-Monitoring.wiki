@@ -108,7 +108,7 @@ _Figure 1: Functional roles of the watch_
 
 **1. Firmware Development**  
 _**nRF5_SDK_15.2.0**_ and _**FreeRTOS V10.0.0**_ source code is being used for the firmware development.  
-**_"SEGGER Embedded Studio for ARM Release 4.12 Build 2018112601.37855 Windows x64"_** is used for developing the Watch application binary.  
+**_"[SEGGER Embedded Studio for ARM Release 4.12 Build 2018112601.37855 Windows x64](https://www.segger.com/downloads/embedded-studio/Setup_EmbeddedStudio_ARM_v412_win_x64.exe)"_** is used for developing the Watch application binary.  
 
 For developer testing of the commands provided to the tools from the Watch, a command line interface using **_Python 2.7_** version is used. (the 32-bit is tested, 64-bit version might have some dependency problems so it is highly recommended to use 32-bit version)  
 The Watch Firmware is comprised of the bootloader, watch application and BLE Softdevice.  
