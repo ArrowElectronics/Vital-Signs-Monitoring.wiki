@@ -107,7 +107,7 @@ _Figure 6: Connecting the BLE Dongle in Boot mode_
 ![F7](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure7FirmwareUpdateCompletion.jpg)    
 _Figure 7: Firmware Update Completion_      
   
-7.	Unplug and re-plug the dongle.  
+7. Unplug and re-plug the dongle.  
  
 ***  
 
@@ -121,6 +121,7 @@ _Figure 8: Wavetool Software Main Window_
 **i. Updating Firmware**
 
 Please follow the steps below to update the firmware for the watch.
+- Please remove all the USB Serial Devices and the BLE Dongle since Wavetool automatically selects the first device COM port for updating the firmware   
 - Attach the watch to the charging cradle.  
 - Connect the watch to the PC through USB.  
 - Open Wavetool Software.  
@@ -128,6 +129,8 @@ Please follow the steps below to update the firmware for the watch.
 - Select ‘Perseus’.  
 - Hold down both the ‘Navigation’ and ‘Action’ buttons for 5 seconds.  
 - Click on ‘Continue’ to finish the Firmware update.  
+
+Note: In case after hitting continue, wavetool selects incorrect com port to upload the firmware, remove the dongle connected to your computer and try again.   
 
 ![F9](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure9FirmwareUpdateWindowinWavetool.png)    
 _Figure 9: Firmware Update Window in Wavetool_      
