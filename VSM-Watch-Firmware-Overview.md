@@ -59,7 +59,7 @@ ADI VSM watch is a product designed to showcase the capabilities of the sensors 
     The different sections covered in this document are:  
     - Overview of VSM watch  
     - Configurations and Settings  
-    - Wavetool Usage  
+    - Firmware Applications and Packet Format  
     - FAQs  
 
 - **References**  
@@ -410,11 +410,54 @@ This is BIA body impedance measurement application and it is responsible for con
 
 ### **6. Low Touch (LT) Application**	
 
-Low touch (LT) allows for a few unique features when using the watch. It essentially allows the watch to be preconfigured to automatically log specific data streams if the watch is on the user’s wrist – when it is off the wrist, the device will stop logging and then go to a lower power state.  
-The LT application uses the cap sensor AD7156 for person/touch detection. The configuration of the AD7156 will be available either through a default configuration or a customer configuration – such that the device can be tuned to specific customer requirements.  
-The LT application makes use of either the DCB block, ADI_DCB_GENERAL_BLOCK_IDX in the NOR flash or the USER_CONFIG.LOG present in the NAND Flash to run the preconfigured M2M2 commands upon person’s wrist detect ON and OFF. When both the DCB config as well as USER_CONFIG are present, the former config takes precedence.  
-WT is to be used to write the LT configuration file – either the DCB file or the NAND config file onto the Watch. Deletion of the config file is also done with the tool. When Watch is turned ON, the Low Touch application also gets launched, if the config files are present. This means that with Wrist ON or Wrist OFF detected, LT logging also happens for the combination as put in the config files. LT application could be enabled or disabled from the LT application page on the Watch display.     
-Currently the config files supported from the WT for LT application is for the various use-cases UC1,2,3,4,5 supported from the MultiView.   
+Low touch (LT) allows for a few unique features when using the watch. It essentially allows the watch to be preconfigured to automatically log specific data streams if the watch is on the user’s wrist – when it is off the wrist, the device will stop logging and then go to a lower power state. This mode is used to start/stop logging without the use of button/tool.  
+
+1. LT Config file creation    
+
+The LT application uses the capacitive sensor AD7156 for wrist detection. The configuration of the AD7156 will be available either through a default configuration within the firmware or a customer configuration to be put within ADI_DCB_AD7156_BLOCK_IDX – such that the device can be tuned to specific customer requirements.    
+
+The LT application makes use of either the DCB block, ADI_DCB_GENERAL_BLOCK_IDX in the NOR flash or the USER_CONFIG.LOG present in the NAND Flash to run the preconfigured M2M2 commands upon wrist detect ON and OFF. When both the DCB config as well as USER_CONFIG are present, the former config takes precedence.   
+
+AWT is to be used to write the LT configuration file – either the DCB file or the NAND config file onto the Watch. Deletion of the config file is also done with the AWT. When Watch is turned ON, the Low Touch application also gets launched, if the config files are present. This means that with Wrist ON or Wrist OFF detected, LT logging also happens for the combination as put in the config files. LT application can be configured from the LT application page on the AWT.   
+
+Currently the config files supported from the AWT for LT application is for the various use-cases UC1,2,3,4,5 supported from the MultiView. AWT allows the user to select any of the five multi view use-cases with different sensor streams and their configuration settings such as mode of operation, sampling frequency etc. AWT converts the user selected options into corresponding m2m2 commands and loads into the NAND flash/DCB of the watch.    
+
+ Once LT config file is written into the Watch from LT Logging View of the MultiView, the user can disconnect from the WT, to do further logging tests. On connecting a Watch to AWT, it detects if LT application is active. User should accept to switch Watch to normal mode to continue using the AWT. The LT config files (both ADI_DCB_GENERAL_BLOCK_IDX and USER_CONFIG.LOG) get deleted when the Watch switches to the normal mode. Switching to normal mode, from LT mode fails, if LT logging is in progress. Watch needs to be taken off the wrist, to stop LT logging. If even after removing the Watch, LT logging continues, this can happen if LT tuning is not proper – user can disable LT app from the Watch display. From LOW_TOUCH_LOGGING page in Display and within that the LT APP sub-page, press select button to disable the LT Application. After this connect Watch to AWT and accept to switch to Normal mode. If there is ADI_DCB_WRIST_DETECT_BLOCK_IDX present, user option will be taken whether to delete this DCB or not. More details on ADI_DCB_WRIST_DETECT_BLOCK_IDX is given in "section 4 LT Application Tuning" below.    
+
+2.  Wrist on/off detection   
+
+The on or off wrist event detection on watch works on the principle of capacitive sensing. When the watch is placed on the skin, the capacitance value goes low, and goes high when it is taken off from the skin. For objects like table, books, mouse pad, metal, wood (except for objects like static shield bags/covers) etc., there will be slight incremental change in the capacitance value, but it is considerably less compared to that of change coming from human skin. Based on this change, firmware will detect whether the watch is on wrist or not. To avoid interpreting the spurious capacitive signals during the watch on/off wrist event, time limits have been put to filter out such signals. The watch must be placed on wrist for at least 5 seconds to consider it as valid watch-on-wrist event. Similarly watch must be placed off the wrist for at least 3 seconds to consider it as valid watch-off-wrist event.   
+
+Once the valid watch-on-wrist event is detected, firmware will send the command to start the low touch logging. Config file from the DCB/NAND flash is read and then it checks if the memory is full or maximum file count is reached (Logging will not start if memory is full or the maximum data file count of 62 is reached). If all prerequisites are met, then it starts sending and handling the m2m2 commands from the config file read.   
+
+Once the valid watch-off-wrist event is detected, firmware will send the commands already read from the config file, to stop the low touch logging.   
+
+Error conditions during the start or stop of the low touch logging will be indicated on the Watch display. The error response will be sent to the tool if it is connected.   
+
+3. LT app in bootup sequence   
+
+While booting up, the firmware checks whether the config file is stored on the DCB/NAND flash. If the config file is found, then the watch will configure itself in low touch mode, else it continues with normal mode.  
+
+Once watch configures in low touch mode, the firmware will start logging the sensor streams mentioned in the config file once the watch-on-wrist event is detected.  
+
+4. LT Application Tuning  
+
+The wrist detection is based on capacitance change that is detected by the touch sensor, at watch bottom and connected to AD7156. There would a change in capacitance, when watch is placed on wrist from where it was kept initially – another surface like air or a table. This difference in capacitance is not a fixed value and varies between person to person and even from one watch to another. To improve the accuracy for wrist detection and thus to improve the LT application, the latter works with a default firmware lcfg, which is reconfigurable.   
+
+Current lcfg parameters for LT Application is captured in table below:   
+
+| Index | Field | Default value in firmware | Remark
+|:---|:---|:---|:---|
+| 0 | LT_APP_LCFG_ONWR_TIME | 5 sec | Time for the watch to be kept On Wrist to start the LT logging |       
+| 1 | LT_APP_LCFG_OFFWR_TIME | 3 sec | Time for the watch to be taken Off Wrist to stop the LT logging |   
+| 2 | LT_APP_LCFG_AIR_CAP_VAL | 1380 uF | Capacitance value sensed by bottom touch sensor when watch is placed on Air |     
+| 3 | LT_APP_LCFG_SKIN_CAP_VAL | 1340 uF | Capacitance value sensed by bottom touch sensor when watch is placed on Skin |    
+
+
+Firmware provides support to change the default firmware lcfg or write this to DCB as ADI_DCB_WRIST_DETECT_BLOCK_IDX. Following the instructions from AWT, LT Application can be tuned to make it work consistently and accurately for that person from that Watch. If tuning has been done to modify the default lcfg, it would be lost after a Watch reset. Adding the LT application lcfg into the DCB, would retain it even after a Watch reset. Having a DCB configuration would override the default firmware lcfg.   
+
+To use the LT Tuning View from the AWT, the user needs to know what is the air capacitance and skin capacitance which needs to be configured. For this, the user needs to connect Watch with AWT via BLE, go to MultiView, select the Low touch logging icon, enter the Tuning View and follow the instructions there. From Tuning view, when Read button against the Current capacitance box is pressed, it reads the LT capacitance. Note down the air capacitance by placing the Watch face in air, without touching bottom touch sensors and then press the read button next to Current Capacitance box, to get the reading for the air capacitance. And similarly, skin capacitance by placing the Watch bottom touch sensor on the wrist with straps tightened. It is suggested to enter the minimum value seen, of some 10 trials for the air capacitance and maximum value seen, of 10 trials for the skin capacitance. These values can be entered from the LT Tuning view of AWT, to fine tune the LT application to make on wrist and off wrist reliable.   
+   
 
 ### **7. System application**	
 
@@ -468,8 +511,14 @@ The study watch comes embedded with couple of algorithms, which process the raw 
 - **Heart Rate Monitoring (HRM) algorithm**  
 This algorithm measures heart rate using PPG/ADPD signal while removing the motion-based interference. It operates on a single channel PPG/ADPD signal, together with 3-axis accelerometer data to produce the heart rate. The algorithm is provided as a pre-built Cortex-M4 library along with header file. It is designed to work with PPG and accelerometer data at 50Hz.    
 
-- **Pedometer algorithm**  
-The pedometer algorithm processes the data from the accelerometer and determines the step count. Since the algorithm requires data at 25Hz, the incoming accelerometer data is decimated to get this rate.
+- **Pedometer algorithm**   
+The pedometer algorithm processes the data from the accelerometer and determines the step count. Since the algorithm requires data at 25Hz, the incoming accelerometer data is decimated to get this rate.   
+
+- **Signal Quality Index (SQI) algorithm**   
+PPG signals collected via wearable devices are prone to noise sources and other artefacts that negatively impact the measurement accuracy of the sensor. The Signal Quality Index (SQI) algorithm gives a score (index) for each time window/segment of PPG data in order to determine if it is of a sufficiently high quality to be useful for other vital sign extraction or clinical diagnostic algorithms estimate of the heart rate. The SQI feature is supported for PPG signal frequencies ranging from 25-100Hz. The SQI score is a floating-point value between 0(poor signal quality) and 1(excellent quality). The WT has option to display the SQI in all use-case views. The SQI can be calculated on any of the Green, Red, IR or Blue LEDs present on watch.   
+
+- **ECG Heart Rate algorithm**   
+This algorithm measures heart rate from the ECG signal by detecting the QRS peak of the ECG signal. The algorithm is provided as a pre-built Cortex-M4 library along with header file. It is designed to work with ECG signal with ODR up to 200Hz.
   
 
 ***
