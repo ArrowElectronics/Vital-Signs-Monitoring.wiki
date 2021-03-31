@@ -1,9 +1,4 @@
-
-
-***
-# VITAL SIGNS MONITORING (VSM) WATCH
-### Product Datasheet
-***
+#### Product Datasheet
 
 **FEATURES**
 * Vital signs monitoring platform.
