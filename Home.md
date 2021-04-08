@@ -206,7 +206,7 @@ For information on the VSM Watch Software, please refer to the VSM Watch Softwar
 
 To minimize the power line interference (50 Hz/60 Hz) and improve the quality of the output signal, it is recommended to use the BLE link.
 
-**PHOTOPLETHYSMOGRAPHY (PPG) - ![ADPD4100](https://www.analog.com/en/products/adpd4100.html)**  
+**PHOTOPLETHYSMOGRAPHY (PPG) - [ADPD4100](https://www.analog.com/en/products/adpd4100.html)**  
 
 The ADPD4100 operates as a complete multimodal sensor front end, stimulating up to eight LEDs (four on the VSM Watch) and measuring the return signal on up to eight separate current inputs. Twelve time slots are available, enabling 12 separate measurements per sampling period.  
 The data output and functional configuration utilize an I2C interface on the ADPD4001 or a serial port interface (SPI) on the ADPD4000. The control circuitry includes flexible LED signaling and synchronous detection. The devices use a 1.8 V analog core and 1.8 V/3.3 V compatible digital input/output (I/O).  
@@ -238,13 +238,13 @@ _Table 4. Electrical Connections to the ADPD4100 LED Current Sinks_
 
 For more details on how to configure various slots of ADPD4100 and other configuration information check ADPD4100 datasheet from below link https://www.analog.com/media/en/technical-documentation/data-sheets/adpd4100-4101.pdf  
 
-**MOTION AND ACTIVITY - ![ADXL362](http://www.analog.com/ADXL362?doc=EVAL-HCRWATCHZ-UG-1221.pdf)**  
+**MOTION AND ACTIVITY - [ADXL362](http://www.analog.com/ADXL362?doc=EVAL-HCRWATCHZ-UG-1221.pdf)**  
 
 Motion is sensed by the ADXL362, an ultra-low power, 3-axis, ±2 g/±4 g/±8 g digital output high resolution (1 mg/LSB) accelerometer. Its power consumption is 1.8 µA at 100 samples per second (SPS) and 3.0 µA at 400 SPS, while its motion activated wake-up mode only requires 270 nA.  
 A pedometer algorithm is embedded for evaluation that can be enabled in Wavetool.  
 Check ADXL362 datasheet for more details on various configuration options available for this part https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL362.pdf.
 
-**ELECTROCARDIOGRAPHY - ![AD8233](http://www.analog.com/AD8233?doc=EVAL-HCRWATCHZ-UG-1221.pdf)**  
+**ELECTROCARDIOGRAPHY - [AD8233](http://www.analog.com/AD8233?doc=EVAL-HCRWATCHZ-UG-1221.pdf)**  
 
 The AD8233 is a 50 µA 2.0 mm × 1.7 mm WLCSP low noise single lead analog output biopotential front end.  
 
