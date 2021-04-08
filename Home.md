@@ -1,4 +1,4 @@
-# Vital Signs Monitoring (VSM) Watch
+# 1. Vital Signs Monitoring (VSM) Watch
 
 #### Product Datasheet
 
@@ -58,7 +58,7 @@ This device is provided for evaluation and development purposes only. It is not 
 
 ***
 
-## EVALUATION PLATFORM OVERVIEW
+## 2. EVALUATION PLATFORM OVERVIEW
 
 ![Figure 1. Overview of ADI VSM Watch Platform](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure1.OverviewofADIVSMWatchPlatform.png)    
 _Figure 1. Overview of ADI VSM Watch Platform_    
@@ -87,7 +87,7 @@ _Figure 8. Simplified Electrical Block Diagram_
 
 ***
 
-## EVALUATION PLATFORM  
+## 3. EVALUATION PLATFORM  
 
 **OVERVIEW**  
 
@@ -202,7 +202,7 @@ For information on the VSM Watch Software, please refer to the VSM Watch Softwar
 
 ***
 
-## VITAL SIGNS MONITORED  
+## 4. VITAL SIGNS MONITORED  
 
 To minimize the power line interference (50 Hz/60 Hz) and improve the quality of the output signal, it is recommended to use the BLE link.
 
@@ -307,7 +307,7 @@ _Table 8. Electrical Specifications of the Signal Chain That Measures Skin Tempe
 
 ***
 
-## USE CASES
+## 5. USE CASES
 
 Basic modes of operation have been designed for the VSM Watch that are selectable by supplied Device Configuration Files:
 * High Performance PPG
@@ -379,7 +379,7 @@ _Table 13. Default AD8233 Configuration for each Use Case:_
 
 ***
 
-## EMBEDDED ALGORITHMS FOR EVALUATION  
+## 6. EMBEDDED ALGORITHMS FOR EVALUATION  
 
 Basic algorithms are included with the VSM Watch to demonstrate this type of functionality. More advanced algorithms with specific device configurations are provided here.  
   
@@ -406,7 +406,7 @@ This algorithm measures heart rate from the ECG signal by detecting the QRS peak
 
 ***
 
-## BATTERY LIFE AND MEMORY FOOTPRINT
+## 7. BATTERY LIFE AND MEMORY FOOTPRINT
 
 **BATTERY LIFE**  
 
@@ -445,7 +445,7 @@ _Table 10. Memory Capacity (in Hours) for Different Use Cases_
   
 ***
 
-## FCC COMPLIANCE STATEMENT  
+## 8. FCC COMPLIANCE STATEMENT  
 
 This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions:  
     1. this device may not cause harmful interference, and  
