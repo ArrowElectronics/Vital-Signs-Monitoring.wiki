@@ -58,6 +58,11 @@ This device is provided for evaluation and development purposes only. It is not 
 &nbsp;&nbsp;&nbsp;&nbsp;[3.6 DISPLAY INDICATORS ](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#36-display-indicators)   
 &nbsp;&nbsp;&nbsp;&nbsp;[3.7 SOFTWARE TOOLS](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#37-software-tools)   
   [4. VITAL SIGNS MONITORED](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#4-vital-signs-monitored)   
+&nbsp;&nbsp;&nbsp;&nbsp;[4.1 PHOTOPLETHYSMOGRAPHY (PPG) - ADPD4100](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#4-vital-signs-monitored)      
+&nbsp;&nbsp;&nbsp;&nbsp;[4.2 MOTION AND ACTIVITY - ADXL362](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#4-vital-signs-monitored)     
+&nbsp;&nbsp;&nbsp;&nbsp;[4.3 ELECTROCARDIOGRAPHY - AD8233(https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#4-vital-signs-monitored)   
+&nbsp;&nbsp;&nbsp;&nbsp;[4.4 BIO-IMPEDANCE – AD5940](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#4-vital-signs-monitored)     
+&nbsp;&nbsp;&nbsp;&nbsp;[4.5 SKIN AND AMBIENT TEMPERATURE](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#4-vital-signs-monitored)  
   [5. USE CASES](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#5-use-cases)  
   [6. EMBEDDED ALGORITHMS FOR EVALUATION](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#6-embedded-algorithms-for-evaluation)  
   [7. BATTERY LIFE AND MEMORY FOOTPRINT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#7-battery-life-and-memory-footprint)  
@@ -213,7 +218,7 @@ For information on the VSM Watch Software, please refer to the VSM Watch Softwar
 
 To minimize the power line interference (50 Hz/60 Hz) and improve the quality of the output signal, it is recommended to use the BLE link.
 
-**PHOTOPLETHYSMOGRAPHY (PPG) - [ADPD4100](https://www.analog.com/en/products/adpd4100.html)**  
+### **4.1 PHOTOPLETHYSMOGRAPHY (PPG) - [ADPD4100](https://www.analog.com/en/products/adpd4100.html)**  
 
 The ADPD4100 operates as a complete multimodal sensor front end, stimulating up to eight LEDs (four on the VSM Watch) and measuring the return signal on up to eight separate current inputs. Twelve time slots are available, enabling 12 separate measurements per sampling period.  
 The data output and functional configuration utilize an I2C interface on the ADPD4001 or a serial port interface (SPI) on the ADPD4000. The control circuitry includes flexible LED signaling and synchronous detection. The devices use a 1.8 V analog core and 1.8 V/3.3 V compatible digital input/output (I/O).  
@@ -245,13 +250,13 @@ _Table 4. Electrical Connections to the ADPD4100 LED Current Sinks_
 
 For more details on how to configure various slots of ADPD4100 and other configuration information check ADPD4100 datasheet from below link https://www.analog.com/media/en/technical-documentation/data-sheets/adpd4100-4101.pdf  
 
-**MOTION AND ACTIVITY - [ADXL362](http://www.analog.com/ADXL362?doc=EVAL-HCRWATCHZ-UG-1221.pdf)**  
+### **4.2 MOTION AND ACTIVITY - [ADXL362](http://www.analog.com/ADXL362?doc=EVAL-HCRWATCHZ-UG-1221.pdf)**  
 
 Motion is sensed by the ADXL362, an ultra-low power, 3-axis, ±2 g/±4 g/±8 g digital output high resolution (1 mg/LSB) accelerometer. Its power consumption is 1.8 µA at 100 samples per second (SPS) and 3.0 µA at 400 SPS, while its motion activated wake-up mode only requires 270 nA.  
 A pedometer algorithm is embedded for evaluation that can be enabled in Wavetool.  
 Check ADXL362 datasheet for more details on various configuration options available for this part https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL362.pdf.
 
-**ELECTROCARDIOGRAPHY - [AD8233](http://www.analog.com/AD8233?doc=EVAL-HCRWATCHZ-UG-1221.pdf)**  
+### **4.3 ELECTROCARDIOGRAPHY - [AD8233](http://www.analog.com/AD8233?doc=EVAL-HCRWATCHZ-UG-1221.pdf)**  
 
 The AD8233 is a 50 µA 2.0 mm × 1.7 mm WLCSP low noise single lead analog output biopotential front end.  
 
@@ -281,7 +286,7 @@ Check AD8233 datasheet for more details of the part https://www.analog.com/media
 
 The charging cradle provides a secondary micro-USB connection to be used with external wired electrodes.  
 
-**BIO-IMPEDANCE – AD5940**  
+### **4.4 BIO-IMPEDANCE – AD5940**  
 
 Impedance is measured using the AD5940 Impedance AFE. Proper electrical contact between these two electrodes and the skin is critical for accurate and reliable long-term measurement. Adequate tightness of the watch strap helps achieve a proper contact and wearing the watch beside (but not on top of) the lunar styloid process (the protruding wrist bone) also helps ensure a reliable and high-quality measurement.  
 Note that these two electrodes are also used by the ECG measurement, which temporarily shorts them together. Therefore, the impedance measurement is not valid while the ECG measurement is ongoing.  
@@ -302,7 +307,7 @@ _Table 7. Electrical Specifications of the AD5940_
 
 check AD5940 data sheet for more details on configuration and usage of the part https://www.analog.com/media/en/technical-documentation/data-sheets/AD5940-5941.pdf.  
 
-**SKIN AND AMBIENT TEMPERATURE**  
+### **4.5 SKIN AND AMBIENT TEMPERATURE**  
 
 The skin temperature measurement is based on a thermistor (NTCG104EF104FTDSX). The thermistor used in the skin temperature measurement is thermally coupled to the bottom of the watch. This thermistor is connected to one of the analog inputs of the ADPD4100 and its performance is heavily dependent on the mechanical connection that is made to the body. Being said that this version of watch has a poor heat conduction between the thermistor and watch body which results is larger inaccuracy in the temperature data then theoretical value of 0.2⁰C. To overcome this shortcoming user is allowed to configure a temperature correction factor using Analog WaveTool depending on the temperature deviation seen in their device. The procedure to configure the correction factor is explained in detail in the getting started guide.     
 
