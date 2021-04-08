@@ -47,14 +47,14 @@ This device is provided for evaluation and development purposes only. It is not 
 
 ## TABLE OF CONTENTS  
   
-  [1. VITAL SIGNS MONITORING (VSM) WATCH](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#vital-signs-monitoring-vsm-watch)  
-  [2. EVALUATION PLATFORM OVERVIEW](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#evaluation-platform-overview)  
-  [3. EVALUATION PLATFORM](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#evaluation-platform)  
-  [4. VITAL SIGNS MONITORED](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#vital-signs-monitored)  
-  [5. USE CASES](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#use-cases)  
-  [6. EMBEDDED ALGORITHMS FOR EVALUATION](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#embedded-algorithms-for-evaluation)  
-  [7. BATTERY LIFE AND MEMORY FOOTPRINT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#battery-life-and-memory-footprint)  
-  [8. FCC COMPLIANCE STATEMENT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#fcc-compliance-statement)  
+  [1. VITAL SIGNS MONITORING (VSM) WATCH](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#1-vital-signs-monitoring-vsm-watch)  
+  [2. EVALUATION PLATFORM OVERVIEW](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#2-evaluation-platform-overview)  
+  [3. EVALUATION PLATFORM](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#3-evaluation-platform)  
+  [4. VITAL SIGNS MONITORED](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#4-vital-signs-monitored)  
+  [5. USE CASES](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#5-use-cases)  
+  [6. EMBEDDED ALGORITHMS FOR EVALUATION](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#6-embedded-algorithms-for-evaluation)  
+  [7. BATTERY LIFE AND MEMORY FOOTPRINT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#7-battery-life-and-memory-footprint)  
+  [8. FCC COMPLIANCE STATEMENT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#8-fcc-compliance-statement)  
 
 ***
 
