@@ -4,8 +4,7 @@
 
 ## Table of Contents
 1. [Introduction](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#1-introduction)	  
-    - Purpose	  
-    - Scope	  
+&emsp;1.1 Purpose     
 
 2. [Hardware](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#2-hardware)	  
     - Watch Connections	  
@@ -37,48 +36,42 @@
   
 ## 1. INTRODUCTION	  
 
-ADI VSM watch is a product designed to showcase the capabilities of the sensors for measuring the vital signs monitoring.  
+The ADI VSM Study Watch is a product designed to showcase the capabilities of ADI’s sensors for measuring vital signs.  
 
 ![Figure 1: VSM Watch Framework](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure1VSMWatchFramework.png)   
-_Figure 1: VSM Watch Framework_   
+_Figure 1: ADI VSM Watch Framework_   
 
 
 **Purpose**  
 
-This purpose of this document is to explain the steps to connect and run the watch to analyze the VSM application data using the Wavetool Software.  
-
-**Scope**  
-
-The different sections covered in this document are:  
-- Hardware Connections  
-- Quick start guide to run PPG application  
-- Quick start guide to run multiple applications  
+The purpose of this document is to explain the steps on how to connect and run the ADI VSM Study Watch to analyze VSM application data using ADI’s Wavetool Software.  
 
 ***
 
 ## 2. HARDWARE	  
 
-Please refer to the product datasheet for detailed hardware information. The watch comes with a charging cradle – with micro USB charging capability.
+Please refer to the to the ADI VSM Study Watch datasheet for detailed hardware information.  
+The watch comes with a charging cradle – with micro USB charging capability   
 
 ![Figure 2: Watch with charging cradle](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure2Watchwithchargingcradle.png)   
-_Figure 2: Watch with charging cradle_ 
+_Figure 2: ADI VSM Study Watch with charging cradle_ 
 
 
-**Watch Connections**  
-- **Boot mode Buttons**  
+## 2.1 Watch Connections  
+### &emsp; 2.1.1 Boot mode Buttons   
 
 ![F3](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure3NavigateandActionButtons.png)    
 _Figure 3: Navigate and Action Buttons_   
 
-- **USB Connections**    
+### &emsp; 2.1.2 USB Connections       
 There are two micro USB ports in the cradle.    
-> * Data micro USB port for charging and connecting to the Wavetool   
-> * External electrode micro USB port for connecting to the external electrode  
+* Data micro USB port for charging and connecting to the Wavetool   
+* External electrode micro USB port for connecting to the external electrode  
 
 _Figure 3A: USB Connection_    
 
    
-**Nordic BLE Dongle Setup**  
+### &emsp; 2.1.3 Nordic BLE Dongle Setup     
 
 To connect the watch in the Wavetool software using BLE the user needs to program the [nRF52840 Dongle](https://www.nordicsemi.com/Software-and-tools/Development-Kits/nRF52840-Dongle/Download#infotabs). Please follow the steps below to program the BLE dongle to be discovered as a COM port in Wavetool.  
 
@@ -118,7 +111,7 @@ The below sections will detail the steps involved in connecting the Wavetool to 
 ![F8](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure8WavetoolSoftwareMainWindow.png)    
 _Figure 8: Wavetool Software Main Window_      
   
-**i. Updating Firmware**
+### &emsp; 3.1 Updating Firmware  
 
 Please follow the steps below to update the firmware for the watch.
 - Please remove all the USB Serial Devices and the BLE Dongle since Wavetool automatically selects the first device COM port for updating the firmware   
@@ -135,21 +128,20 @@ Note: In case after hitting continue, wavetool selects incorrect com port to upl
 ![F9](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure9FirmwareUpdateWindowinWavetool.png)    
 _Figure 9: Firmware Update Window in Wavetool_      
   
-**ii. Connecting to the Watch**
+### &emsp; 3.2 Connecting to the Watch   
 
-- **Connecting using USB (Cradle)**	  
+### &emsp; 3.2.1 Connecting using USB (Cradle)	 
 
-    - Attach the watch to the charging cradle.  
-    - Connect the watch to the PC through USB.  
-    - Open Wavetool Software.  
-    - Click on Connect, then select Cable option.  
-    - Select the appropriate COM port and connect.  
+- Attach the watch to the charging cradle.   
+- Connect the watch to the PC through via USB(Recommended not to use USB hub).   
+- Open Wavetool Software.  
+- Click on Connect, then select Cable option.  
+- Select the appropriate COM port of the watch and connect. You can refer the device manager to find the watch COM port.   
 
 ![F10](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure10USBCableconnectiontotheWatch.png)    
 _Figure 10: USB Cable connection to the Watch_     
   
-- 
-    - On successful connection the following message will be displayed after that WT will display the supported applications.   
+- On successful connection the following message will be displayed after that WT will display the supported applications.      
 
 ![F11](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure11DeviceConnected.png)    
 _Figure 11 : Device Connected_   
@@ -157,22 +149,77 @@ _Figure 11 : Device Connected_
 ![F12](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure12ApplicationSelection.png)    
 _Figure 12 : Application Selection_    
 
-- **Connecting using BLE**	  
+### &emsp; 3.2.2 Connecting using BLE  	  
 
-    - Connect the BLE dongle to the PC.  
-    - Update the BLE firmware as explained in Section - `Nordic BLE Dongle Setup` above.  
-    - Open Wavetool Software.  
-    - Click Connect, then select BLE option.  
-    - Select the appropriate COM port and click on ‘Scan’.  
+- Connect the BLE dongle to the PC.  
+- Update the BLE firmware as explained in Section 2.1.3 (If needed).    
+- Open Wavetool Software.  
+- Click Connect, then select BLE option.  
+- Select the appropriate COM port and click on ‘Scan’.  
 
 ![F13](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure13BLEConnection.png)    
 _Figure 13 : BLE Connection_     
 
-- 
-    - Select the BLE device from the list shown and double click to connect.  
-    - On successful connection “Watch Found” message will be displayed after that WT displays the supported applications.   
+- Select the BLE device from the list shown and double click to connect. MAC ID of the watch could be read from Settings- > MAC id sub page. On plugging in dongle to WT & scanning, MAC ID of the watch could be checked against the scan list shown in WT.    
+- On successful connection “Watch Found” message will be displayed after that WT displays the supported applications.   
 
-**iii. Running the PPG View**  
+### &emsp; 3.3 Basic Wavetool View Controls    
+&emsp;   
+Basic View Controls   
+
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+&emsp;   
+
+The controls of the view are as explained below:  
+1. **Play**: Start streaming data from the sensors  
+2. **Stop**: Stop streaming data from the sensors and clear the plots  
+3. **Pause**: Pause the streaming and show the current data on the plots  
+4. **Settings**: Opens the configuration settings to set the configuration for the use case.  
+5. **UDP**: Send the graph data through the UDP  
+6. **Nandflash logging**: Logs the selected data streams into the NAND Flash  
+7. **Log**: Save the data from the sensors into a JSON and CSV file in local PC  
+8. **DCB (Device Configuration Block) Access**: The nRF52840 MCU has a NOR flash which enables user to save and load the config in the local flash. This utility will enable users to write, read, erase the config in the NOR flash  
+9. **Low Touch (LT) Logging**: This allows user to configure the LT configuration via nandflash and DCB. LT config and tuning view is explained separately in the upcoming sections  
+10. **Filter**: This allows user to set an appropriate filter for the raw PPG data stream.  
+&emsp; a. **Type**: The filter type is to choose the type of the filter like BandPass (BP), Moving Average or Low Pass and is limited to a set of filters defined in the ‘<WAVETOOL_INSTALL_FOLDER >\etc\FilterConfig\FilterType.json’ file.    
+&emsp; **Tap Count**: The number of taps for the filter type chosen   
+11. **AGC (Automatic Gain Control)**: This option is to enable or disable the AGC for the LED which is selected in the slot selection   
+12. **SQI (Signal Quality Index)**: The SQI feature is supported for PPG signal frequencies ranging from 25-100Hz. The SQI score is a floating-point value between 0(poor signal quality) and 1(excellent quality).     
+
+### &emsp; 3.4 Multiview Application    
+
+This is the application which will enable users to analyse a combination of VSM applications in a single view    
+
+### &emsp; 3.4.1 Running Use-cases for the Multiview   
+
+### &emsp; 3.4.2 Multiview Usecases   
+
+### &emsp; 3.4.3 Configuring Use-cases for the Multiview   
+
+### &emsp; 3.4.4 Multiview Controls   
+
+### &emsp; 3.4.5 Configuring Settings for the Applications in Multiview   
+
+### &emsp; 3.3 Running the PPG View     
 
 - Open the Wavetool.  
 - Update the firmware for the Perseus watch.  
