@@ -1,6 +1,6 @@
 # 1. Vital Signs Monitoring (VSM) Watch
 
-#### Product Datasheet
+### Product Datasheet
 
 **FEATURES**
 * Vital signs monitoring platform.
@@ -49,15 +49,15 @@ This device is provided for evaluation and development purposes only. It is not 
   
   [1. VITAL SIGNS MONITORING (VSM) WATCH](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#1-vital-signs-monitoring-vsm-watch)  
   [2. EVALUATION PLATFORM OVERVIEW](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#2-evaluation-platform-overview)  
-  [3. EVALUATION PLATFORM](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#3-evaluation-platform)  
-    3.1 [OVERVIEW](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#31-overview)
-    3.2 [POWERING UP THE SYSTEM FOR THE FIRST TIME](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#32-powering-up-the-system-for-the-first-time)
-    3.3 [WATER RESISTANCE](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#33-water-resistance)
-    3.4 [BLUETOOTH USB PC DONGLE (NRF52840)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#34-bluetooth-usb-pc-dongle-nrf52840)
-    3.5 [BUTTONS](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#35-buttons)
-    3.6 [DISPLAY INDICATORS ](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#36-display-indicators)
-    3.7 [SOFTWARE TOOLS](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#37-software-tools)
-  [4. VITAL SIGNS MONITORED](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#4-vital-signs-monitored)  
+  [3. EVALUATION PLATFORM](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#3-evaluation-platform)   
+&nbsp;&nbsp;&nbsp;&nbsp;[3.1 OVERVIEW](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#31-overview)   
+&nbsp;&nbsp;&nbsp;&nbsp;[3.2 POWERING UP THE SYSTEM FOR THE FIRST TIME](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#32-powering-up-the-system-for-the-first-time)   
+&nbsp;&nbsp;&nbsp;&nbsp;[3.3 WATER RESISTANCE](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#33-water-resistance)  
+&nbsp;&nbsp;&nbsp;&nbsp;[3.4 BLUETOOTH USB PC DONGLE (NRF52840)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#34-bluetooth-usb-pc-dongle-nrf52840)   
+&nbsp;&nbsp;&nbsp;&nbsp;[3.5 BUTTONS](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#35-buttons)   
+&nbsp;&nbsp;&nbsp;&nbsp;[3.6 DISPLAY INDICATORS ](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#36-display-indicators)   
+&nbsp;&nbsp;&nbsp;&nbsp;[3.7 SOFTWARE TOOLS](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#37-software-tools)   
+  [4. VITAL SIGNS MONITORED](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#4-vital-signs-monitored)   
   [5. USE CASES](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#5-use-cases)  
   [6. EMBEDDED ALGORITHMS FOR EVALUATION](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#6-embedded-algorithms-for-evaluation)  
   [7. BATTERY LIFE AND MEMORY FOOTPRINT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#7-battery-life-and-memory-footprint)  
