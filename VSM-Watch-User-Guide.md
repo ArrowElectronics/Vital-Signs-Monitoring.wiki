@@ -225,9 +225,35 @@ Note: Deselecting the applications from application selection window before star
 
 ### &emsp; 3.4.2 Multiview Usecases   
 
-#### &emsp; 3.4.2.1 Usecase1 - ADPD High Performance
-#### &emsp; 3.4.2.1 Usecase1 - ADPD High Performance
-#### &emsp; 3.4.2.1 Usecase1 - ADPD High Performance
+#### &emsp; 3.4.2.1 Usecase1 - ADPD High Performance   
+
+&emsp; Usecase1 used to analyse the ADPD at high data rate. The default settings are ADPD – 500Hz, ADXL – 50Hz and Temperature – 1Hz   
+
+_Figure 16: Multiview ADPD + ADXL_    
+
+#### &emsp; 3.4.2.2 Usecase2 - ADPD + EDA      
+
+&emsp; Usecase2 used to analyse the EDA along with the ADPD application. The default settings are ADPD – 100Hz, ADXL – 50Hz, EDA – 30HZ ODR, 100Hz Excitation Frequency and Temperature – 1Hz   
+
+_Figure 17 : Multiview ADPD + EDA_   
+
+#### &emsp; 3.4.2.3 Usecase3 - Usecase3 - ADPD + ECG   
+
+&emsp; Usecase3 used to analyse the ECG along with the ADPD application. The default settings are ADPD – 100Hz, ADXL – 50Hz, ECG – 250HZ and Temperature – 1Hz   
+
+_Figure 18 : Multiview ADPD + ECG_
+
+#### &emsp; 3.4.2.4 Usecase4 - PPG + ECG (High Performance)    
+
+&emsp; Usecase4 used to analyse the PPG and ECG. The default settings are PPG – 50Hz, ECG – 1000HZ and Temperature – 1Hz  
+
+#### &emsp; 3.4.2.5 Usecase5 - ADPD Multislot    
+
+&emsp; Usecase5 used to analyse ADPD with multi slot settings and their AGC. The default settings are ADPD – 100Hz and ADXL – 50Hz   
+The slots selection and AGC settings can be changed in the slot selection window
+
+_Figure 20 : Slot selection_
+_Figure 21 : Multiview ADPD multislot_
 
 ### &emsp; 3.4.3 Configuring Use-cases for the Multiview   
 
