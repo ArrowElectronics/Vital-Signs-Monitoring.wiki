@@ -89,7 +89,7 @@ _Figure 8. Simplified Electrical Block Diagram_
 
 ## 3. EVALUATION PLATFORM  
 
-**OVERVIEW**  
+### **3.1 OVERVIEW**  
 
 The VSM Watch is a modular development, demonstration, and data collection platform for high performance vital signs monitoring applications based on Analog Devices analog front ends and sensors.  
 The platform optimized electrical and mechanical design hosts all the required circuits to sense, condition, digitize, process, store, and wirelessly transmit real-time, vital sign related data. This platform does the following:  
@@ -120,16 +120,16 @@ The USB cable is used for the following purposes:
 3. Download data stored in the internal flash memory for offline data analyses or other purposes.
 Only use the watch with the USB cable provided.  
 
-**POWERING UP THE SYSTEM FOR THE FIRST TIME**  
+### **3.2 POWERING UP THE SYSTEM FOR THE FIRST TIME**  
 
 The VSM Watch is shipped from the factory in an ultra-low-power shipment mode. To exit this power mode, place the watch into the cradle with connected USB cable providing power.  
 Before using the watch for the first time, fully charge the battery by connecting the VSM Watch to a PC or wall adaptor using the USB cable provided. A firmware upgrade may be required. Details can be found in the Firmware Upgrade section.  
 
-**WATER RESISTANCE**  
+### **3.3 WATER RESISTANCE**  
 
 The watch is IP68 rated. Despite this rating, please exercise caution if showering, swimming, or doing any other activity with the VSM Watch that exposes it directly to moisture.  
 
-**BLUETOOTH USB PC DONGLE (NRF52840)**  
+### **3.4 BLUETOOTH USB PC DONGLE (NRF52840)**  
 
 The VSM Watch platform leverages an off-the-shelf Nordic BLE dongle for communicating wirelessly with a PC. The nRF52840 is available for purchase separately through multiple online vendors. Custom FW for this dongle can be found at https://www.nordicsemi.com/Software-and-tools/Development-Kits/nRF52840-Dongle.  
 
@@ -137,7 +137,7 @@ The VSM Watch platform leverages an off-the-shelf Nordic BLE dongle for communic
 _Figure 10. BLE USB PC Dongle (nRF52840)_     
 
 
-**BUTTONS**  
+### **3.5 BUTTONS**  
 
 Two buttons are found on the side of the watch. An explanation of their uses is found in the tables below.  
 
@@ -166,7 +166,7 @@ _Table 3. Button Usage in Bootloader_
 |  Action + Navigate button Long press  |  Enter Watch app  |  7  |
 |  Action button Short press  |  No action  |  -  |
 
-**DISPLAY INDICATORS**  
+### **3.6 DISPLAY INDICATORS**  
 
 ![Starting Up](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W1StartingUp.png)    
 _Starting Up_    
@@ -196,7 +196,7 @@ _Settings Page_
 _About Page_    
 
 
-**SOFTWARE TOOLS**  
+### **3.7 SOFTWARE TOOLS**  
 
 For information on the VSM Watch Software, please refer to the VSM Watch Software User Guide.
 
