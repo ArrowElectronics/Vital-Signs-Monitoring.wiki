@@ -174,6 +174,9 @@ _Starting Up_
 ![Restart from any Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W2RestartfromAnyPage.png)    
 _Restart from any Page_     
 
+![Firmware Upgrade Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W2aFirmwareUpgrade.png)    
+_Firmware Upgrade Page_  
+
 ![Main Page Interface](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W3MainPageInterface.png)    
 _Main Page Interface_     
 
@@ -187,7 +190,10 @@ _Waveform Page_
 _Low Touch Page_    
 
 ![Settings Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W7SettingsPage.png)    
-_Settings Page_    
+_Settings Page_   
+
+![About Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W8AboutPage.png)    
+_About Page_    
 
 
 **SOFTWARE TOOLS**  
