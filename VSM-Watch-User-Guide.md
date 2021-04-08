@@ -211,7 +211,23 @@ This is the application which will enable users to analyse a combination of VSM 
 
 ### &emsp; 3.4.1 Running Use-cases for the Multiview   
 
+- Open Wavetool  
+- Update the firmware for the watch (If needed)  
+- Connect using BLE or USB  
+- Open Multiview under the Applications box.  
+- Select the necessary use case to be analysed  
+- Configure their settings such as Filter type, Slot selection, AGC Enable, etc.  
+- Press ‘Play’ to analyse the data streams  
+
+_Figure 15: Multiview_  
+
+Note: Deselecting the applications from application selection window before starting stream will remove the graph for that sensor and make more room for the sensor of interest  
+
 ### &emsp; 3.4.2 Multiview Usecases   
+
+#### &emsp; 3.4.2.1 Usecase1 - ADPD High Performance
+#### &emsp; 3.4.2.1 Usecase1 - ADPD High Performance
+#### &emsp; 3.4.2.1 Usecase1 - ADPD High Performance
 
 ### &emsp; 3.4.3 Configuring Use-cases for the Multiview   
 
