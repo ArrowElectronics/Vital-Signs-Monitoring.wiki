@@ -327,7 +327,7 @@ _Figure 28 : Low Touch Config_
 LowTouch Config window is to be used to write the LT configuration file – either the DCB file or the NAND config file onto the watch by clicking the Enable button. The corresponding message will be displayed as below  
 
 
-![FN29](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure\ 29LowTouchConfigSuccess.png)    
+![FN29](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure%2029LowTouchConfigSuccess.png)    
 _Figure 29 : Low Touch Config Success_   
 
 Deletion of the config file is also done using the Disable button, if LT logging is not started.  
