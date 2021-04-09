@@ -7,34 +7,34 @@
 &emsp;1.1 Purpose     
 
 2. [Hardware](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#2-hardware)	  
-&emsp;2.1 Watch Connections	  
-&emsp;&emsp;2.1.1 Boot mode Buttons     
-&emsp;&emsp;2.1.2 USB Connections	  
-&emsp;&emsp;2.1.3 Nordic BLE Dongle Setup	  
+&emsp;2.1 [Watch Connections](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#21-watch-connections)       
+&emsp;&emsp;2.1.1 [Boot mode Buttons](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-211-boot-mode-buttons)        
+&emsp;&emsp;2.1.2 [USB Connections](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-212-usb-connections)   	  
+&emsp;&emsp;2.1.3 [Nordic BLE Dongle Setup](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-213-nordic-ble-dongle-setup)    	  
 
 3. [Quick Start Guide](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#3-quick-start-guide)	  
-&emsp;3.1 Updating Firmware	  
-&emsp;3.2 Connecting to the Watch	  
-&emsp;&emsp;3.2.1 Connecting using USB (Cradle)	  
-&emsp;&emsp;3.2.2 Connecting using BLE	  
-&emsp;3.3 Basic Wavetool View Controls	  
-&emsp;3.4 Multiview Application	  
-&emsp;&emsp;3.4.1 Running Use-cases for the Multiview	  
-&emsp;&emsp;3.4.2 Multiview Usecases      
-&emsp;&emsp;&emsp;3.4.2.1 Usecase1 - ADPD High Performance    
-&emsp;&emsp;&emsp;3.4.2.2 Usecase2 - ADPD + EDA   
-&emsp;&emsp;&emsp;3.4.2.3 Usecase3 - ADPD + ECG    
-&emsp;&emsp;&emsp;3.4.2.4 Usecase4 - PPG + ECG (High Performance)   
-&emsp;&emsp;&emsp;3.4.2.5 Usecase5 - ADPD Multislot    
-&emsp;&emsp;3.4.3 Configuring Use-cases for the Multiview     
-&emsp;&emsp;3.4.4 Multiview Controls   
-&emsp;&emsp;&emsp;3.4.4.1 DCB Access    
-&emsp;&emsp;&emsp;3.4.4.2 Low Touch Configuration       
-&emsp;3.5 AWT Extension Modules	  
-&emsp;3.6 Logging Data in Local Files    	  
-&emsp;3.7 NAND Flash Logging     
-&emsp;&emsp;3.7.1 Logging in NAND Flash	   
-&emsp;&emsp;3.7.2 Retrieving data from NAND Flash	  
+&emsp;3.1 [Updating Firmware](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-31-updating-firmware)    	  
+&emsp;3.2 [Connecting to the Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-32-connecting-to-the-watch)   	  
+&emsp;&emsp;3.2.1 [Connecting using USB (Cradle)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-321-connecting-using-usb-cradle)    	  
+&emsp;&emsp;3.2.2 [Connecting using BLE](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-322-connecting-using-ble)    	  
+&emsp;3.3 [Basic Wavetool View Controls](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-33-basic-wavetool-view-controls)    	  
+&emsp;3.4 [Multiview Application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-34-multiview-application)    	  
+&emsp;&emsp;3.4.1 [Running Use-cases for the Multiview](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-341-running-use-cases-for-the-multiview)    	  
+&emsp;&emsp;3.4.2 [Multiview Usecases](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-342-multiview-usecases)          
+&emsp;&emsp;&emsp;3.4.2.1 [Usecase1 - ADPD High Performance](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-3421-usecase1---adpd-high-performance)       
+&emsp;&emsp;&emsp;3.4.2.2 [Usecase2 - ADPD + EDA](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-3422-usecase2---adpd--eda)      
+&emsp;&emsp;&emsp;3.4.2.3 [Usecase3 - ADPD + ECG](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-3423-usecase3---usecase3---adpd--ecg)       
+&emsp;&emsp;&emsp;3.4.2.4 [Usecase4 - PPG + ECG (High Performance)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-3424-usecase4---ppg--ecg-high-performance)      
+&emsp;&emsp;&emsp;3.4.2.5 [Usecase5 - ADPD Multislot](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-3425-usecase5---adpd-multislot)       
+&emsp;&emsp;3.4.3 [Configuring Use-cases for the Multiview](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-343-configuring-use-cases-for-the-multiview)        
+&emsp;&emsp;3.4.4 [Multiview Controls](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-344-multiview-controls)      
+&emsp;&emsp;&emsp;3.4.4.1 [DCB Access](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-3441-dcb-access)     
+&emsp;&emsp;&emsp;3.4.4.2 [Low Touch Configuration](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-3442-low-touch-configuration)           
+&emsp;3.5 [AWT Extension Modules](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-35-awt-extension-modules)    	  
+&emsp;3.6 [Logging Data in Local Files](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-36-logging-data-in-local-files)       	  
+&emsp;3.7 [NAND Flash Logging](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-37-nand-flash-logging)         
+&emsp;&emsp;3.7.1 [Logging in NAND Flash](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-371-logging-in-nand-flash)      
+&emsp;&emsp;3.7.2 [Retrieving data from NAND Flash](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-372-retrieving-data-from-nand-flash)     	  
 
 4. [FAQs](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#4-faqs)	    
 
