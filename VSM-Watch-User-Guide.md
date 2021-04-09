@@ -171,7 +171,7 @@ _Figure 13 : BLE Connection_
 &emsp;   
 Basic View Controls   
 
-![FN13](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/FigureBasicViewControls.png)    
+![FN13](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/FigureBasicViewControls.PNG)    
 
 The controls of the view are as explained below:  
 1. **Play**: Start streaming data from the sensors  
