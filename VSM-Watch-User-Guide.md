@@ -369,7 +369,7 @@ _Figure 34: Multi-view Configuration_
 
 Wavetool allows user to transfer graph data (applications selected in the use case) via UDP to an external application for post processing.   
 
-| Graph Data Sources |   
+| Graph Data Sources |  |   
 | :--- | :--- |  
 | ADPD4100 | 0XA1 |    
 | ADXL | 0XB0 |    
@@ -379,6 +379,7 @@ Wavetool allows user to transfer graph data (applications selected in the use ca
 | EDA | 0XC3 |    
 | TEMP | 0XC4 |    
 
+### **ADPD:**   
 
 | 0 | 1-2 |	3-4 | 5-8 |	9-20 | 21 |	22-23 | 24 -… |    |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -401,10 +402,101 @@ Wavetool allows user to transfer graph data (applications selected in the use ca
 | | [4] |
 | | 0 - Interrupt Data Not available |
 | | 1 - Interrupt Data Available |
-| Data | All data is in 8-byte doubles format. Dependent on Slot Info. The double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. See: [DoubleDataFormat](https://docs.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes?view=netframework-4.7.2%23System_BitConverter_GetBytes_System_Double_) |
-| Interrupt Status | data	All Interrupt data is in 8-byte doubles format. Where the double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. |
+| Data (Timestamp& Data) | All data is in 8-byte doubles format. Dependent on Slot Info. The double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. See: [DoubleDataFormat](https://docs.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes?view=netframework-4.7.2%23System_BitConverter_GetBytes_System_Double_) |
+| Interrupt Status data | All Interrupt data is in 8-byte doubles format. Where the double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. |
+   
+&nbsp;   
+   
+### **ADXL:**   
+
+| 0 | 1-2 |	3-4 | 5 | 6-8 | 9-10 | 11 -... |    
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |    
+| Source | Length | Seq No | No of Sample | Reserved (Header Info) | Reserved (Info) | Data (double – 8bytes each) | 
+
+
+|  |  |   
+|:---|:---|   
+| Source | 0xB0 – ADXL data packets |       
+| Length | Total UDP Packet Length |    
+| Seq No | Sequence number for packet count from 0 to 0xFFFF, rolls over |      
+| No of Sample | Number of samples in the packet |   
+| Data (Timestamp& Data) | All data is in 8-byte doubles format. Dependent on Slot Info. The double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. See: [DoubleDataFormat](https://docs.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes?view=netframework-4.7.2%23System_BitConverter_GetBytes_System_Double_). &emsp; Data format : [TS, X, Y, Z]  |   
 
 &nbsp;   
+
+   
+### **PPG:**   
+
+| 0 | 1-2 |	3-4 | 5 | 6-8 | 9-10 | 11 -... |    
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |    
+| Source | Length | Seq No | No of Sample | Reserved (Header Info) | Reserved (Info) | Data (double – 8bytes each) |   
+
+
+|  |  |   
+|:---|:---|   
+| Source | 0xC0 – PPG data packets |       
+| Length | Total UDP Packet Length |    
+| Seq No | Sequence number for packet count from 0 to 0xFFFF, rolls over |      
+| No of Sample | Number of samples in the packet |   
+| Data (Timestamp& Data) | All data is in 8-byte doubles format. Dependent on Slot Info. The double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. See: [DoubleDataFormat](https://docs.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes?view=netframework-4.7.2%23System_BitConverter_GetBytes_System_Double_). &emsp; Data format : [TS, ADPD, X, Y, Z, HR] |   
+
+&nbsp;   
+   
+### **ECG:**   
+
+| 0 | 1-2 |	3-4 | 5 | 6-8 | 9 | 10 | 11 | 12-13 | 14 -... |    
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |    
+| Source | Length | Seq No | No of Sample | Reserved (Header Info) | Sensor Type | Algo/Electrode Type | Lead Status | Reserved | Data (double – 8bytes each) |   
+
+
+|  |  |   
+|:---|:---|   
+| Source | 0xC2 – ECG data packets |       
+| Length | Total UDP Packet Length |    
+| Seq No | Sequence number for packet count from 0 to 0xFFFF, rolls over |      
+| No of Sample | Number of samples in the packet |   
+| Sensor Type | Sensor Info [3:0] <br /> 0 - AD7689 <br /> 1 - AD5940 <br /> 2 - AD4000 <br /> 3 - None <br /> Reserved [7:4] |   
+| Algo/Electrode Type | Algo Info [3:0] <br /> 0 - None <br /> 1 - Sport <br /> 2 - Monitor <br /> Electrode Info [7:4] <br /> 0 - None <br /> 1 - Case/Watch <br /> 2 - Lateral/External |   
+| Lead Status | Lead Info [1:0] <br /> 0 - OFF  <br /> 1 - ON  | 
+| Data (Timestamp& Data) | All data is in 8-byte doubles format. Dependent on Slot Info. The double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. See: [DoubleDataFormat](https://docs.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes?view=netframework-4.7.2%23System_BitConverter_GetBytes_System_Double_). &emsp; Data format : [TS, ECG, HR] |   
+
+&nbsp;   
+   
+### **TEMPERATURE:**   
+
+| 0 | 1-2 |	3-4 | 5 | 6-8 | 9 - 10 | 11 -... |    
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |   
+| Source | Length | Seq No | No of Sample | Reserved (Header Info) | Reserved (Info) | Data (double – 8bytes each) |    
+
+
+|  |  |   
+|:---|:---|   
+| Source | 0xC4 – Temperature data packets |       
+| Length | Total UDP Packet Length |    
+| Seq No | Sequence number for packet count from 0 to 0xFFFF, rolls over |      
+| No of Sample | Number of samples in the packet |   
+| Data (Timestamp& Data) | All data is in 8-byte doubles format. Dependent on Slot Info. The double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. See: [DoubleDataFormat](https://docs.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes?view=netframework-4.7.2%23System_BitConverter_GetBytes_System_Double_). &emsp; Data format : [TS, Temp1, Temp2] |   
+
+&nbsp;   
+   
+### **EDA:**   
+
+| 0 | 1-2 |	3-4 | 5 | 6-8 | 9 - 10 | 11 -... |    
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |   
+| Source | Length | Seq No | No of Sample | Reserved (Header Info) | Reserved (Info) | Data (double – 8bytes each) |    
+
+
+|  |  |   
+|:---|:---|   
+| Source | 0xC3 – EDA data packets |       
+| Length | Total UDP Packet Length |    
+| Seq No | Sequence number for packet count from 0 to 0xFFFF, rolls over |      
+| No of Sample | Number of samples in the packet |   
+| Impedance /Admittance | Sensor Info [3:0] <br /> 0 - Impedance <br /> 1 - Admittance |  
+| Data (Timestamp& Data) | All data is in 8-byte doubles format. Dependent on Slot Info. The double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. See: [DoubleDataFormat](https://docs.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes?view=netframework-4.7.2%23System_BitConverter_GetBytes_System_Double_). &emsp; Data format : [TS, Module, Phase] |   
+
+&nbsp;    
+      
 
 
 The ADPD data is packetized and sent via the port settings as specified in the Settings window.  
