@@ -369,6 +369,8 @@ _Figure 34: Multi-view Configuration_
 
 Wavetool allows user to transfer graph data (applications selected in the use case) via UDP to an external application for post processing.   
 
+&nbsp;  
+
 | Graph Data Sources |  |   
 | :--- | :--- |  
 | ADPD4100 | 0XA1 |    
@@ -379,11 +381,20 @@ Wavetool allows user to transfer graph data (applications selected in the use ca
 | EDA | 0XC3 |    
 | TEMP | 0XC4 |    
 
+&nbsp;  
+
+
 ### **ADPD:**   
+
+&nbsp;  
+
 
 | 0 | 1-2 |	3-4 | 5-8 |	9-20 | 21 |	22-23 | 24 -… |    |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Source | Length | Seq No | Timestamp | Slot, Info | Int Status Flag | Reserved |	Data (double – 8bytes each) | Interrupt Status |
+
+&nbsp;  
+
 
 |  |  |
 |:---|:---|
@@ -405,13 +416,19 @@ Wavetool allows user to transfer graph data (applications selected in the use ca
 | Data (Timestamp& Data) | All data is in 8-byte doubles format. Dependent on Slot Info. The double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. See: [DoubleDataFormat](https://docs.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes?view=netframework-4.7.2%23System_BitConverter_GetBytes_System_Double_) |
 | Interrupt Status data | All Interrupt data is in 8-byte doubles format. Where the double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. |
    
-&nbsp;   
+&nbsp;  
    
 ### **ADXL:**   
+
+&nbsp;  
+
 
 | 0 | 1-2 |	3-4 | 5 | 6-8 | 9-10 | 11 -... |    
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |    
 | Source | Length | Seq No | No of Sample | Reserved (Header Info) | Reserved (Info) | Data (double – 8bytes each) | 
+
+&nbsp;  
+
 
 
 |  |  |   
@@ -422,14 +439,18 @@ Wavetool allows user to transfer graph data (applications selected in the use ca
 | No of Sample | Number of samples in the packet |   
 | Data (Timestamp& Data) | All data is in 8-byte doubles format. Dependent on Slot Info. The double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. See: [DoubleDataFormat](https://docs.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes?view=netframework-4.7.2%23System_BitConverter_GetBytes_System_Double_). &emsp; Data format : [TS, X, Y, Z]  |   
 
-&nbsp;   
 
+&nbsp;  
+  
    
 ### **PPG:**   
 
 | 0 | 1-2 |	3-4 | 5 | 6-8 | 9-10 | 11 -... |    
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |    
 | Source | Length | Seq No | No of Sample | Reserved (Header Info) | Reserved (Info) | Data (double – 8bytes each) |   
+
+&nbsp;  
+
 
 
 |  |  |   
@@ -440,13 +461,19 @@ Wavetool allows user to transfer graph data (applications selected in the use ca
 | No of Sample | Number of samples in the packet |   
 | Data (Timestamp& Data) | All data is in 8-byte doubles format. Dependent on Slot Info. The double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. See: [DoubleDataFormat](https://docs.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes?view=netframework-4.7.2%23System_BitConverter_GetBytes_System_Double_). &emsp; Data format : [TS, ADPD, X, Y, Z, HR] |   
 
-&nbsp;   
+
+&nbsp;  
+
+
    
 ### **ECG:**   
 
 | 0 | 1-2 |	3-4 | 5 | 6-8 | 9 | 10 | 11 | 12-13 | 14 -... |    
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |    
 | Source | Length | Seq No | No of Sample | Reserved (Header Info) | Sensor Type | Algo/Electrode Type | Lead Status | Reserved | Data (double – 8bytes each) |   
+
+
+&nbsp;  
 
 
 |  |  |   
@@ -460,13 +487,19 @@ Wavetool allows user to transfer graph data (applications selected in the use ca
 | Lead Status | Lead Info [1:0] <br /> 0 - OFF  <br /> 1 - ON  | 
 | Data (Timestamp& Data) | All data is in 8-byte doubles format. Dependent on Slot Info. The double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. See: [DoubleDataFormat](https://docs.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes?view=netframework-4.7.2%23System_BitConverter_GetBytes_System_Double_). &emsp; Data format : [TS, ECG, HR] |   
 
-&nbsp;   
+
+&nbsp;  
+
+
    
 ### **TEMPERATURE:**   
 
 | 0 | 1-2 |	3-4 | 5 | 6-8 | 9 - 10 | 11 -... |    
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |   
 | Source | Length | Seq No | No of Sample | Reserved (Header Info) | Reserved (Info) | Data (double – 8bytes each) |    
+
+
+&nbsp;  
 
 
 |  |  |   
@@ -477,13 +510,19 @@ Wavetool allows user to transfer graph data (applications selected in the use ca
 | No of Sample | Number of samples in the packet |   
 | Data (Timestamp& Data) | All data is in 8-byte doubles format. Dependent on Slot Info. The double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. See: [DoubleDataFormat](https://docs.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes?view=netframework-4.7.2%23System_BitConverter_GetBytes_System_Double_). &emsp; Data format : [TS, Temp1, Temp2] |   
 
-&nbsp;   
+
+&nbsp;  
+
+
    
 ### **EDA:**   
 
 | 0 | 1-2 |	3-4 | 5 | 6-8 | 9 - 10 | 11 -... |    
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |   
 | Source | Length | Seq No | No of Sample | Reserved (Header Info) | Reserved (Info) | Data (double – 8bytes each) |    
+
+
+&nbsp;  
 
 
 |  |  |   
@@ -495,24 +534,23 @@ Wavetool allows user to transfer graph data (applications selected in the use ca
 | Impedance /Admittance | Sensor Info [3:0] <br /> 0 - Impedance <br /> 1 - Admittance |  
 | Data (Timestamp& Data) | All data is in 8-byte doubles format. Dependent on Slot Info. The double type complies with the IEC 60559:1989 (IEEE 754) standard for binary floating-point arithmetic. See: [DoubleDataFormat](https://docs.microsoft.com/en-us/dotnet/api/system.bitconverter.getbytes?view=netframework-4.7.2%23System_BitConverter_GetBytes_System_Double_). &emsp; Data format : [TS, Module, Phase] |   
 
-&nbsp;    
-      
-
-
-The ADPD data is packetized and sent via the port settings as specified in the Settings window.  
 
 &nbsp;  
 
-![F20](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure20UDPSettingsforDataTransfer.png)    
-_Figure 20: UDP Settings for Data Transfer_   
-
-&nbsp;  
-In the ADPD view the UDP transfer is enabled as shown in figure below.  
+The Graph data is packetized and sent via the port settings as specified in the Settings window.  
 
 &nbsp;  
 
-![F21](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure21UDPTransferEnable.png)    
-_Figure 21: UDP Transfer Enable_   
+![FN35](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure20UDPSettingsforDataTransfer.png)    
+_Figure 35: UDP Settings for Data Transfer_   
+
+&nbsp;  
+In the Multiview the UDP transfer is enabled as shown in figure below.
+
+&nbsp;  
+
+![FN36](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure21UDPTransferEnable.png)    
+_Figure 36: Multiview UDP enable_   
   
 &nbsp;  
 
@@ -522,18 +560,18 @@ The AWT External Modules which contains the parser to extract the data from the 
 - Matlab  
 
 These parser modules and examples to get the data out from Wavetool can be found in 
-https://github.com/analogdevicesinc/ApplicationsWaveTool.
+[https://github.com/analogdevicesinc/ApplicationsWaveTool](https://github.com/analogdevicesinc/ApplicationsWaveTool).
 
 &nbsp;  
 
-**vi. Logging Data in Local Files**  
+### &emsp; 3.6 Logging Data in Local Files    
 
 Raw data can be logged in local files which are stored in JSON or CSV file format.  
 
 &nbsp;  
 
-![F22](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure22OpenLog.png)    
-_Figure 22 : Open Log_   
+![FN37](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure22OpenLog.png)    
+_Figure 37 : Open Log_   
 
 &nbsp;  
 
@@ -542,23 +580,22 @@ The log folder can be opened from the open logs folder in settings window loggin
 
 &nbsp;  
 
-![F23](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure23LoggingSettings.png)    
-_Figure 23 : Logging Settings_  
+![FN38](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure23LoggingSettings.png)    
+_Figure 38: Logging Settings_    
   
-&nbsp;    
 &nbsp;  
   
 The log folder contains the m2m2, JSON and CSV files  
 
 &nbsp;  
 
-![F24](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure24LogFolder.png)    
-_Figure 24 : Log Folder_   
+![FN39](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure24LogFolder.png)    
+_Figure 39: Log Folder_   
   
 &nbsp;  
 
-![F25](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure25LogFiles.png)    
-_Figure 25 : Log Files_   
+![FN40](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure25LogFiles.png)    
+_Figure 40: Log Files_   
   
 &nbsp;  
 
@@ -569,16 +606,16 @@ The CSV folder contains the logging data and summary
   
 &nbsp;  
 
-![F26](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure26CSVFolder.png)    
-_Figure 26 : CSV Folder_    
+![FN41](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure26CSVFolder.png)    
+_Figure 41: CSV Folder_    
   
 &nbsp;  
 &nbsp;  
 
 ADPDAppStream_Combined_CSV log file is shown below  
 &nbsp;  
-![F27](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure27CSVData.png)    
-_Figure 27 : CSV Data_      
+![FN42](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure27CSVData.png)    
+_Figure 42: CSV Data_      
   
 &nbsp;  
 &nbsp;  
@@ -587,37 +624,37 @@ JSON folder contains the JSON file which is converted from the m2m2 file
 
 &nbsp;  
 
-![F28](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure28JSONFolder.png)    
-_Figure 28 : JSON Folder_      
+![FN43](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure28JSONFolder.png)    
+_Figure 43 : JSON Folder_      
   
 &nbsp;  
 &nbsp;  
 
 &nbsp;  
 
-![F29](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure29JSONData.png)    
-_Figure 29 : JSON Data_      
+![FN44](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure29JSONData.png)    
+_Figure 44: JSON Data_      
   
 &nbsp;  
 &nbsp;  
 
 
-**vii. NAND Flash Logging**  
+### &emsp; 3.7 NAND Flash Logging   
 
 When a user wants to log data the watch they can enable the NAND flash logging.  
 While the NAND flash logging, the user can go to any other application and stream and stop the data, that doesn’t affect the NAND flash logging. NAND flash logging stops when the user disables the logging.  
 
+&nbsp;   
 
-
-- **Logging in NAND Flash**	  
+#### &emsp; 3.7.1 Logging in NAND Flash   	  
 Logging of data into the Nand flash can be enabled by modifying the settings in Wavetool.  
     - Connect to the watch using BLE  
     - Open Wavetool Main window  
     - Open Settings -> Log -> Logging  
 &nbsp;  
 
-![F30](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure30LoggingSettingsinMainwindow.png)    
-_Figure 30: Logging Settings in Main window_     
+![FN45](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure30LoggingSettingsinMainwindow.png)    
+_Figure 45: Logging Settings in Main window_     
   
 &nbsp;  
     - Select what will be logged and enter a use ID which will be stored in summary file for reference  
@@ -625,28 +662,30 @@ _Figure 30: Logging Settings in Main window_
 
 &nbsp;  
 
-![F31](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure31NANDFlashLoggingSettings.png)    
-_Figure 31: NAND Flash Logging Settings_     
+![FN46](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure31NANDFlashLoggingSettings.png)    
+_Figure 46: NAND Flash Logging Settings_     
   
 &nbsp;  
 &nbsp;  
 
-- **Retrieving data from NAND Flash**	  
+#### &emsp; 3.7.2 Retrieving data from NAND Flash	  
 
     Assuming data is logged into the NAND flash in the watch, follow the below steps to retrieve the data from the NAND flash  
     - Connect the Perseus watch to the Wavetool via USB  
     - Open Wavetool Software Main window  
-    - Go to Settings -> Log Download Logs  
+    - Go to Settings -> Log -> Download Logs  
     - Select the relevant Log file to download  
     - Click on ‘Get Log’ to save the log to the PC  
     - Click on ‘Open Logs’ to open the folder where the logs are stored on the PC.  
     - The m2m2 file is the log file that was retrieved from the firmware.  
     - The CSV and JSON files folders contain equivalent files generated from the M2M2 file in the Wavetool.  
+    - Click on ‘FS Clear’ to clear the logs on the NAND Flash   
+    - Click on ‘FS Reset’’ to reset filesystem. Note that this will clear all logs on the NAND Flash   
 
 &nbsp;   
 
-![F32](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure32DownloadLogfromNANDFlash.png)    
-_Figure 32: Download Log from NAND Flash_     
+![FN47](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure32DownloadLogfromNANDFlash.png)    
+_Figure 47: Download Log from NAND Flash_     
   
 &nbsp;   
 &nbsp;   
