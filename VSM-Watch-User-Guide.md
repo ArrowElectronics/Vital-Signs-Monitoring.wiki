@@ -7,26 +7,34 @@
 &emsp;1.1 Purpose     
 
 2. [Hardware](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#2-hardware)	  
-    - Watch Connections	  
-        - Boot mode Buttons	
-        - USB Connections	  
-    - Nordic BLE Dongle Setup	  
+&emsp;2.1 Watch Connections	  
+&emsp;&emsp;2.1.1 Boot mode Buttons	
+&emsp;&emsp;2.1.2 USB Connections	  
+&emsp;&emsp;2.1.3 Nordic BLE Dongle Setup	  
 
 3. [Quick Start Guide](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#3-quick-start-guide)	  
-    1. Updating Firmware	  
-    2. Connecting to the Watch	  
-        - Connecting using USB (Cradle)	  
-        - Connecting using BLE	  
-    3. Running the PPG View	  
-    4. Multiview Application	  
-        - Configuring Use-cases for the Multiview	  
-        - Running Use-cases for the Multiview	  
-        - Configuring Settings for the Applications  Multiview	  
-    5. AWT Extension Modules	  
-    6. Logging Data in Local Files	  
-    7. NAND Flash Logging	  
-        - Logging in NAND Flash	  
-        - Retrieving data from NAND Flash	  
+&emsp;3.1 Updating Firmware	  
+&emsp;3.2 Connecting to the Watch	  
+&emsp;&emsp;3.2.1 Connecting using USB (Cradle)	  
+&emsp;&emsp;3.2.2 Connecting using BLE	  
+&emsp;3.3 Basic Wavetool View Controls	  
+&emsp;3.4 Multiview Application	  
+&emsp;&emsp;3.4.1 Running Use-cases for the Multiview	  
+&emsp;&emsp;3.4.2 Multiview Usecases	
+&emsp;&emsp;&emsp;3.4.2.1 Usecase1 - ADPD High Performance    
+&emsp;&emsp;&emsp;3.4.2.2 Usecase2 - ADPD + EDA   
+&emsp;&emsp;&emsp;3.4.2.3 Usecase3 - ADPD + ECG    
+&emsp;&emsp;&emsp;3.4.2.4 Usecase4 - PPG + ECG (High Performance)   
+&emsp;&emsp;&emsp;3.4.2.5 Usecase5 - ADPD Multislot    
+&emsp;&emsp;3.4.3 Configuring Use-cases for the Multiview
+&emsp;&emsp;3.4.4 Multiview Controls   
+&emsp;&emsp;&emsp;3.4.4.1 DCB Access    
+&emsp;&emsp;&emsp;3.4.4.2 Low Touch Configuration       
+&emsp;3.5 AWT Extension Modules	  
+&emsp;3.6 Logging Data in Local Files    	  
+&emsp;3.7 NAND Flash Logging	
+&emsp;&emsp;3.7.1 Logging in NAND Flash	   
+&emsp;&emsp;3.7.2 Retrieving data from NAND Flash	  
 
 4. [FAQs](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#4-faqs)	    
 
@@ -549,7 +557,7 @@ In the Multiview the UDP transfer is enabled as shown in figure below.
 
 &nbsp;  
 
-![FN36](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure21UDPTransferEnable.png)    
+![FN36](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure36MultiviewUDPenable.png)    
 _Figure 36: Multiview UDP enable_   
   
 &nbsp;  
@@ -610,14 +618,12 @@ The CSV folder contains the logging data and summary
 _Figure 41: CSV Folder_    
   
 &nbsp;  
-&nbsp;  
 
 ADPDAppStream_Combined_CSV log file is shown below  
 &nbsp;  
 ![FN42](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure27CSVData.png)    
 _Figure 42: CSV Data_      
   
-&nbsp;  
 &nbsp;  
 
 JSON folder contains the JSON file which is converted from the m2m2 file  
@@ -626,9 +632,6 @@ JSON folder contains the JSON file which is converted from the m2m2 file
 
 ![FN43](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure28JSONFolder.png)    
 _Figure 43 : JSON Folder_      
-  
-&nbsp;  
-&nbsp;  
 
 &nbsp;  
 
@@ -636,8 +639,6 @@ _Figure 43 : JSON Folder_
 _Figure 44: JSON Data_      
   
 &nbsp;  
-&nbsp;  
-
 
 ### &emsp; 3.7 NAND Flash Logging   
 
@@ -648,39 +649,38 @@ While the NAND flash logging, the user can go to any other application and strea
 
 #### &emsp; 3.7.1 Logging in NAND Flash   	  
 Logging of data into the Nand flash can be enabled by modifying the settings in Wavetool.  
-    - Connect to the watch using BLE  
-    - Open Wavetool Main window  
-    - Open Settings -> Log -> Logging  
+- Connect to the watch using BLE  
+- Open Wavetool Main window  
+- Open Settings -> Log -> Logging  
 &nbsp;  
 
 ![FN45](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure30LoggingSettingsinMainwindow.png)    
 _Figure 45: Logging Settings in Main window_     
   
 &nbsp;  
-    - Select what will be logged and enter a use ID which will be stored in summary file for reference  
-    - Turn logging on in the respective view.
+- Select what will be logged and enter a use ID which will be stored in summary file for reference  
+- Turn logging on in the respective view.
 
 &nbsp;  
 
 ![FN46](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure31NANDFlashLoggingSettings.png)    
 _Figure 46: NAND Flash Logging Settings_     
   
-&nbsp;  
-&nbsp;  
+&nbsp;   
 
 #### &emsp; 3.7.2 Retrieving data from NAND Flash	  
 
-    Assuming data is logged into the NAND flash in the watch, follow the below steps to retrieve the data from the NAND flash  
-    - Connect the Perseus watch to the Wavetool via USB  
-    - Open Wavetool Software Main window  
-    - Go to Settings -> Log -> Download Logs  
-    - Select the relevant Log file to download  
-    - Click on ‘Get Log’ to save the log to the PC  
-    - Click on ‘Open Logs’ to open the folder where the logs are stored on the PC.  
-    - The m2m2 file is the log file that was retrieved from the firmware.  
-    - The CSV and JSON files folders contain equivalent files generated from the M2M2 file in the Wavetool.  
-    - Click on ‘FS Clear’ to clear the logs on the NAND Flash   
-    - Click on ‘FS Reset’’ to reset filesystem. Note that this will clear all logs on the NAND Flash   
+&emsp; Assuming data is logged into the NAND flash in the watch, follow the below steps to retrieve the data from the NAND flash  
+- Connect the Perseus watch to the Wavetool via USB  
+- Open Wavetool Software Main window  
+- Go to Settings -> Log -> Download Logs  
+- Select the relevant Log file to download  
+- Click on ‘Get Log’ to save the log to the PC  
+- Click on ‘Open Logs’ to open the folder where the logs are stored on the PC.  
+- The m2m2 file is the log file that was retrieved from the firmware.  
+- The CSV and JSON files folders contain equivalent files generated from the M2M2 file in the Wavetool.  
+- Click on ‘FS Clear’ to clear the logs on the NAND Flash   
+- Click on ‘FS Reset’’ to reset filesystem. Note that this will clear all logs on the NAND Flash   
 
 &nbsp;   
 
