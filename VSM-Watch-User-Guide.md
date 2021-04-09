@@ -367,7 +367,18 @@ _Figure 34: Multi-view Configuration_
 
 ### &emsp; 3.5 AWT Extension Modules   
 
-Wavetool allows user to transfer graph data (applications selected in the use case) via UDP to an external application for post processing.    
+Wavetool allows user to transfer graph data (applications selected in the use case) via UDP to an external application for post processing.   
+
+| Graph Data Sources |   
+| :--- | :--- |  
+| ADPD4100 | 0XA1 |    
+| ADXL | 0XB0 |    
+| PPG | 0XC0 |    
+| RESERVED | 0XC1 |    
+| ECG | 0XC2 |    
+| EDA | 0XC3 |    
+| TEMP | 0XC4 |    
+
 
 | 0 | 1-2 |	3-4 | 5-8 |	9-20 | 21 |	22-23 | 24 -… |    |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
