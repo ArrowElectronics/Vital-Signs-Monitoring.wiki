@@ -66,7 +66,9 @@ _Figure 3: Navigate and Action Buttons_
 ### &emsp; 2.1.2 USB Connections       
 There are two micro USB ports in the cradle.    
 * Data micro USB port for charging and connecting to the Wavetool   
-* External electrode micro USB port for connecting to the external electrode  
+* External electrode micro USB port for connecting to the external electrode   
+
+![F3A](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure4USBConnection.png)   
 
 _Figure 3A: USB Connection_    
 
@@ -113,6 +115,8 @@ _Figure 8: Wavetool Software Main Window_
   
 ### &emsp; 3.1 Updating Firmware  
 
+If this is your first time using the watch, then please update the firmware. Otherwise you can skip this section and proceed to connecting with the Watch.   
+
 Please follow the steps below to update the firmware for the watch.
 - Please remove all the USB Serial Devices and the BLE Dongle since Wavetool automatically selects the first device COM port for updating the firmware   
 - Attach the watch to the charging cradle.  
@@ -120,7 +124,7 @@ Please follow the steps below to update the firmware for the watch.
 - Open Wavetool Software.  
 - Click on the FW Update.   
 - Select ‘Perseus’.  
-- Hold down both the ‘Navigation’ and ‘Action’ buttons for 5 seconds.  
+- Hold down both the ‘Navigation’ and ‘Action’ buttons for 5 seconds and confirm the bootloader icon in display.  
 - Click on ‘Continue’ to finish the Firmware update.  
 
 Note: In case after hitting continue, wavetool selects incorrect com port to upload the firmware, remove the dongle connected to your computer and try again.   
@@ -146,7 +150,7 @@ _Figure 10: USB Cable connection to the Watch_
 ![F11](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure11DeviceConnected.png)    
 _Figure 11 : Device Connected_   
    
-![F12](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure12ApplicationSelection.png)    
+![F12](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure13ApplicationSelection.png)    
 _Figure 12 : Application Selection_    
 
 ### &emsp; 3.2.2 Connecting using BLE  	  
@@ -167,27 +171,7 @@ _Figure 13 : BLE Connection_
 &emsp;   
 Basic View Controls   
 
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
-&emsp;   
+![FN13](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/FigureBasicViewControls.png)    
 
 The controls of the view are as explained below:  
 1. **Play**: Start streaming data from the sensors  
