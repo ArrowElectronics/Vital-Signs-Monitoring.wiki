@@ -275,6 +275,7 @@ _Figure 22: Multiview Use-case Definition File_
 #### &emsp; 3.4.4.1 DCB Access   
 This utility will enable users to write, read, erase the config in the NOR flash   
 
+![FN23](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure23DCBAccess.png)   
 _Figure 23 : DCB Access_   
 
 _Read_: Read DCB config from NOR flash   
@@ -287,6 +288,7 @@ If the particular use case DCB is written to the NOR flash, then the application
 
 Alert messages for DCB present based on the applications supported by the particular use case are provided as below and it is represented in the application selection also.   
 
+![FN24](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure24DCBinMultiview.png)   
 _Figure 24 : DCB in Multiview_   
 
 
@@ -294,6 +296,7 @@ _Figure 24 : DCB in Multiview_
 
 Low touch (LT) allows for a few unique features when using the watch. It allows the watch to be preconfigured to automatically log specific data streams if the watch is on the user’s wrist (based on a capacitance measurement) – when it is off the wrist, the device will stop logging and then go to a lower power state. This mode is used to start/stop logging without the use of button/tool   
 
+![FN25](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure25LowTouchTuningSelection.png)   
 _Figure 25 : Low Touch Tuning Selection_   
 
 When the Low Touch Configuration is clicked the above alert message is displayed to enter into the Low Touch Tuning window in order to tune the wrist detect on/off for the low touch application.   
@@ -302,10 +305,13 @@ The wrist detection is based on capacitance change that is detected by the touch
 
 By clicking “Yes” it will direct to the LowTouch tuning window as below   
 
+![FN26](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure26LowTouchTuningFWLcfg.png)    
 _Figure 26 : Low Touch Tuning FW Lcfg_   
 
 Follow the steps to write the capacitance values to the Default/Modified FW Lcfg.   
 
+
+![FN27](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure27LowTouchTuningWristdetectDCB.png)    
 _Figure 27 : Low Touch Tuning Wrist detect DCB_   
 
 For wrist detect DCB, we have options to read and delete the wrist detect capacitance values which is already written in the DCB.   
@@ -314,25 +320,29 @@ If the wrist detect DCB is already present when the LT view is opened, then the 
 
 After the tuning is done, LowTouch Config window is displayed as below   
 
+![FN28](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure28LowTouchConfig.png)    
 _Figure 28 : Low Touch Config_  
 
 
 LowTouch Config window is to be used to write the LT configuration file – either the DCB file or the NAND config file onto the watch by clicking the Enable button. The corresponding message will be displayed as below  
 
+
+![FN29](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure\ 29LowTouchConfigSuccess.png)    
 _Figure 29 : Low Touch Config Success_   
 
 Deletion of the config file is also done using the Disable button, if LT logging is not started.  
 
 After writing the config file to the watch, the LT application gets launched and it starts/stops logging depending on the wrist ON/OFF. The corresponding messages will be displayed in the AWT.   
 
+![FN30](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure30Lowtouchstarted.png)    
 _Figure 30 : Low touch started_   
 
-
+![FN31](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure31Lowtouchstopped.png)    
 _Figure 31 : Low touch stopped_   
 
 Once LT config file is written into the Watch from LT Logging View of the Multiview, the user can disconnect from the WT, to do further tests. On connecting a Watch to AWT, it detects if LT application is active. User should accept to switch Watch to normal mode to continue using the AWT. The LT config files (both DCB and nandflash) get deleted when the Watch switches to the normal mode.   
 
-
+![FN32](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure32Lowtouchmode.png)    
 _Figure 32 : Low touch mode_   
 
 
@@ -341,6 +351,7 @@ Switching to normal mode from LT mode fails, if LT logging is in progress. Watch
 
 After switching back to the normal mode, the below message will appear and the connection will be established    
 
+![FN33](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure33WatchNormalMode.png)    
 _Figure 33 : Watch normal mode_    
 
 
@@ -353,7 +364,7 @@ The configuration of settings will be based on the use-case selected. A separate
 - Save the current config in a new file    
 - Apply the modified config to the system   
 
-
+![FN34](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure34MultiViewConfiguration.png)    
 _Figure 34: Multi-view Configuration_    
 
 &nbsp;  
