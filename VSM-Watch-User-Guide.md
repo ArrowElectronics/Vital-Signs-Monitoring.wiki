@@ -257,100 +257,111 @@ _Figure 21 : Multiview ADPD multislot_
 
 ### &emsp; 3.4.3 Configuring Use-cases for the Multiview   
 
+The Multiview will allow users to run a combination of VSM apps as defined in the _"<WAVETOOL_INSTALL_FOLDER >\etc\MultiviewProperty.json"_   
+
+It’s advisable to use the use case with the default views supported and it depends on the applications to be analysed.  
+
+To modify the existing use case    
+&emsp; 1. Modify the JSON entry with   
+&emsp;&emsp; a. “Freq”: Sampling rate for each of these applications   
+These are the use cases supported in the Multiview and its default frequency values. These values will be loaded when we are switching between the use cases.   
+
+_Figure 22: Multiview Use-case Definition File_
+
+&nbsp;  
+
 ### &emsp; 3.4.4 Multiview Controls   
+
+#### &emsp; 3.4.4.1 DCB Access   
+This utility will enable users to write, read, erase the config in the NOR flash   
+
+_Figure 23 : DCB Access_   
+
+_Read_: Read DCB config from NOR flash   
+_Write_: Write DCB to config into NOR flash (existing DCFG)   
+_Erase_: Erase DCB contents in the NOR flash   
+
+Once a DCB is written, it will be persistent between watch resets, until it is explicitly deleted. The application would work with DCB configuration, if available (default firmware configuration is overridden).   
+
+If the particular use case DCB is written to the NOR flash, then the application works with the configuration irrespective of the use case. Write the corresponding DCB configuration for the corresponding use case.    
+
+Alert messages for DCB present based on the applications supported by the particular use case are provided as below and it is represented in the application selection also.   
+
+_Figure 24 : DCB in Multiview_   
+
+
+#### &emsp; 3.4.4.2 Low Touch Configuration   
+
+Low touch (LT) allows for a few unique features when using the watch. It allows the watch to be preconfigured to automatically log specific data streams if the watch is on the user’s wrist (based on a capacitance measurement) – when it is off the wrist, the device will stop logging and then go to a lower power state. This mode is used to start/stop logging without the use of button/tool   
+
+_Figure 25 : Low Touch Tuning Selection_   
+
+When the Low Touch Configuration is clicked the above alert message is displayed to enter into the Low Touch Tuning window in order to tune the wrist detect on/off for the low touch application.   
+
+The wrist detection is based on capacitance change that is detected by the touch sensor, at the bottom part of watch. There would a change in capacitance, when watch is placed on wrist from where it was kept initially – another surface like air or a table. This difference in capacitance is not a fixed value and varies between person to person and even from one watch to another. To improve the accuracy for wrist detection and thus to improve the LT application, the latter works with a default firmware lcfg, which is reconfigurable. LowTouch tuning window of WT serves this purpose.   
+
+By clicking “Yes” it will direct to the LowTouch tuning window as below   
+
+_Figure 26 : Low Touch Tuning FW Lcfg_   
+
+Follow the steps to write the capacitance values to the Default/Modified FW Lcfg.   
+
+_Figure 27 : Low Touch Tuning Wrist detect DCB_   
+
+For wrist detect DCB, we have options to read and delete the wrist detect capacitance values which is already written in the DCB.   
+
+If the wrist detect DCB is already present when the LT view is opened, then the warning will be shown as “WRIST_DETECT_DCB is present”.    
+
+After the tuning is done, LowTouch Config window is displayed as below   
+
+_Figure 28 : Low Touch Config_  
+
+
+LowTouch Config window is to be used to write the LT configuration file – either the DCB file or the NAND config file onto the watch by clicking the Enable button. The corresponding message will be displayed as below  
+
+_Figure 29 : Low Touch Config Success_   
+
+Deletion of the config file is also done using the Disable button, if LT logging is not started.  
+
+After writing the config file to the watch, the LT application gets launched and it starts/stops logging depending on the wrist ON/OFF. The corresponding messages will be displayed in the AWT.   
+
+_Figure 30 : Low touch started_   
+
+
+_Figure 31 : Low touch stopped_   
+
+Once LT config file is written into the Watch from LT Logging View of the Multiview, the user can disconnect from the WT, to do further tests. On connecting a Watch to AWT, it detects if LT application is active. User should accept to switch Watch to normal mode to continue using the AWT. The LT config files (both DCB and nandflash) get deleted when the Watch switches to the normal mode.   
+
+
+_Figure 32 : Low touch mode_   
+
+
+Switching to normal mode from LT mode fails, if LT logging is in progress. Watch needs to be taken off the wrist, to stop LT logging. If even after removing the Watch, LT logging continues, (this can happen if LT tuning is not proper), then user can disable LT app from the Watch display. From LOW_TOUCH_LOGGING page in Watch display and within that the LT APP sub-page, press action button to disable the LT Application. After this connect Watch to AWT and accept to switch to Normal mode. If wrist detect DCB is present,then user will be asked whether to delete this DCB or not.    
+
+
+After switching back to the normal mode, the below message will appear and the connection will be established    
+
+_Figure 33 : Watch normal mode_    
+
+
+
 
 ### &emsp; 3.4.5 Configuring Settings for the Applications in Multiview   
 
-### &emsp; 3.3 Running the PPG View     
-
-- Open the Wavetool.  
-- Update the firmware for the Perseus watch.  
-- Connect using BLE or USB.  
-- Open PPG under the Applications box.  
-- The default PPG configuration with the following settings will be loaded.  
-    - Sampling rate – 50Hz  
-    - LED – Green LED  
-    - AGC ON  
-- Press Play to analyse the data stream and the check the HR.  
-
-![F14](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure14PPGApplicationView.png)    
-_Figure 14: PPG Application View_   
-
-The controls of the view are as explained below:
-1.	Play: Start streaming data from the sensors.  
-2.	Stop: Stop streaming data from the sensors and clear the plots.  
-3.	Pause: Pause the streaming and show the current data on the plots.  
-4.	Log: Save the data from the sensors into a JSON and CSV file in local PC.  
-5.	Debug: The console to get specific PPG algorithm parameter and debug information.  
-
-![F15](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure15DebugConsoleforPPG.png)     
-_Figure 15: Debug Console for PPG_   
-
-6.	DCB (Device Configuration Block): The nRF52840 MCU has a NOR flash which enables user to save and load the config in the local flash. This utility will enable users to write, read, erase or combine the config in the NOR flash.  
-
-![F16](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure16DCBAccessforNORflash.png)    
-_Figure 16: DCB Access for NOR flash_    
-
-Read: Read config from NOR flash.  
-Write: Write the config into NOR flash (existing DCFG).  
-Erase: Erase the contents of the NOR flash.  
-Combine: Combine the config which is currently active with that of the one stored in the NOR flash.  
-
-7.	Filter: This allows user to set an appropriate filter to the raw PPG data stream.  
-    - Type: The filter type is to choose the type of the filter like BP, Moving Average or Low Pass and is limited to a set of filters defined in the ‘<WAVETOOL_INSTALL_FOLDER >\etc\FilterConfig\FilterType.json’ file.   
-    - Tap Count: The number of taps for the filter type chosen.
-8.	AGC (Automatic Gain Control): This option is to enable or disable the AGC for the Green LED.  
-9.	ADPD400x: Enable or disable ADPD PPG raw data.  
-10.	X/Y/Z: Enable or disable the X,Y,Z data of the ADXL362.  
-11.	HR in bpm: The Heart rate in beats per min.  
+The configuration of settings will be based on the use-case selected. A separate config for ADPD, ADXL, ECG, etc will be provided as shown in the figure below. Users can    
+- Load a saved config file   
+- Save the current config in a new file    
+- Apply the modified config to the system   
 
 
-**iv. Multiview Application**  
+_Figure 34: Multi-view Configuration_    
 
-This is the Application which will enable users to analyse a combination of the VSM applications in the single view.  
-
-- **Configuring Use-cases for the Multiview**	  
-
-    The Multiview will allow users to run a combination of VSM apps as defined in the ‘‘<WAVETOOL_INSTALL_FOLDER >\etc\MultiviewProperty.json’  
-
-    To modify the existing use case:  
-    - **Modify the JSON entry with**  
-        a.	“CaseInfo”: The use-case number.  
-        b.	“Views_Supported”: The view that are needed for analysis.  
-        c.	“Freq”: Sampling rate for each of these applications.  
-        d.	“LOG_Default”: Whether to log the data in NAND flash by default.  
-
-![F17](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure17MultiviewUse-caseDefinitionFile.png)    
-_Figure 17: Multiview Use-case Definition File_  
-
-- **Running Use-cases for the Multiview**	  
- 
-    - Open the Wavetool.  
-    - Update the firmware for the Perseus watch.  
-    - Connect using BLE or USB.  
-    - Open Multiview under the Applications box.
-    - Select the necessary use case to be analysed.  
-    - Configure their settings such as Filter type, AGC Enable, etc.  
-    - Press ‘Play’ to analyse the data streams.  
-    - Press the Log icon to log all the data streams into CSV and JSON files.  
-
-![F18](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure18MultiviewshowingPPGandECGuse-case.png)    
-_Figure 18: Multiview showing PPG + ECG use-case_    
-
-- **Configuring Settings for the Applications  Multiview**	  
-
-    The configuration of settings will be based on the use-case selected. A separate config for ADPD, ADXL, ECG, etc will be provided as shown in the figure below. Users can  
-    - Load a saved config file.  
-    - Save the current config in a new file.  
-    - Apply the modified config to the system.  
-
-![F19](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure19Multi-viewConfiguration.png)    
-_Figure 19: Multi-view Configuration_     
+&nbsp;  
 
 
-**v. AWT Extension Modules**  
+### &emsp; 3.5 AWT Extension Modules   
 
-Wavetool allows user to transfer ADPD data via UDP to an external application for post processing.  
+Wavetool allows user to transfer graph data (applications selected in the use case) via UDP to an external application for post processing.    
 
 | 0 | 1-2 |	3-4 | 5-8 |	9-20 | 21 |	22-23 | 24 -… |    |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
