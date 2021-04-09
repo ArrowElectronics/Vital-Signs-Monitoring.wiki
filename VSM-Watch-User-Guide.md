@@ -8,7 +8,7 @@
 
 2. [Hardware](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#2-hardware)	  
 &emsp;2.1 Watch Connections	  
-&emsp;&emsp;2.1.1 Boot mode Buttons	
+&emsp;&emsp;2.1.1 Boot mode Buttons     
 &emsp;&emsp;2.1.2 USB Connections	  
 &emsp;&emsp;2.1.3 Nordic BLE Dongle Setup	  
 
@@ -20,19 +20,19 @@
 &emsp;3.3 Basic Wavetool View Controls	  
 &emsp;3.4 Multiview Application	  
 &emsp;&emsp;3.4.1 Running Use-cases for the Multiview	  
-&emsp;&emsp;3.4.2 Multiview Usecases	
+&emsp;&emsp;3.4.2 Multiview Usecases      
 &emsp;&emsp;&emsp;3.4.2.1 Usecase1 - ADPD High Performance    
 &emsp;&emsp;&emsp;3.4.2.2 Usecase2 - ADPD + EDA   
 &emsp;&emsp;&emsp;3.4.2.3 Usecase3 - ADPD + ECG    
 &emsp;&emsp;&emsp;3.4.2.4 Usecase4 - PPG + ECG (High Performance)   
 &emsp;&emsp;&emsp;3.4.2.5 Usecase5 - ADPD Multislot    
-&emsp;&emsp;3.4.3 Configuring Use-cases for the Multiview
+&emsp;&emsp;3.4.3 Configuring Use-cases for the Multiview     
 &emsp;&emsp;3.4.4 Multiview Controls   
 &emsp;&emsp;&emsp;3.4.4.1 DCB Access    
 &emsp;&emsp;&emsp;3.4.4.2 Low Touch Configuration       
 &emsp;3.5 AWT Extension Modules	  
 &emsp;3.6 Logging Data in Local Files    	  
-&emsp;3.7 NAND Flash Logging	
+&emsp;3.7 NAND Flash Logging     
 &emsp;&emsp;3.7.1 Logging in NAND Flash	   
 &emsp;&emsp;3.7.2 Retrieving data from NAND Flash	  
 
