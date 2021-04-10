@@ -695,7 +695,7 @@ _Figure 47: Download Log from NAND Flash_
 ## 4. FAQs
 
 
-**Q. What happens when a connection fails?**   
+### &emsp; 4.1 Q. What happens when a connection fails?   
 
 If the connection fails, the following alert will be displayed.   
 
@@ -707,19 +707,49 @@ If BLE doesn’t respond the following alert will be displayed.
 ![F34](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure34BLEConnectionFailure.png)    
 _Figure 34 : BLE Connection Failure_     
    
-**Q. Can I stream data when NAND flash logging is enabled?**   
+### &emsp; 4.2 Q. Can I stream data when NAND flash logging is enabled?     
 Yes. We can stream the data when NAND flash logging is enabled.   
 
-**Q. What are the restrictions of streaming data using BLE?**   
+### &emsp; 4.3 Q. What are the restrictions of streaming data using BLE?     
 The maximum rate that can be streamed over BLE is 6.5KB/sec. Any configuration to run more that that rate will result in noisy signal and packet loss.    
 
-**Q. How do I change the Filter settings in JSON file?**   
+### &emsp; 4.4 Q. How do I change the Filter settings in JSON file?     
 To change an existing filter property, edit the **‘<WAVETOOL_INSTALL_FOLDER >\etc\FilterConfig\FilterType.json’** file.   
 **‘FilterName’**: Some specific name for the filter to be listed in the dropdown of the Wavetool FilterType options    
 **‘PassType’**: Type of filter such as MOVING_AVG, DELAY, BPF, LPF, BIQUAD. Currently these are the only filter types supported in the Wavetool.    
 **‘LowFrequency_3db’**: This is the Low frequency cut off of the LPF and BPF filters   
 **‘HighFrequency_3db’**: This is the High frequency cut off of the BPF filter   
 
+### &emsp; 4.5 Q. How to flash firmware when firmware update gives the warning “Target not found”?   
+
+&emsp;&emsp; 1. Select the watch COM port. Right click and select properties as like in the below image    
+
+![FN50](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure50WatchCOMportproperties.png)    
+_Figure 50 : Watch COM port properties_     
+
+&emsp;&emsp; 2. Select Driver and click Update Driver      
+
+![FN51](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure51Updatedriver.png)    
+_Figure 51 : Update driver_   
+
+&emsp;&emsp; 3. Select Browse my computer for driver software      
+
+![FN52](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure52Browsedriversoftware.png)    
+_Figure 52 : Browse driver software_     
+
+&emsp;&emsp; 4. Select let me pick from a list of available drivers on my computer   
+
+![FN53](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure53Picktheavailabledriveroncomputer.png)    
+_Figure 53 : Pick the available driver on computer_    
+
+&emsp;&emsp; 5. Deselect Show compatible hardware and select Nordic Semiconductor ASA, then from the Model select nRF Connect USB CDC ACM and click Next to update the driver    
+
+![FN54](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure54Installthedriver.png)    
+_Figure 54 : Install the driver_   
+
+&emsp;&emsp; 6. Do the firmware update again    
+
+&nbsp;  
 
 ***
 
@@ -738,6 +768,7 @@ To change an existing filter property, edit the **‘<WAVETOOL_INSTALL_FOLDER >\
 | AGC	| Automatic Gain Control |   
 | HRM	| Heart Rate Measurement |   
 | MIPS	| Million Instructions Per Second |   
+| LT    | Low Touch Application |    
 
 *** 
 
