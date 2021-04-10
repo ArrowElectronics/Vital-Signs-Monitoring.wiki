@@ -37,6 +37,11 @@
 &emsp;&emsp;3.7.2 [Retrieving data from NAND Flash](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-372-retrieving-data-from-nand-flash)     	  
 
 4. [FAQs](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#4-faqs)	    
+&emsp;4.1 [What happens when a connection fails?]()     
+&emsp;4.2 [Can I stream data when NAND flash logging is enabled?]()     
+&emsp;4.3 [What are the restrictions of streaming data using BLE?]()    
+&emsp;4.4 [How do I change the Filter settings in JSON file?]()    
+&emsp;4.5 [How to flash firmware when firmware update gives the warning “Target not found”?]()     
 
 5. [Terminology](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#5-terminology)	    
   
@@ -695,32 +700,32 @@ _Figure 47: Download Log from NAND Flash_
 ## 4. FAQs
 
 
-### &emsp; 4.1 Q. What happens when a connection fails?   
+### &emsp; 4.1 What happens when a connection fails?   
 
-If the connection fails, the following alert will be displayed.   
+&emsp; If the connection fails, the following alert will be displayed.   
 
 ![F33](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure33ConnectionFailed.png)    
 _Figure 33 : Connection Failed_     
   
-If BLE doesn’t respond the following alert will be displayed.  
+&emsp; If BLE doesn’t respond the following alert will be displayed.  
 
 ![F34](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure34BLEConnectionFailure.png)    
 _Figure 34 : BLE Connection Failure_     
    
-### &emsp; 4.2 Q. Can I stream data when NAND flash logging is enabled?     
-Yes. We can stream the data when NAND flash logging is enabled.   
+### &emsp; 4.2 Can I stream data when NAND flash logging is enabled?     
+&emsp; Yes. We can stream the data when NAND flash logging is enabled.   
 
-### &emsp; 4.3 Q. What are the restrictions of streaming data using BLE?     
-The maximum rate that can be streamed over BLE is 6.5KB/sec. Any configuration to run more that that rate will result in noisy signal and packet loss.    
+### &emsp; 4.3 What are the restrictions of streaming data using BLE?     
+&emsp; The maximum rate that can be streamed over BLE is 6.5KB/sec. Any configuration to run more that that rate will result in noisy signal and packet loss.    
 
-### &emsp; 4.4 Q. How do I change the Filter settings in JSON file?     
-To change an existing filter property, edit the **‘<WAVETOOL_INSTALL_FOLDER >\etc\FilterConfig\FilterType.json’** file.   
-**‘FilterName’**: Some specific name for the filter to be listed in the dropdown of the Wavetool FilterType options    
-**‘PassType’**: Type of filter such as MOVING_AVG, DELAY, BPF, LPF, BIQUAD. Currently these are the only filter types supported in the Wavetool.    
-**‘LowFrequency_3db’**: This is the Low frequency cut off of the LPF and BPF filters   
-**‘HighFrequency_3db’**: This is the High frequency cut off of the BPF filter   
+### &emsp; 4.4 How do I change the Filter settings in JSON file?     
+&emsp; To change an existing filter property, edit the **‘<WAVETOOL_INSTALL_FOLDER >\etc\FilterConfig\FilterType.json’** file.   
+&emsp; **‘FilterName’**: Some specific name for the filter to be listed in the dropdown of the Wavetool FilterType options    
+&emsp; **‘PassType’**: Type of filter such as MOVING_AVG, DELAY, BPF, LPF, BIQUAD. Currently these are the only filter types supported in the Wavetool.    
+&emsp; **‘LowFrequency_3db’**: This is the Low frequency cut off of the LPF and BPF filters   
+&emsp; **‘HighFrequency_3db’**: This is the High frequency cut off of the BPF filter   
 
-### &emsp; 4.5 Q. How to flash firmware when firmware update gives the warning “Target not found”?   
+### &emsp; 4.5 How to flash firmware when firmware update gives the warning “Target not found”?   
 
 &emsp;&emsp; 1. Select the watch COM port. Right click and select properties as like in the below image    
 
