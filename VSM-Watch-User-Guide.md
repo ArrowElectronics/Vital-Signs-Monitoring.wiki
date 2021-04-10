@@ -37,11 +37,11 @@
 &emsp;&emsp;3.7.2 [Retrieving data from NAND Flash](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-372-retrieving-data-from-nand-flash)     	  
 
 4. [FAQs](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#4-faqs)	    
-&emsp;4.1 [What happens when a connection fails?]()     
-&emsp;4.2 [Can I stream data when NAND flash logging is enabled?]()     
-&emsp;4.3 [What are the restrictions of streaming data using BLE?]()    
-&emsp;4.4 [How do I change the Filter settings in JSON file?]()    
-&emsp;4.5 [How to flash firmware when firmware update gives the warning “Target not found”?]()     
+&emsp;4.1 [What happens when a connection fails?](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-41-what-happens-when-a-connection-fails)     
+&emsp;4.2 [Can I stream data when NAND flash logging is enabled?](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-42-can-i-stream-data-when-nand-flash-logging-is-enabled)     
+&emsp;4.3 [What are the restrictions of streaming data using BLE?](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-43-what-are-the-restrictions-of-streaming-data-using-ble)    
+&emsp;4.4 [How do I change the Filter settings in JSON file?](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-44-how-do-i-change-the-filter-settings-in-json-file)    
+&emsp;4.5 [How to flash firmware when firmware update gives the warning “Target not found”?](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#-45-how-to-flash-firmware-when-firmware-update-gives-the-warning-target-not-found)     
 
 5. [Terminology](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-User-Guide#5-terminology)	    
   
