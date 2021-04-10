@@ -30,21 +30,21 @@
   
 4. [Firmware Applications and Packet format](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4-firmware-applications-and-packet-format)    
 &emsp;4.1 [Applications](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#applications)  
-&emsp;&emsp;4.1.1 [ADPD](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#1-adpd)
-&emsp;&emsp;&emsp;4.1.1.1 AUTOMATIC GAIN CONTROL (AGC)  
-&emsp;&emsp;4.1.2 [ADXL](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#2-adxl)  
-&emsp;&emsp;4.1.3 [Electrocardiogram (ECG)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#3-electrocardiogram-ecg)	
+&emsp;&emsp;4.1.1 [ADPD](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#1-adpd)   
+&emsp;&emsp;&emsp;4.1.1.1 AUTOMATIC GAIN CONTROL (AGC)   
+&emsp;&emsp;4.1.2 [ADXL](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#2-adxl)     
+&emsp;&emsp;4.1.3 [Electrocardiogram (ECG)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#3-electrocardiogram-ecg)	  
 &emsp;&emsp;4.1.4 [Electro Dermal Activity (EDA)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4-electro-dermal-activity-eda)     
 &emsp;&emsp;4.1.5 [Bio Impedance Activity (BIA)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#5-bio-impedance-activity-bia)	  
-&emsp;&emsp;4.1.6 [Low Touch (LT) Application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#6-low-touch-lt-application)	
-&emsp;&emsp;4.1.7 [System application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#7-system-application)   	
-&emsp;4.2 [Packet format](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#packet-format)     
+&emsp;&emsp;4.1.6 [Low Touch (LT) Application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#6-low-touch-lt-application)	    
+&emsp;&emsp;4.1.7 [System application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#7-system-application)   	   
+&emsp;4.2 [Packet format](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#packet-format)      
    
 5. [Embedded Algorithms on Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#5-embedded-algorithms-on-watch)    
-&emsp;5.1 Heart Rate Monitoring (HRM) algorithm  
-&emsp;5.2 Pedometer algorithm  
-&emsp;5.3 Signal Quality Index (SQI) algorithm
-&emsp;5.4 ECG Heart Rate algorithm
+&emsp;5.1 Heart Rate Monitoring (HRM) algorithm    
+&emsp;5.2 Pedometer algorithm    
+&emsp;5.3 Signal Quality Index (SQI) algorithm   
+&emsp;5.4 ECG Heart Rate algorithm   
       
 6. [FAQs](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#6-faqs)    
 &emsp;6.1 [Watch Usage](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#watch-usage)	  
@@ -515,16 +515,16 @@ _Table 4: Supported Sampling Rates (Hz)_
 
 The study watch comes embedded with couple of algorithms, which process the raw data obtained from sensor applications to output certain vital sign parameter(s).  
 
-- **Heart Rate Monitoring (HRM) algorithm**  
+### 5.1 Heart Rate Monitoring (HRM) algorithm     
 This algorithm measures heart rate using PPG/ADPD signal while removing the motion-based interference. It operates on a single channel PPG/ADPD signal, together with 3-axis accelerometer data to produce the heart rate. The algorithm is provided as a pre-built Cortex-M4 library along with header file. It is designed to work with PPG and accelerometer data at 50Hz.    
 
-- **Pedometer algorithm**   
+### 5.2 Pedometer algorithm     
 The pedometer algorithm processes the data from the accelerometer and determines the step count. Since the algorithm requires data at 25Hz, the incoming accelerometer data is decimated to get this rate.   
 
-- **Signal Quality Index (SQI) algorithm**   
+### 5.3 Signal Quality Index (SQI) algorithm      
 PPG signals collected via wearable devices are prone to noise sources and other artefacts that negatively impact the measurement accuracy of the sensor. The Signal Quality Index (SQI) algorithm gives a score (index) for each time window/segment of PPG data in order to determine if it is of a sufficiently high quality to be useful for other vital sign extraction or clinical diagnostic algorithms estimate of the heart rate. The SQI feature is supported for PPG signal frequencies ranging from 25-100Hz. The SQI score is a floating-point value between 0(poor signal quality) and 1(excellent quality). The WT has option to display the SQI in all use-case views. The SQI can be calculated on any of the Green, Red, IR or Blue LEDs present on watch.   
 
-- **ECG Heart Rate algorithm**   
+### 5.4 ECG Heart Rate algorithm     
 This algorithm measures heart rate from the ECG signal by detecting the QRS peak of the ECG signal. The algorithm is provided as a pre-built Cortex-M4 library along with header file. It is designed to work with ECG signal with ODR up to 200Hz.
   
 
