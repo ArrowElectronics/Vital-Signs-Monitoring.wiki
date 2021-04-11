@@ -26,7 +26,7 @@
 &emsp;&emsp;2.2.9 [Lightweight File System (LFS)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#229-lightweight-file-system-lfs)   	      
   
 3. [Configurations and Settings](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#3-configuration-and-settings)    
-&emsp;3.1 [Device Configuration Block (DCB)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#311-device-configuration-block-dcb)   
+&emsp;&emsp;3.1.1 [Device Configuration Block (DCB)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#311-device-configuration-block-dcb)   
   
 4. [Firmware Applications and Packet format](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4-firmware-applications-and-packet-format)    
 &emsp;4.1 [Applications](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#41-applications)  
@@ -34,7 +34,7 @@
 &emsp;&emsp;&emsp;4.1.1.1 AUTOMATIC GAIN CONTROL (AGC)   
 &emsp;&emsp;4.1.2 [ADXL](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#412-adxl)     
 &emsp;&emsp;4.1.3 [Electrocardiogram (ECG)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#413-electrocardiogram-ecg)	  
-&emsp;&emsp;4.1.4 [https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#414-electro-dermal-activity-eda)     
+&emsp;&emsp;4.1.4 [Electro Dermal Activity (EDA)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#414-electro-dermal-activity-eda)     
 &emsp;&emsp;4.1.5 [Bio Impedance Activity (BIA)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#415-bio-impedance-activity-bia)	  
 &emsp;&emsp;4.1.6 [Low Touch (LT) Application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#416-low-touch-lt-application)	 
 &emsp;&emsp;&emsp;4.1.6.1 [LT Config file creation](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4161-lt-config-file-creation)      
@@ -386,39 +386,40 @@ This is the motion detection application using ADI’s accelerometer ADXL362. It
 #### &emsp;4.1.3 Electrocardiogram (ECG)  	
 
 This is the ECG sensor application and it is responsible for configuring the AD5940 + AD8233 with certain configuration options.  
-&emsp;1. SAMPLING FREQUENCY - This is specific to AD5940 application.
-&emsp;&emsp;Sampling frequencies tested - 100Hz, 200Hz, 300Hz, 400Hz, 500Hz, 1000Hz.  
-&emsp;2. PGA Gain – This is specific to the AD5940 configuration
-&emsp;&emsp;PGA gain tested - 1, 1.5, 2  
-&emsp;3. AFE Power Modes - Power Modes for AD5940 + AD8233 is tested - Low power mode.  
+&emsp;1. SAMPLING FREQUENCY - This is specific to AD5940 application.   
+&emsp;&emsp;Sampling frequencies tested - 100Hz, 200Hz, 300Hz, 400Hz, 500Hz, 1000Hz.   
+&emsp;2. PGA Gain – This is specific to the AD5940 configuration   
+&emsp;&emsp;PGA gain tested - 1, 1.5, 2    
+&emsp;3. AFE Power Modes - Power Modes for AD5940 + AD8233 is tested - Low power mode.    
 
 #### &emsp;4.1.4 Electro Dermal Activity (EDA)    
 
 This is EDA skin impedance measurement application and it is responsible for configuring the AD5940 with certain configurable options. The default excitation frequency used is 100Hz while the sampling frequency is 400Hz.  
-&emsp;1. Output Data Rate (ODR) - ODR of EDA to be set.
-&emsp;&emsp;ODR tested – 4Hz,8Hz,16Hz,25Hz,30Hz  
-&emsp;2. DFT Number - Number of frequency points/resolution of measurement.  
-&emsp;&emsp;DFT points tested - 8,16,32  
-&emsp;&emsp;If EDA Sampling frequency is set > 16, default DFT Number is 8.  
-&emsp;3. Decimation Factor - Number of packets to be sent or effective sample rate of packets.  
-&emsp;&emsp;Decimation factors tested - Decimation factor of 1/2.  
-&emsp;4. Dynamic Scaling - Auto scale Enable -> RTIA Auto Calibration Enable / Disable  
-&emsp;&emsp;If RTIA Auto scale Enable  
-    - Min scale -> Minimum scale of resistance to be calibrated.  
-    - Max scale -> Maximum scale of resistance to be calibrated.    
-    - Lprtiasel -> Resistance mid vale between Min and Max scales. &emsp;&emsp;Measurements are normally calibrated from Lprtiasel to max scale  
+&emsp;1. Output Data Rate (ODR) - ODR of EDA to be set.   
+&emsp;&emsp;ODR tested – 4Hz,8Hz,16Hz,25Hz,30Hz    
+&emsp;2. DFT Number - Number of frequency points/resolution of measurement.    
+&emsp;&emsp;DFT points tested - 8,16,32    
+&emsp;&emsp;If EDA Sampling frequency is set > 16, default DFT Number is 8.    
+&emsp;3. Decimation Factor - Number of packets to be sent or effective sample rate of packets.    
+&emsp;&emsp;Decimation factors tested - Decimation factor of 1/2.    
+&emsp;4. Dynamic Scaling - Auto scale Enable -> RTIA Auto Calibration Enable / Disable    
+&emsp;&emsp;If RTIA Auto scale Enable    
+- Min scale -> Minimum scale of resistance to be calibrated.    
+- Max scale -> Maximum scale of resistance to be calibrated.      
+- Lprtiasel -> Resistance mid vale between Min and Max scales.   
+&emsp;&emsp;Measurements are normally calibrated from Lprtiasel to max scale    
 
 #### &emsp;4.1.5 Bio Impedance Activity (BIA)  	
 
-&emsp;This is BIA body impedance measurement application and it is responsible for configuring the AD5940 with certain configurable options  
-&emsp;1. Output Data Rate (ODR) - ODR of BIA to be set.
-&emsp;&emsp;ODR tested – 4Hz,8Hz,16Hz,20Hz,25Hz  
-&emsp;2. PGA Gain - This is specific to the AD5940 configuration.
-&emsp;&emsp;PGA gain tested - 1, 1.5, 2   
-&emsp;3. AFE Power Modes - Power Modes for AD5940 is tested -	Low power mode and High-power mode.   
-&emsp;4. DFT Number - Number of frequency points/resolution of measurement.   
-&emsp;&emsp;Frequency tested points - 8192, 16384   
-&emsp;5.Sine Frequency setting - Frequency Tested – 50KHz   
+&emsp;This is BIA body impedance measurement application and it is responsible for configuring the AD5940 with certain configurable options   
+&emsp;1. Output Data Rate (ODR) - ODR of BIA to be set.   
+&emsp;&emsp;ODR tested – 4Hz,8Hz,16Hz,20Hz,25Hz    
+&emsp;2. PGA Gain - This is specific to the AD5940 configuration.   
+&emsp;&emsp;PGA gain tested - 1, 1.5, 2    
+&emsp;3. AFE Power Modes - Power Modes for AD5940 is tested -	Low power mode and High-power mode.     
+&emsp;4. DFT Number - Number of frequency points/resolution of measurement.    
+&emsp;&emsp;Frequency tested points - 8192, 16384     
+&emsp;5.Sine Frequency setting - Frequency Tested – 50KHz     
 
 #### &emsp;4.1.6 Low Touch (LT) Application	
 
@@ -458,7 +459,7 @@ The wrist detection is based on capacitance change that is detected by the touch
 
 Current lcfg parameters for LT Application is captured in table below:   
 
-| Index | Field | Default value in firmware | Remark
+| Index | Field | Default value in firmware | Remark |  
 |:---|:---|:---|:---|
 | 0 | LT_APP_LCFG_ONWR_TIME | 5 sec | Time for the watch to be kept On Wrist to start the LT logging |       
 | 1 | LT_APP_LCFG_OFFWR_TIME | 3 sec | Time for the watch to be taken Off Wrist to stop the LT logging |   
