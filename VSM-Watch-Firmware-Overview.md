@@ -112,7 +112,7 @@ ADI VSM watch is a product designed to showcase the capabilities of the sensors 
 ### &emsp;2.1 Functional Roles of Watch    
 
 Figure 1 illustrates the main functional roles of the watch.   
-![Figure 1: Functional roles of the watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure1Functionalrolesofthewatch.png)   
+![Figure 1: Functional roles of the watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure1Functionalrolesofthewatch.png)   
 _Figure 1: Functional roles of the watch_    
 
 ### &emsp;2.2 Firmware Architecture    
@@ -126,7 +126,7 @@ The Watch Firmware is comprised of the bootloader, watch application and BLE Sof
 
 #### &emsp;2.2.2 Memory Layout    
 
-![Figure 2: NOR Flash Memory Layout](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure2NORFlashMemoryLayout.png)    
+![Figure 2: NOR Flash Memory Layout](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure2NORFlashMemoryLayout.png)    
 _Figure 2: NOR Flash Memory Layout_   
 
  
@@ -144,7 +144,7 @@ The bootloader starts the Watch application that is located at a specific place 
 
 The Watch application is developed using the nRF52 SDK framework, having FreeRTOS and using the Softdevice BLE stack. The watch firmware architecture is shown in Figure 3.   
 
-![Figure 3: Firmware architecture](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure3Firmwarearchitecture.png)   
+![Figure 3: Firmware architecture](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure3Firmwarearchitecture.png)   
 _Figure 3: Firmware architecture_     
 
 The watch application is based on FreeRTOS operating system with BSP and libraries provided by nRF SDK 15.2.0 version. The nRF52840 ARM Cortex M4 core interacts with the sensors, external NAND Flash and has BLE & USB interfaces for data communication with the PC and mobile applications. The watch application comprises of system, biomedical and raw sensor applications. It has a lightweight filesystem (LFS) to manage the log file collection to the NAND Flash. The watch has the option to store application specific Device Configuration Block (DCB) within internal NOR Flash of nRF52840.   
@@ -153,7 +153,7 @@ The interaction of the Watch application internals with the external Tools is as
 
 The Watch interacts with ADI’s evaluation tool “Application Wave Tool” which supports connecting the Watch to the tool either via USB or BLE. The Watch can also be evaluated using iOS application provided by ADI. The CLI utility is used by the developers for developer level testing of the Watch. Using the external tools, the supported applications may be started to view the graphs or log collection maybe started/stopped/retrieved.    
 
-![Figure 4: Tools and SW Interaction](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure4ToolsandSWInteraction.png)    
+![Figure 4: Tools and SW Interaction](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure4ToolsandSWInteraction.png)    
 _Figure 4: Tools and SW Interaction_   
 
 Watch application firmware uses FreeRTOS Framework with ADXL, ADPD4x00, PPG, ECG, EDA, BCM, USBD CDC ACM, BLE and Post Office as FreeRTOS tasks. Post Office task is a routing task, which routes the M2M2 packets coming from external tools correctly to the intended internal task. The external M2M2 packets are handled by the USB or BLE Tasks according to the medium used for communication.  
@@ -172,7 +172,7 @@ Applications interact by passing messages:
 
 M2M2 protocol uses an 8-byte UDP-style header (does NOT use a UDP stack). This has a variable length data field and the applications define their own payloads.  
 
-![Figure 5: M2M2 header structure](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure5M2M2headerstructure.PNG)
+![Figure 5: M2M2 header structure](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure5M2M2headerstructure.PNG)
 _Figure 5: M2M2 header structure_   
 
 
@@ -185,7 +185,7 @@ M2M2 provides two entities used to perform message passing.
 &emsp;&emsp;a. Messages are routed directly from one application to another   
 &emsp;&emsp;b. The message itself is not copied, a pointer is passed instead  
 
-![Figure 6: Point to point M2M2 Messaging using Post Office](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure6PointtopointM2M2MessagingusingPostOffice.png)    
+![Figure 6: Point to point M2M2 Messaging using Post Office](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure6PointtopointM2M2MessagingusingPostOffice.png)    
 _Figure 6: Point to point M2M2 Messaging using Post Office_     
 
 
@@ -196,12 +196,12 @@ _Figure 6: Point to point M2M2 Messaging using Post Office_
 &emsp;&emsp;d. Consumer applications send a message to the Post Office requesting that they be subscribed to a mailbox   
 &emsp;&emsp;e. “Consumer” applications receive asynchronous messages from the mailbox   
 
-![Figure 7: Publish-Subscribe M2M2 Messaging using Mailbox](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure7Publish-SubscribeM2M2MessagingusingMailbox.png)    
+![Figure 7: Publish-Subscribe M2M2 Messaging using Mailbox](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure7Publish-SubscribeM2M2MessagingusingMailbox.png)    
 _Figure 7: Publish-Subscribe M2M2 Messaging using Mailbox_    
 
 Figure 8 illustrates how Watch application interacts with WT or a customer application developed using the Watch SDK and M2M2 messaging protocol.   
 
-![Figure 8: Interaction of Watch applications with WT/SDK using M2M2 messaging](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure8InteractionofWatchapplicationswithWTorSDKusingM2M2messaging.png)    
+![Figure 8: Interaction of Watch applications with WT/SDK using M2M2 messaging](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure8InteractionofWatchapplicationswithWTorSDKusingM2M2messaging.png)    
 _Figure 8: Interaction of Watch applications with WT/SDK using M2M2 messaging_    
     
 
@@ -243,7 +243,7 @@ The timestamp tick starts from 1st January 2000. All the reference devices’ ti
 The Watch UX can be used to view current status of the system such as battery status, NAND Flash used space, logging status and view waveforms.   
 Customization of existing pages maybe done from the Watch application’s source code structure, which is organized as shown below:   
 
-![Figure 9: Watch UX Source code directory structure](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure9WatchUXSourcecodedirectorystructure.png)     
+![Figure 9: Watch UX Source code directory structure](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure9WatchUXSourcecodedirectorystructure.png)     
 _Figure 9: Watch UX Source code directory structure_    
 
 Latest Watch UX design document would be captured as ADI_UX_xxxxxx_xx.x.pdf document available in the above directory path. To customize any page in Watch Display, one can go to the page/ folder and edit the page_xxx.c file.  
