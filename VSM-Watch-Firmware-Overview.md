@@ -73,7 +73,7 @@ ADI VSM watch is a product designed to showcase the capabilities of the sensors 
 
 | **Section** | **Document Name** |
 | :--- | :--- |
-| BLE NUS | NordicNUS |
+| BLE NUS | [NordicNUS](https://infocenter.nordicsemi.com/topic/com.nordic.infocenter.sdk5.v15.2.0/index.html) |
 
 ### &emsp; 1.4 Acronyms     
 
@@ -105,23 +105,22 @@ ADI VSM watch is a product designed to showcase the capabilities of the sensors 
 ## 2. OVERVIEW OF VSM WATCH  
 
 
-### **Functional Roles of Watch**  
+### &emsp;2.1 Functional Roles of Watch    
 
 Figure 1 illustrates the main functional roles of the watch.   
 ![Figure 1: Functional roles of the watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure1Functionalrolesofthewatch.png)   
 _Figure 1: Functional roles of the watch_    
 
-### **Firmware Architecture**  
+### &emsp;2.1 Firmware Architecture    
 
-**1. Firmware Development**  
+#### &emsp;2.2.1 Firmware Development     
 _**nRF5_SDK_15.2.0**_ and _**FreeRTOS V10.0.0**_ source code is being used for the firmware development.  
 **_"[SEGGER Embedded Studio for ARM Release 4.12 Build 2018112601.37855 Windows x64](https://www.segger.com/downloads/embedded-studio/Setup_EmbeddedStudio_ARM_v412_win_x64.exe)"_** is used for developing the Watch application binary.  
 
-For developer testing of the commands provided to the tools from the Watch, a command line interface using **_Python 2.7_** version is used. (the 32-bit is tested, 64-bit version might have some dependency problems so it is highly recommended to use 32-bit version)  
-The Watch Firmware is comprised of the bootloader, watch application and BLE Softdevice.  
+For developer testing of the commands provided to the tools from the Watch, a command line interface using **_Python 2.7_** version is used. (the 32-bit is tested, 64-bit version might have some dependency problems so it is highly recommended to use 32-bit version)   
+The Watch Firmware is comprised of the bootloader, watch application and BLE Softdevice.   
 
-
-**2. Memory Layout**  
+#### &emsp;2.2.2 Memory Layout    
 
 ![Figure 2: NOR Flash Memory Layout](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure2NORFlashMemoryLayout.png)    
 _Figure 2: NOR Flash Memory Layout_   
@@ -129,7 +128,7 @@ _Figure 2: NOR Flash Memory Layout_
  
 The internal NOR Flash of the nRF52840 is divided as shown in Figure 2 to host the Bootloader, Watch application and the SoftDevice for BLE protocol stack.  
 
-**3. Bootloader**	  
+#### &emsp;2.2.3 Bootloader  	  
 
 The bootloader starts the Watch application that is located at a specific place in memory and initializes the device before the application is started. The most important feature provided by the bootloader module is the Device Firmware Update (DFU) functionality. Major features of DFU are:  
 - Updating the application, SoftDevice and bootloader  
@@ -137,7 +136,7 @@ The bootloader starts the Watch application that is located at a specific place 
 - Various transports: (BLE, USBD)  
 
 
-**4. Watch Application**	  
+#### &emsp;2.2.4 Watch Application  	  
 
 The Watch application is developed using the nRF52 SDK framework, having FreeRTOS and using the Softdevice BLE stack. The watch firmware architecture is shown in Figure 3.   
 
@@ -156,16 +155,17 @@ _Figure 4: Tools and SW Interaction_
 Watch application firmware uses FreeRTOS Framework with ADXL, ADPD4x00, PPG, ECG, EDA, BCM, USBD CDC ACM, BLE and Post Office as FreeRTOS tasks. Post Office task is a routing task, which routes the M2M2 packets coming from external tools correctly to the intended internal task. The external M2M2 packets are handled by the USB or BLE Tasks according to the medium used for communication.  
 
 
-**5. M2M2 Protocol in VSM Watch**	  
+#### &emsp;2.2.5 M2M2 Protocol in VSM Watch  	  
 
 M2M2 stands for Machine to Machine Messaging Version2. This is a protocol from ADI designed to enable embedded systems to use the “micro-kernel” and “micro-services” system design architectures with minimal overhead and footprint. With this the system is broken up into well-defined applications, which are designed and implemented to be completely independent of each other.   
 
 Applications interact by passing messages:      
-1. Point-to-point messages   
-2. Publish-subscribe messages   
+&emsp;1. Point-to-point messages   
+&emsp;2. Publish-subscribe messages     
 
 
-- **M2M2 Message Passing – Header Structure**	  
+#### &emsp;&emsp;2.2.5.1 M2M2 Message Passing – Header Structure	  
+
 M2M2 protocol uses an 8-byte UDP-style header (does NOT use a UDP stack). This has a variable length data field and the applications define their own payloads.  
 
 ![Figure 5: M2M2 header structure](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure5M2M2headerstructure.PNG)
@@ -174,23 +174,23 @@ _Figure 5: M2M2 header structure_
 
 All applications have an M2M2 address and packets are dynamically routed between applications - and across machines - based on addresses. Each application stream also has an address.  
 
-- **M2M2 Message Passing Implementation**	
+#### &emsp;&emsp;2.2.5.2 M2M2 Message Passing Implementation   	
 
-    M2M2 provides two entities used to perform message passing.  
-1. Post Office - Provides message routing within a processor
-    - Messages are routed directly from one application to another   
-    - The message itself is not copied, a pointer is passed instead  
+M2M2 provides two entities used to perform message passing.  
+&emsp;1. Post Office - Provides message routing within a processor
+&emsp;&emsp;a. Messages are routed directly from one application to another   
+&emsp;&emsp;b. The message itself is not copied, a pointer is passed instead  
 
 ![Figure 6: Point to point M2M2 Messaging using Post Office](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure6PointtopointM2M2MessagingusingPostOffice.png)    
 _Figure 6: Point to point M2M2 Messaging using Post Office_     
 
 
-2. Mailbox - Provides many-to-many publish-subscribe messaging  
-    - Messages are sent by one or more “producer” applications to one or more “consumer” application  
-    - Message flow is one-way   
-    - “Producer” applications send messages to a mailbox   
-    - Consumer applications send a message to the Post Office requesting that they be subscribed to a mailbox   
-    - “Consumer” applications receive asynchronous messages from the mailbox   
+&emsp;2. Mailbox - Provides many-to-many publish-subscribe messaging  
+&emsp;&emsp;a. Messages are sent by one or more “producer” applications to one or more “consumer” application  
+&emsp;&emsp;b. Message flow is one-way   
+&emsp;&emsp;c. “Producer” applications send messages to a mailbox   
+&emsp;&emsp;d. Consumer applications send a message to the Post Office requesting that they be subscribed to a mailbox   
+&emsp;&emsp;e. “Consumer” applications receive asynchronous messages from the mailbox   
 
 ![Figure 7: Publish-Subscribe M2M2 Messaging using Mailbox](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure7Publish-SubscribeM2M2MessagingusingMailbox.png)    
 _Figure 7: Publish-Subscribe M2M2 Messaging using Mailbox_    
@@ -201,7 +201,7 @@ Figure 8 illustrates how Watch application interacts with WT or a customer appli
 _Figure 8: Interaction of Watch applications with WT/SDK using M2M2 messaging_    
     
 
-**6. BLE Protocol in VSM Watch**	  
+#### &emsp;2.2.6 BLE Protocol in VSM Watch  	  
 
 The study watch uses the SoftDevice – s140 from Nordic SDK, which is a precompiled and linked binary image implementing Bluetooth 5 Low Energy protocol stack for nRF52 series of SoCs. The Watch application uses the serial port emulation over BLE and includes the Nordic UART Service (NUS).   
 The Maximum BLE data throughput achieved from the Watch is 12 KB/sec at 10 meters.    
@@ -212,7 +212,7 @@ To improve the performance throughput of the BLE connection and characterize the
 - BLE Connection Interval: 7.5ms (earlier min and max connection interval was 10 and 40 ms). Now both min and max are set to 7.5ms and 35 respectively.   
 - BLE_COMMON_OPT_CONN_EVT_EXT option set to one, which is the parameter for enabling extended connection events   
 
-Following changes were made to the BLE Dongle:   
+Following changes were made to the **BLE Dongle**:   
 - BLE scan max connection interval: 7.5ms   
 - BLE scan min connection interval: 7.5ms   
 - BLE GAP data length: 251 (earlier it was 27) The SoftDevice handler will configure the stack with these parameters   
@@ -220,7 +220,7 @@ Following changes were made to the BLE Dongle:
 
 In BLE Tx path in firmware, packet combining is enabled upon entering the high data rate mode. High data rate mode is decided when the first STREAM_SUBSCRIBE response is detected within packet to be sent out. High data rate mode exit happens when last STREAM_UNSUBSCRIBE response from packet to be sent out is received. As of now, MAX_TX_PKT_COMB_CNT is 4 in high data rate mode and MIN_TX_PKT_COMB_CNT is 1 otherwise. The idea of packet combining is to make sure that the buffer submitted to ble_nus_data_send() api is used maximally, otherwise NRF_ERROR_RESOURCES was seen.  
 
-**7. Timestamps**	  
+#### &emsp;2.2.7 Timestamps  	  
 
 Timestamps used in firmware serve the following purposes:   
 - Synchronization of data from multiple streams   
@@ -234,7 +234,7 @@ The timestamp tick starts from 1st January 2000. All the reference devices’ ti
 **Note:** The tool has been modified in such a way that the timestamp information is in UTC time zone irrespective of whether the date and time is in UTC or local time zone. The UTC offset is used for this purpose.  
 
 
-**8. Watch UX**	  
+#### &emsp;2.2.8 Watch UX  	  
 
 The Watch UX can be used to view current status of the system such as battery status, NAND Flash used space, logging status and view waveforms.   
 Customization of existing pages maybe done from the Watch application’s source code structure, which is organized as shown below:   
@@ -244,7 +244,7 @@ _Figure 9: Watch UX Source code directory structure_
 
 Latest Watch UX design document would be captured as ADI_UX_xxxxxx_xx.x.pdf document available in the above directory path. To customize any page in Watch Display, one can go to the page/ folder and edit the page_xxx.c file.  
 
-**9. Lightweight File System (LFS)**
+#### &emsp;2.2.9 Lightweight File System (LFS)   
 
 Light weight file system (LFS) is implemented for logging purposes, maintain records of files created in Table of Contents (TOC) block, and it also enables the download of logs. LFS uses 1MB of flash to store file version, footprint, configuration files for low touch and stored file information. The blocks on the NAND flash is organized as   
 
@@ -264,7 +264,7 @@ Current version of LFS implements
     - List is dynamically updated when write/erase to area fails.   
     - This implementation avoids accessing of drivers for each area before writing to check bad block, thus minimizing read time, and improving writing/erasing efficiency.  
 
-**Note:** If the contents in TOC block gets corrupted (which is a remote chance), then users can request for a watch recovery firmware from ADI through healthcare-support@analog.com. The contents of the NAND flash will be erased by this recovery firmware and a new block will be assigned as TOC block.   
+**Note:** If the contents in TOC block gets corrupted (which is a remote chance), then users can request for a watch recovery firmware from ADI through [healthcare-support@analog.com](mailto:healthcare-support@analog.com). The contents of the NAND flash will be erased by this recovery firmware and a new block will be assigned as TOC block.   
 
 
 
@@ -277,7 +277,8 @@ After a reset, the VSM Watch comes up with default configurations for all the se
 When a DCB is present for an application, it will take precedence over the default firmware configuration. DCBs for each application can be manipulated using Wavetool. 
 
 &nbsp;  
-**Device Configuration Block (DCB)**    
+
+#### &emsp;3.1.1 Device Configuration Block (DCB)      
 
 Each deployment will likely require a unique configuration that is selected by the researchers such that the end users will receive the watches ready-to-go when turned on.  
 &nbsp;  
@@ -288,14 +289,14 @@ The term device configuration block (DCB) is used to refer to the device configu
 The general configuration block contains a series of M2M2 commands – this is used by the LT application.  
 &nbsp;  
 Other DCB blocks contain  
-- the register address-value pairs   
+a. the register address-value pairs   
     - ADI_DCB_ADPD4x00_BLOCK_IDX  
     - ADI_DCB_ADXL362_BLOCK_IDX  
     - ADI_DCB_AD7156_BLOCK_IDX   
-- library configurations   
+b. library configurations   
 	- ADI_DCB_PPG_BLOCK_IDX  
 	- ADI_DCB_EDA_BLOCK_IDX  
-	- ADI_DCB_EDA_BLOCK_IDX  
+	- ADI_DCB_WRIST_DETECT_BLOCK_IDX  
 
 The various DCB available in the firmware are:  
 
@@ -304,15 +305,14 @@ The various DCB available in the firmware are:
 | ADI_DCB_ADPD4x00_BLOCK_IDX | ADI_DCB_AD5940_BLOCK_IDX |  
 | ADI_DCB_ADXL362_BLOCK_IDX | ADI_DCB_PEDOMETER_BLOCK_IDX |  
 | ADI_DCB_PPG_BLOCK_IDX | ADI_DCB_TEMPERATURE_BLOCK_IDX |  
-| ADI_DCB_ECG_BLOCK_IDX | ADI_DCB_WRIST_DETECT_BLOCK_IDX |  
-| ADI_DCB_EDA_BLOCK_IDX | ADI_DCB_UI_CONFIG_BLOCK_IDX |  
-| ADI_DCB_AD7156_BLOCK_IDX | ADI_DCB_USER0_BLOCK_IDX |  
-| ADI_DCB_GENERAL_BLOCK_IDX | ADI_DCB_USER1_BLOCK_IDX |  
-| |	ADI_DCB_USER2_BLOCK_IDX |  
-| |	ADI_DCB_USER3_BLOCK_IDX |  
+| ADI_DCB_ECG_BLOCK_IDX | ADI_DCB_UI_CONFIG_BLOCK_IDX |  
+| ADI_DCB_EDA_BLOCK_IDX | ADI_DCB_USER0_BLOCK_IDX |  
+| ADI_DCB_AD7156_BLOCK_IDX | ADI_DCB_USER1_BLOCK_IDX |  
+| ADI_DCB_GENERAL_BLOCK_IDX | ADI_DCB_USER2_BLOCK_IDX |  
+| ADI_DCB_WRIST_DETECT_BLOCK_IDX | ADI_DCB_USER3_BLOCK_IDX |    
 
 The DCB is based on the FDS library provided by the nRF5 SDK. 
-For more information, refer:[Nordic Infocenter](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.sdk5.v15.2.0%2Flib_fds.html&cp=7_5_2_3_55)    
+For more information, refer:[Nordic Infocenter](https://infocenter.nordicsemi.com/topic/com.nordic.infocenter.sdk5.v15.2.0/index.html)    
 &nbsp;  
 The data content in each of the DCB blocks is different and dependent on the DCB block index. Each DCB block, has a DCB entry with WORD size of 4 bytes in size. Allowable maximum number of words in each DCB block is also different between the DCB block indices. DCB read, write, delete access is given to the user through WT. The template files for the DCB blocks maybe located in WT installation directory, “cfg/DCB_Config” path.
 
@@ -326,6 +326,7 @@ DCB block information is captured in the table below:
 | ADI_DCB_ECG_BLOCK_IDX | ECG lcfg | 2 | ecg_dcb.lcfg |  
 | ADI_DCB_EDA_BLOCK_IDX | EDA lcfg | 2 | eda_dcb.lcfg |  
 | ADI_DCB_AD7156_BLOCK_IDX | register address-value pair | 20 | Not Available yet |     
+| ADI_DCB_WRIST_DETECT_BLOCK_IDX | LT App lcfg | 4 | wrist_detect_dcb.lcfg |    
 
 &nbsp;  
 _Table 2: DCB block information_  
@@ -344,94 +345,94 @@ The DCB option from the Multiview of WT does the Write/Read/Erase of multiple bl
 ## 4. FIRMWARE APPLICATIONS AND PACKET FORMAT  
 
 
-## **Applications**   
+### &emsp;4.1 Applications     
 
 The study watch comes with several applications integrated. These can be sensor applications which produce raw sensor data, bio-medical applications which processes the raw sensor data and generate vital signs/activity parameters such as heart rate, step count, low-touch application or system control applications.   
 
-### **1. ADPD**  
+#### &emsp;4.1.1 ADPD    
 
 This is the optical sensor application using ADI’s ADPD4000/ADPD4100 sensor. It is configured to run in external sampling mode. Hence, based on the output data rate (ODR) set, it will be externally triggered by the MCU.  
 
-1. Output Data Rate (ODR): Default - 50 Hz
-     ODR tested – 12.5Hz, 25 Hz, 50 Hz, 100 Hz, 250 Hz, 300Hz, 400 Hz, 500Hz  
-2. Slots: Out of 12 slots, first 6 slots (A to F) are enabled by default.  
-Slot - D & Slot - E is configured to be used for temperature application and only channel-1 is enabled for it.  
-Slot - F is configured to be used for PPG application with both channel-1 and channel-2 enabled.  
-3. Following slots are used for each LED -  
-    Slot – F: Green LED  
-    Slot – G: Red LED  
-    Slot – H: IR LED  
-    Slot – I: Blue LED  
-    For each of these slots, both the channels are enabled.  
-4. LED Pulse Count: Default – 64 pulses set for each of the four LEDs.  
+&emsp; 1. Output Data Rate (ODR): Default - 50 Hz
+&emsp;&emsp; ODR tested – 12.5Hz, 25 Hz, 50 Hz, 100 Hz, 250 Hz, 300Hz, 400 Hz, 500Hz  
+&emsp; 2. Slots: Out of 12 slots, first 6 slots (A to F) are enabled by default.  
+&emsp;&emsp; Slot - D & Slot - E is configured to be used for temperature application and only channel-1 is enabled for it.  
+&emsp;&emsp; Slot - F is configured to be used for PPG application with both channel-1 and channel-2 enabled.  
+&emsp; 3. Following slots are used for each LED -  
+&emsp;&emsp; Slot – F: Green LED  
+&emsp;&emsp; Slot – G: Red LED  
+&emsp;&emsp; Slot – H: IR LED  
+&emsp;&emsp; Slot – I: Blue LED  
+&emsp; For each of these slots, both the channels are enabled.  
+&emsp; 4. LED Pulse Count: Default – 64 pulses set for each of the four LEDs.  
 
 &nbsp;  
-**AUTOMATIC GAIN CONTROL (AGC)**   
+#### &emsp;4.1.1.1 AUTOMATIC GAIN CONTROL (AGC)   
 
 ADPD application includes the feature of automatic gain control (AGC) which helps in optimizing the ADPD signal. This feature is available for all the four LEDs - green, red, IR and blue. It involves collecting first 10 samples from both channel-1 and channel-2 of the configured slot(s) and optimizing the channel TIA gain and LED current for the slot(s). There is also an option for AGC recalibration, whenever user requires, which will recalculate and adjust the TIA gain and LED current of the LED slot(s), using a new set of 10 samples.  
 
-### **2. ADXL**  
+#### &emsp;4.1.2 ADXL    
 
 This is the motion detection application using ADI’s accelerometer ADXL362. It is configured to run in external sampling mode. Hence, based on the output data rate (ODR) set, it will be externally triggered by the MCU.   
-1. Measurement Range – Default: +/-8g  
-Other supported range: +/-2g, +/-4g
-2. Output Data Rate (ODR) – Default: 50 Hz  
-ODR tested – 12.5Hz, 25Hz, 50Hz, 100Hz, 200Hz, 400Hz
+&emsp;1. Measurement Range – Default: +/-8g  
+&emsp;&emsp;Other supported range: +/-2g, +/-4g
+&emsp;2. Output Data Rate (ODR) – Default: 50 Hz  
+&emsp;&emsp;ODR tested – 12.5Hz, 25Hz, 50Hz, 100Hz, 200Hz, 400Hz
 
-### **3. Electrocardiogram (ECG)**	
+#### &emsp;4.1.3 Electrocardiogram (ECG)  	
 
 This is the ECG sensor application and it is responsible for configuring the AD5940 + AD8233 with certain configuration options.  
-1.	SAMPLING FREQUENCY - This is specific to AD5940 application.
- Sampling frequencies tested - 100Hz, 200Hz, 300Hz, 400Hz, 500Hz, 1000Hz.  
-2.	PGA Gain – This is specific to the AD5940 configuration
- PGA gain tested - 1, 1.5, 2  
-3.	AFE Power Modes - Power Modes for AD5940 + AD8233 is tested - Low power mode.  
+&emsp;1. SAMPLING FREQUENCY - This is specific to AD5940 application.
+&emsp;&emsp;Sampling frequencies tested - 100Hz, 200Hz, 300Hz, 400Hz, 500Hz, 1000Hz.  
+&emsp;2. PGA Gain – This is specific to the AD5940 configuration
+&emsp;&emsp;PGA gain tested - 1, 1.5, 2  
+&emsp;3. AFE Power Modes - Power Modes for AD5940 + AD8233 is tested - Low power mode.  
 
-### **4. Electro Dermal Activity (EDA)**  
+#### &emsp;4.1.4 Electro Dermal Activity (EDA)    
 
 This is EDA skin impedance measurement application and it is responsible for configuring the AD5940 with certain configurable options. The default excitation frequency used is 100Hz while the sampling frequency is 400Hz.  
-1.	Output Data Rate (ODR) - ODR of EDA to be set.
-ODR tested – 4Hz,8Hz,16Hz,25Hz,30Hz  
-2.	DFT Number - Number of frequency points/resolution of measurement.  
-DFT points tested - 8,16,32  
-If EDA Sampling frequency is set > 16, default DFT Number is 8.  
-3.	Decimation Factor - Number of packets to be sent or effective sample rate of packets.  
- Decimation factors tested - Decimation factor of 1/2.  
-4.	Dynamic Scaling - Auto scale Enable -> RTIA Auto Calibration Enable / Disable  
-If RTIA Auto scale Enable  
+&emsp;1. Output Data Rate (ODR) - ODR of EDA to be set.
+&emsp;&emsp;ODR tested – 4Hz,8Hz,16Hz,25Hz,30Hz  
+&emsp;2. DFT Number - Number of frequency points/resolution of measurement.  
+&emsp;&emsp;DFT points tested - 8,16,32  
+&emsp;&emsp;If EDA Sampling frequency is set > 16, default DFT Number is 8.  
+&emsp;3. Decimation Factor - Number of packets to be sent or effective sample rate of packets.  
+&emsp;&emsp;Decimation factors tested - Decimation factor of 1/2.  
+&emsp;4. Dynamic Scaling - Auto scale Enable -> RTIA Auto Calibration Enable / Disable  
+&emsp;&emsp;If RTIA Auto scale Enable  
     - Min scale -> Minimum scale of resistance to be calibrated.  
     - Max scale -> Maximum scale of resistance to be calibrated.    
-    - Lprtiasel -> Resistance mid vale between Min and Max scales. Measurements are normally calibrated from Lprtiasel to max scale  
+    - Lprtiasel -> Resistance mid vale between Min and Max scales. &emsp;&emsp;Measurements are normally calibrated from Lprtiasel to max scale  
 
-### **5. Bio Impedance Activity (BIA)**	
+#### &emsp;4.1.5 Bio Impedance Activity (BIA)  	
 
-This is BIA body impedance measurement application and it is responsible for configuring the AD5940 with certain configurable options  
-1.	Output Data Rate (ODR) - ODR of BIA to be set.
- ODR tested – 4Hz,8Hz,16Hz,20Hz,25Hz  
-2.	PGA Gain - This is specific to the AD5940 configuration.
- PGA gain tested - 1, 1.5, 2   
-3.	AFE Power Modes - Power Modes for AD5940 is tested -	Low power mode and High-power mode.   
-4.	DFT Number - Number of frequency points/resolution of measurement.   
- Frequency tested points - 8192, 16384   
-5.	Sine Frequency setting - Frequency Tested – 50KHz   
+&emsp;This is BIA body impedance measurement application and it is responsible for configuring the AD5940 with certain configurable options  
+&emsp;1. Output Data Rate (ODR) - ODR of BIA to be set.
+&emsp;&emsp;ODR tested – 4Hz,8Hz,16Hz,20Hz,25Hz  
+&emsp;2. PGA Gain - This is specific to the AD5940 configuration.
+&emsp;&emsp;PGA gain tested - 1, 1.5, 2   
+&emsp;3. AFE Power Modes - Power Modes for AD5940 is tested -	Low power mode and High-power mode.   
+&emsp;4. DFT Number - Number of frequency points/resolution of measurement.   
+&emsp;&emsp;Frequency tested points - 8192, 16384   
+&emsp;5.Sine Frequency setting - Frequency Tested – 50KHz   
 
-### **6. Low Touch (LT) Application**	
+#### &emsp;4.1.6 Low Touch (LT) Application	
 
-Low touch (LT) allows for a few unique features when using the watch. It essentially allows the watch to be preconfigured to automatically log specific data streams if the watch is on the user’s wrist – when it is off the wrist, the device will stop logging and then go to a lower power state. This mode is used to start/stop logging without the use of button/tool.  
+Low touch (LT) allows for a few unique features when using the watch. It essentially allows the watch to be preconfigured to automatically log specific data streams if the watch is on the user’s wrist – when it is off the wrist, the device will stop logging and then go to a lower power state. This mode is used to start/stop logging without the use of button/tool.   
 
-1. LT Config file creation    
+#### &emsp;4.1.6.1 LT Config file creation    
 
 The LT application uses the capacitive sensor AD7156 for wrist detection. The configuration of the AD7156 will be available either through a default configuration within the firmware or a customer configuration to be put within ADI_DCB_AD7156_BLOCK_IDX – such that the device can be tuned to specific customer requirements.    
 
-The LT application makes use of either the DCB block, ADI_DCB_GENERAL_BLOCK_IDX in the NOR flash or the USER_CONFIG.LOG present in the NAND Flash to run the preconfigured M2M2 commands upon wrist detect ON and OFF. When both the DCB config as well as USER_CONFIG are present, the former config takes precedence.   
+The LT application makes use of either the DCB block, ADI_DCB_GENERAL_BLOCK_IDX in the NOR flash or the USER_CONFIG.LOG present in the NAND Flash to run the preconfigured M2M2 commands upon wrist detect ON and OFF. When both the DCB config as well as USER_CONFIG are present, the former config takes precedence.    
 
-AWT is to be used to write the LT configuration file – either the DCB file or the NAND config file onto the Watch. Deletion of the config file is also done with the AWT. When Watch is turned ON, the Low Touch application also gets launched, if the config files are present. This means that with Wrist ON or Wrist OFF detected, LT logging also happens for the combination as put in the config files. LT application can be configured from the LT application page on the AWT.   
+AWT is to be used to write the LT configuration file – either the DCB file or the NAND config file onto the Watch. Deletion of the config file is also done with the AWT. When Watch is turned ON, the Low Touch application also gets launched, if the config files are present. This means that with Wrist ON or Wrist OFF detected, LT logging also happens for the combination as put in the config files. LT application can be configured from the LT application page on the AWT.    
 
 Currently the config files supported from the AWT for LT application is for the various use-cases UC1,2,3,4,5 supported from the MultiView. AWT allows the user to select any of the five multi view use-cases with different sensor streams and their configuration settings such as mode of operation, sampling frequency etc. AWT converts the user selected options into corresponding m2m2 commands and loads into the NAND flash/DCB of the watch.    
 
- Once LT config file is written into the Watch from LT Logging View of the MultiView, the user can disconnect from the WT, to do further logging tests. On connecting a Watch to AWT, it detects if LT application is active. User should accept to switch Watch to normal mode to continue using the AWT. The LT config files (both ADI_DCB_GENERAL_BLOCK_IDX and USER_CONFIG.LOG) get deleted when the Watch switches to the normal mode. Switching to normal mode, from LT mode fails, if LT logging is in progress. Watch needs to be taken off the wrist, to stop LT logging. If even after removing the Watch, LT logging continues, this can happen if LT tuning is not proper – user can disable LT app from the Watch display. From LOW_TOUCH_LOGGING page in Display and within that the LT APP sub-page, press select button to disable the LT Application. After this connect Watch to AWT and accept to switch to Normal mode. If there is ADI_DCB_WRIST_DETECT_BLOCK_IDX present, user option will be taken whether to delete this DCB or not. More details on ADI_DCB_WRIST_DETECT_BLOCK_IDX is given in "section 4 LT Application Tuning" below.    
+Once LT config file is written into the Watch from LT Logging View of the MultiView, the user can disconnect from the WT, to do further logging tests. On connecting a Watch to AWT, it detects if LT application is active. User should accept to switch Watch to normal mode to continue using the AWT. The LT config files (both ADI_DCB_GENERAL_BLOCK_IDX and USER_CONFIG.LOG) get deleted when the Watch switches to the normal mode. Switching to normal mode, from LT mode fails, if LT logging is in progress. Watch needs to be taken off the wrist, to stop LT logging. If even after removing the Watch, LT logging continues, this can happen if LT tuning is not proper – user can disable LT app from the Watch display. From LOW_TOUCH_LOGGING page in Display and within that the LT APP sub-page, press select button to disable the LT Application. After this connect Watch to AWT and accept to switch to Normal mode. If there is ADI_DCB_WRIST_DETECT_BLOCK_IDX present, user option will be taken whether to delete this DCB or not. More details on ADI_DCB_WRIST_DETECT_BLOCK_IDX is given in section 4.1.6.4.    
 
-2.  Wrist on/off detection   
+#### &emsp;4.1.6.2 Wrist on/off detection   
 
 The on or off wrist event detection on watch works on the principle of capacitive sensing. When the watch is placed on the skin, the capacitance value goes low, and goes high when it is taken off from the skin. For objects like table, books, mouse pad, metal, wood (except for objects like static shield bags/covers) etc., there will be slight incremental change in the capacitance value, but it is considerably less compared to that of change coming from human skin. Based on this change, firmware will detect whether the watch is on wrist or not. To avoid interpreting the spurious capacitive signals during the watch on/off wrist event, time limits have been put to filter out such signals. The watch must be placed on wrist for at least 5 seconds to consider it as valid watch-on-wrist event. Similarly watch must be placed off the wrist for at least 3 seconds to consider it as valid watch-off-wrist event.   
 
@@ -441,13 +442,13 @@ Once the valid watch-off-wrist event is detected, firmware will send the command
 
 Error conditions during the start or stop of the low touch logging will be indicated on the Watch display. The error response will be sent to the tool if it is connected.   
 
-3. LT app in bootup sequence   
+#### &emsp;4.1.6.3 LT app in bootup sequence   
 
 While booting up, the firmware checks whether the config file is stored on the DCB/NAND flash. If the config file is found, then the watch will configure itself in low touch mode, else it continues with normal mode.  
 
 Once watch configures in low touch mode, the firmware will start logging the sensor streams mentioned in the config file once the watch-on-wrist event is detected.  
 
-4. LT Application Tuning  
+#### &emsp;4.1.6.4 LT Application Tuning  
 
 The wrist detection is based on capacitance change that is detected by the touch sensor, at watch bottom and connected to AD7156. There would a change in capacitance, when watch is placed on wrist from where it was kept initially – another surface like air or a table. This difference in capacitance is not a fixed value and varies between person to person and even from one watch to another. To improve the accuracy for wrist detection and thus to improve the LT application, the latter works with a default firmware lcfg, which is reconfigurable.   
 
@@ -466,11 +467,12 @@ Firmware provides support to change the default firmware lcfg or write this to D
 To use the LT Tuning View from the AWT, the user needs to know what is the air capacitance and skin capacitance which needs to be configured. For this, the user needs to connect Watch with AWT via BLE, go to MultiView, select the Low touch logging icon, enter the Tuning View and follow the instructions there. From Tuning view, when Read button against the Current capacitance box is pressed, it reads the LT capacitance. Note down the air capacitance by placing the Watch face in air, without touching bottom touch sensors and then press the read button next to Current Capacitance box, to get the reading for the air capacitance. And similarly, skin capacitance by placing the Watch bottom touch sensor on the wrist with straps tightened. It is suggested to enter the minimum value seen, of some 10 trials for the air capacitance and maximum value seen, of 10 trials for the skin capacitance. These values can be entered from the LT Tuning view of AWT, to fine tune the LT application to make on wrist and off wrist reliable.   
    
 
-### **7. System application**	
+#### &emsp;4.1.7 System application	
 
 System application is a house keeping application in the Watch firmware. It sends out periodic battery information streams, has the system information along with BLE MAC address, is a place holder for low touch application – wherein it gets current status of all other sensor application and initiates the start or stop command sequence of Low Touch application. It also includes handling the control commands for setting power state of the watch, resetting the flash, resetting the watch, getting chip ID of various chips in the watch, entering bootloader mode, etc.  
 
-## **Packet format**    
+
+### &emsp;4.2 Packet format      
 
 Each application/stream in the study watch has a different packet structure and it depends on the kind of data that is to be send out. The details of the packet structure are available in the interface files for each application/stream. The table below details the packet size of each application/stream.  
 
@@ -532,8 +534,7 @@ This algorithm measures heart rate from the ECG signal by detecting the QRS peak
 
 ## 6. FAQs    
 
-
-### **Watch Usage**	  
+### &emsp;6.1 Watch Usage	  
 
 _**What are the steps to be followed when a connection failure to the watch is observed?**_   
 
@@ -555,14 +556,16 @@ From LCD Display, navigate to **Settings page -> Power Off** page, press **Selec
 
 &nbsp;  
 
-### **Battery**  
+
+### &emsp;6.2 Battery    
 	  
 _**How long the watch must be charged?**_   
 Before using the watch for the first time, it must be charged for approximately 1 hour for the battery to get fully charged.   
 
 &nbsp;  
 
-### **NAND Flash**	  
+
+### &emsp;6.3 NAND Flash  	  
 
 _**What is the maximum size allowed to store in NAND flash?**_   
 The NAND Flash has a storage capacity of 512MB. The maximum effective size for data files storage is 511MB. The initial 1MB is used for storing certain system level parameters and information.  
@@ -606,9 +609,10 @@ There is a provision in tools in the logging panel for the user to enter a 16-ch
 
 &nbsp;  
 
-### **Sensor/Bio-Medical Applications**	  
 
-####  **Accelerometer (ADXL)**  
+### &emsp;6.4 Sensor/Bio-Medical Applications  	  
+
+#### &emsp;6.4.1 Accelerometer (ADXL)   
 
 _**What is the measurement unit for accelerometer raw data (seen in Tools View) and the converter/multiplier to convert accelerometer raw data into unit m/s2 (9.8g)?**_  
 
@@ -624,7 +628,7 @@ The ADXL 362 gives results directly in ‘g’. It has options to be configured 
 _Table 6: Accelerometer ADXL362 range_
 &nbsp;  
 
-#### **Photo Plethysmography (PPG)**   
+#### &emsp;6.4.2 Photo Plethysmography (PPG)     
 
 _**How is the PPG and acceleration data synchronized?**_   
 
