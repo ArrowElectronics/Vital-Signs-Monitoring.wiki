@@ -5,10 +5,10 @@
 ## Table of Contents
 
 1. [Introduction](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#1-introduction)   
-&emsp;1.1 [Purpose]()    
-&emsp;1.2 [Scope]()    
-&emsp;1.3 [References]()    
-&emsp;1.4 [Acronyms]()    
+&emsp;1.1 [Purpose](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#-11-purpose)    
+&emsp;1.2 [Scope](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#-12-scope)    
+&emsp;1.3 [References](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#-13-references)    
+&emsp;1.4 [Acronyms](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#-14-acronyms)    
    
 2. [Overview of VSM Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#2-overview-of-vsm-watch)   
 &emsp;2.1 [Functional Roles of Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#functional-roles-of-watch)  
