@@ -59,23 +59,23 @@
 ## 1. INTRODUCTION  
 ADI VSM watch is a product designed to showcase the capabilities of the sensors for measuring the vital signs monitoring.  
 
-- **Purpose**  
-    This is a live document is to give an insight into the firmware configurations and settings of the ADI Watch.  
+### &emsp; 1.1 Purpose    
+&emsp; This is a live document is to give an insight into the firmware configurations and settings of the ADI Watch.  
 
-- **Scope**  
-    The different sections covered in this document are:  
-    - Overview of VSM watch  
-    - Configurations and Settings  
-    - Firmware Applications and Packet Format  
-    - FAQs  
+### &emsp; 1.2 Scope     
+&emsp; The different sections covered in this document are:   
+&emsp; - [Overview of VSM watch]()     
+&emsp; - [Configurations and Settings]()     
+&emsp; - [Firmware Applications and Packet Format]()     
+&emsp; - [FAQs]()   
 
-- **References**  
+### &emsp; 1.3 References    
 
 | **Section** | **Document Name** |
 | :--- | :--- |
 | BLE NUS | NordicNUS |
 
-- **Acronyms**   
+### &emsp; 1.4 Acronyms     
 
 | **Short Name** | **Abbreviations** |
 | :--- | :--- |
@@ -97,7 +97,7 @@ ADI VSM watch is a product designed to showcase the capabilities of the sensors 
 | PPG	| Photo Plethysmography |  
 | USB	| Universal Synchronous Bus |  
 | UX	| User Experience |  
-| WT	| Wavetool |  
+| AWT	| Applications Wavetool |  
 
 
 ***
