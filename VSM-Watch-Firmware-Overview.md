@@ -2,7 +2,7 @@
     
 ***  
 
-## Table of Contents
+### Table of Contents
 
 1. [Introduction](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#1-introduction)   
 &emsp;1.1 [Purpose](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#-11-purpose)    
@@ -31,13 +31,13 @@
 4. [Firmware Applications and Packet format](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4-firmware-applications-and-packet-format)    
 &emsp;4.1 [Applications](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#41-applications)  
 &emsp;&emsp;4.1.1 [ADPD](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#411-adpd)   
-&emsp;&emsp;&emsp;4.1.1.1 AUTOMATIC GAIN CONTROL (AGC)   
+&emsp;&emsp;&emsp;4.1.1.1 [AUTOMATIC GAIN CONTROL (AGC)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4111-automatic-gain-control-agc)       
 &emsp;&emsp;4.1.2 [ADXL](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#412-adxl)     
 &emsp;&emsp;4.1.3 [Electrocardiogram (ECG)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#413-electrocardiogram-ecg)	  
 &emsp;&emsp;4.1.4 [Electro Dermal Activity (EDA)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#414-electro-dermal-activity-eda)     
 &emsp;&emsp;4.1.5 [Bio Impedance Activity (BIA)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#415-bio-impedance-activity-bia)	  
-&emsp;&emsp;4.1.6 [Low Touch (LT) Application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#416-low-touch-lt-application)	 
-&emsp;&emsp;&emsp;4.1.6.1 [LT Config file creation](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4161-lt-config-file-creation)      
+&emsp;&emsp;4.1.6 [Low Touch (LT) Application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#416-low-touch-lt-application)    
+&emsp;&emsp;&emsp;4.1.6.1 [LT Config file creation](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4161-lt-config-file-creation)        
 &emsp;&emsp;&emsp;4.1.6.2 [Wrist on/off detection](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4162-wrist-onoff-detection)   
 &emsp;&emsp;&emsp;4.1.6.3 [LT app in bootup sequence](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4163-lt-app-in-bootup-sequence)    
 &emsp;&emsp;&emsp;4.1.6.4 [LT Application Tuning](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4164-lt-application-tuning)      
