@@ -51,7 +51,7 @@
 
 The ADI VSM Study Watch is a product designed to showcase the capabilities of ADI’s sensors for measuring vital signs.  
 
-![Figure 1: VSM Watch Framework](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure1VSMWatchFramework.png)   
+![Figure 1: VSM Watch Framework](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure1VSMWatchFramework.png)   
 _Figure 1: ADI VSM Watch Framework_   
 
 
@@ -66,14 +66,14 @@ The purpose of this document is to explain the steps on how to connect and run t
 Please refer to the to the ADI VSM Study Watch datasheet for detailed hardware information.  
 The watch comes with a charging cradle – with micro USB charging capability   
 
-![Figure 2: Watch with charging cradle](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure2Watchwithchargingcradle.png)   
+![Figure 2: Watch with charging cradle](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure2Watchwithchargingcradle.png)   
 _Figure 2: ADI VSM Study Watch with charging cradle_ 
 
 
 ## 2.1 Watch Connections  
 ### &emsp; 2.1.1 Boot mode Buttons   
 
-![F3](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure3NavigateandActionButtons.png)    
+![F3](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure3NavigateandActionButtons.png)    
 _Figure 3: Navigate and Action Buttons_   
 
 ### &emsp; 2.1.2 USB Connections       
@@ -81,7 +81,7 @@ There are two micro USB ports in the cradle.
 * Data micro USB port for charging and connecting to the Wavetool   
 * External electrode micro USB port for connecting to the external electrode   
 
-![F3A](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure4USBConnection.png)   
+![F3A](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure4USBConnection.png)   
 
 _Figure 3A: USB Connection_    
 
@@ -95,24 +95,24 @@ https://www.nordicsemi.com/Software-and-tools/Development-Tools/nRF-Connect-for-
 
 2. Install the Programmer and open the Programmer   
 
-![F4](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure4nRFConnectApp.jpg)    
+![F4](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure4nRFConnectApp.jpg)    
 _Figure 4: nRF Connect App_      
   
 3. Plug in the BLE dongle and put the device in Boot mode by pressing the black button as shown in the figure. A LED will start blinking red.   
 
-![F5](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure5NordicBLEDongle.jpg)    
+![F5](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure5NordicBLEDongle.jpg)    
 _Figure 5: Nordic BLE Dongle_      
    
 4. Select the dongle via the nRF Connect Programmer  
 
-![F6](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure6ConnectingtheBLEDongleinBootmode.jpg)    
+![F6](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure6ConnectingtheBLEDongleinBootmode.jpg)    
 _Figure 6: Connecting the BLE Dongle in Boot mode_      
   
 5. Add HEX file from the path – <WAVETOOL_INSTALL_FOLDER> \etc\BLEDongle\ADIBLEDongle_S140.hex  
 
 6. Write the firmware to the dongle. The messages as shown in the figure below will indicate the completion of the firmware update.   
 
-![F7](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure7FirmwareUpdateCompletion.jpg)    
+![F7](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure7FirmwareUpdateCompletion.jpg)    
 _Figure 7: Firmware Update Completion_      
   
 7. Unplug and re-plug the dongle.  
@@ -123,7 +123,7 @@ _Figure 7: Firmware Update Completion_
 
 The below sections will detail the steps involved in connecting the Wavetool to the watch and successfully running the VSM applications.   
 
-![F8](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure8WavetoolSoftwareMainWindow.png)    
+![F8](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure8WavetoolSoftwareMainWindow.png)    
 _Figure 8: Wavetool Software Main Window_      
   
 ### &emsp; 3.1 Updating Firmware  
@@ -142,7 +142,7 @@ Please follow the steps below to update the firmware for the watch.
 
 Note: In case after hitting continue, wavetool selects incorrect com port to upload the firmware, remove the dongle connected to your computer and try again.   
 
-![F9](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure9FirmwareUpdateWindowinWavetool.png)    
+![F9](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure9FirmwareUpdateWindowinWavetool.png)    
 _Figure 9: Firmware Update Window in Wavetool_      
   
 ### &emsp; 3.2 Connecting to the Watch   
@@ -155,15 +155,15 @@ _Figure 9: Firmware Update Window in Wavetool_
 - Click on Connect, then select Cable option.  
 - Select the appropriate COM port of the watch and connect. You can refer the device manager to find the watch COM port.   
 
-![F10](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure10USBCableconnectiontotheWatch.png)    
+![F10](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure10USBCableconnectiontotheWatch.png)    
 _Figure 10: USB Cable connection to the Watch_     
   
 - On successful connection the following message will be displayed after that WT will display the supported applications.      
 
-![F11](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure11DeviceConnected.png)    
+![F11](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure11DeviceConnected.png)    
 _Figure 11 : Device Connected_   
    
-![F12](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure13ApplicationSelection.png)    
+![F12](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure13ApplicationSelection.png)    
 _Figure 12 : Application Selection_    
 
 ### &emsp; 3.2.2 Connecting using BLE  	  
@@ -174,7 +174,7 @@ _Figure 12 : Application Selection_
 - Click Connect, then select BLE option.  
 - Select the appropriate COM port and click on ‘Scan’.  
 
-![F13](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure13BLEConnection.png)    
+![F13](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure13BLEConnection.png)    
 _Figure 13 : BLE Connection_     
 
 - Select the BLE device from the list shown and double click to connect. MAC ID of the watch could be read from Settings- > MAC id sub page. On plugging in dongle to WT & scanning, MAC ID of the watch could be checked against the scan list shown in WT.    
@@ -184,7 +184,7 @@ _Figure 13 : BLE Connection_
 &emsp;   
 Basic View Controls   
 
-![FN13](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/FigureBasicViewControls.PNG)    
+![FN13](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/FigureBasicViewControls.PNG)    
 
 The controls of the view are as explained below:  
 1. **Play**: Start streaming data from the sensors  
@@ -216,7 +216,7 @@ This is the application which will enable users to analyse a combination of VSM 
 - Configure their settings such as Filter type, Slot selection, AGC Enable, etc.  
 - Press ‘Play’ to analyse the data streams   
 
-![FN15](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure15Multiview.png)   
+![FN15](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure15Multiview.png)   
 _Figure 15: Multiview_  
 
 Note: Deselecting the applications from application selection window before starting stream will remove the graph for that sensor and make more room for the sensor of interest  
@@ -227,28 +227,28 @@ Note: Deselecting the applications from application selection window before star
 
 &emsp; Usecase1 used to analyse the ADPD at high data rate. The default settings are ADPD – 500Hz, ADXL – 50Hz and Temperature – 1Hz   
 
-![FN16](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure16MultiviewADPDADXL.png)   
+![FN16](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure16MultiviewADPDADXL.png)   
 _Figure 16: Multiview ADPD + ADXL_    
 
 #### &emsp; 3.4.2.2 Usecase2 - ADPD + EDA      
 
 &emsp; Usecase2 used to analyse the EDA along with the ADPD application. The default settings are ADPD – 100Hz, ADXL – 50Hz, EDA – 30HZ ODR, 100Hz Excitation Frequency and Temperature – 1Hz   
 
-![FN17](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure17MultiviewADPDEDA.png)   
+![FN17](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure17MultiviewADPDEDA.png)   
 _Figure 17 : Multiview ADPD + EDA_   
 
 #### &emsp; 3.4.2.3 Usecase3 - Usecase3 - ADPD + ECG   
 
 &emsp; Usecase3 used to analyse the ECG along with the ADPD application. The default settings are ADPD – 100Hz, ADXL – 50Hz, ECG – 250HZ and Temperature – 1Hz   
 
-![FN18](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure18MultiviewADPDECG.png)   
+![FN18](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure18MultiviewADPDECG.png)   
 _Figure 18 : Multiview ADPD + ECG_
 
 #### &emsp; 3.4.2.4 Usecase4 - PPG + ECG (High Performance)    
 
 &emsp; Usecase4 used to analyse the PPG and ECG. The default settings are PPG – 50Hz, ECG – 1000HZ and Temperature – 1Hz   
 
-![FN19](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure19MultiviewPPGECG.png)   
+![FN19](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure19MultiviewPPGECG.png)   
 _Figure 19 : Multiview PPG + ECG_
 
 #### &emsp; 3.4.2.5 Usecase5 - ADPD Multislot    
@@ -256,10 +256,10 @@ _Figure 19 : Multiview PPG + ECG_
 &emsp; Usecase5 used to analyse ADPD with multi slot settings and their AGC. The default settings are ADPD – 100Hz and ADXL – 50Hz   
 The slots selection and AGC settings can be changed in the slot selection window
 
-![FN20](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure20Slotselection.png)   
+![FN20](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure20Slotselection.png)   
 _Figure 20 : Slot selection_
 
-![FN21](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure21MultiviewADPDmultislot.png)   
+![FN21](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure21MultiviewADPDmultislot.png)   
 _Figure 21 : Multiview ADPD multislot_
 
 ### &emsp; 3.4.3 Configuring Use-cases for the Multiview   
@@ -273,7 +273,7 @@ To modify the existing use case
 &emsp;&emsp; a. “Freq”: Sampling rate for each of these applications   
 These are the use cases supported in the Multiview and its default frequency values. These values will be loaded when we are switching between the use cases.   
 
-![FN22](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure22MultiviewUsecaseDefinitionFile.png)   
+![FN22](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure22MultiviewUsecaseDefinitionFile.png)   
 _Figure 22: Multiview Use-case Definition File_
 
 &nbsp;  
@@ -283,7 +283,7 @@ _Figure 22: Multiview Use-case Definition File_
 #### &emsp; 3.4.4.1 DCB Access   
 This utility will enable users to write, read, erase the config in the NOR flash   
 
-![FN23](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure23DCBAccess.png)   
+![FN23](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure23DCBAccess.png)   
 _Figure 23 : DCB Access_   
 
 _Read_: Read DCB config from NOR flash   
@@ -296,7 +296,7 @@ If the particular use case DCB is written to the NOR flash, then the application
 
 Alert messages for DCB present based on the applications supported by the particular use case are provided as below and it is represented in the application selection also.   
 
-![FN24](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure24DCBinMultiview.png)   
+![FN24](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure24DCBinMultiview.png)   
 _Figure 24 : DCB in Multiview_   
 
 
@@ -304,7 +304,7 @@ _Figure 24 : DCB in Multiview_
 
 Low touch (LT) allows for a few unique features when using the watch. It allows the watch to be preconfigured to automatically log specific data streams if the watch is on the user’s wrist (based on a capacitance measurement) – when it is off the wrist, the device will stop logging and then go to a lower power state. This mode is used to start/stop logging without the use of button/tool   
 
-![FN25](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure25LowTouchTuningSelection.png)   
+![FN25](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure25LowTouchTuningSelection.png)   
 _Figure 25 : Low Touch Tuning Selection_   
 
 When the Low Touch Configuration is clicked the above alert message is displayed to enter into the Low Touch Tuning window in order to tune the wrist detect on/off for the low touch application.   
@@ -313,13 +313,13 @@ The wrist detection is based on capacitance change that is detected by the touch
 
 By clicking “Yes” it will direct to the LowTouch tuning window as below   
 
-![FN26](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure26LowTouchTuningFWLcfg.png)    
+![FN26](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure26LowTouchTuningFWLcfg.png)    
 _Figure 26 : Low Touch Tuning FW Lcfg_   
 
 Follow the steps to write the capacitance values to the Default/Modified FW Lcfg.   
 
 
-![FN27](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure27LowTouchTuningWristdetectDCB.png)    
+![FN27](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure27LowTouchTuningWristdetectDCB.png)    
 _Figure 27 : Low Touch Tuning Wrist detect DCB_   
 
 For wrist detect DCB, we have options to read and delete the wrist detect capacitance values which is already written in the DCB.   
@@ -328,29 +328,29 @@ If the wrist detect DCB is already present when the LT view is opened, then the 
 
 After the tuning is done, LowTouch Config window is displayed as below   
 
-![FN28](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure28LowTouchConfig.png)    
+![FN28](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure28LowTouchConfig.png)    
 _Figure 28 : Low Touch Config_  
 
 
 LowTouch Config window is to be used to write the LT configuration file – either the DCB file or the NAND config file onto the watch by clicking the Enable button. The corresponding message will be displayed as below  
 
 
-![FN29](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure%2029LowTouchConfigSuccess.png)    
+![FN29](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure%2029LowTouchConfigSuccess.png)    
 _Figure 29 : Low Touch Config Success_   
 
 Deletion of the config file is also done using the Disable button, if LT logging is not started.  
 
 After writing the config file to the watch, the LT application gets launched and it starts/stops logging depending on the wrist ON/OFF. The corresponding messages will be displayed in the AWT.   
 
-![FN30](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure30Lowtouchstarted.png)    
+![FN30](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure30Lowtouchstarted.png)    
 _Figure 30 : Low touch started_   
 
-![FN31](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure31Lowtouchstopped.png)    
+![FN31](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure31Lowtouchstopped.png)    
 _Figure 31 : Low touch stopped_   
 
 Once LT config file is written into the Watch from LT Logging View of the Multiview, the user can disconnect from the WT, to do further tests. On connecting a Watch to AWT, it detects if LT application is active. User should accept to switch Watch to normal mode to continue using the AWT. The LT config files (both DCB and nandflash) get deleted when the Watch switches to the normal mode.   
 
-![FN32](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure32Lowtouchmode.png)    
+![FN32](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure32Lowtouchmode.png)    
 _Figure 32 : Low touch mode_   
 
 
@@ -359,7 +359,7 @@ Switching to normal mode from LT mode fails, if LT logging is in progress. Watch
 
 After switching back to the normal mode, the below message will appear and the connection will be established    
 
-![FN33](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure33WatchNormalMode.png)    
+![FN33](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure33WatchNormalMode.png)    
 _Figure 33 : Watch normal mode_    
 
 
@@ -372,7 +372,7 @@ The configuration of settings will be based on the use-case selected. A separate
 - Save the current config in a new file    
 - Apply the modified config to the system   
 
-![FN34](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure34MultiViewConfiguration.png)    
+![FN34](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure34MultiViewConfiguration.png)    
 _Figure 34: Multi-view Configuration_    
 
 &nbsp;  
@@ -554,7 +554,7 @@ The Graph data is packetized and sent via the port settings as specified in the 
 
 &nbsp;  
 
-![FN35](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure20UDPSettingsforDataTransfer.png)    
+![FN35](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure20UDPSettingsforDataTransfer.png)    
 _Figure 35: UDP Settings for Data Transfer_   
 
 &nbsp;  
@@ -562,7 +562,7 @@ In the Multiview the UDP transfer is enabled as shown in figure below.
 
 &nbsp;  
 
-![FN36](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure36MultiviewUDPenable.png)    
+![FN36](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure36MultiviewUDPenable.png)    
 _Figure 36: Multiview UDP enable_   
   
 &nbsp;  
@@ -583,7 +583,7 @@ Raw data can be logged in local files which are stored in JSON or CSV file forma
 
 &nbsp;  
 
-![FN37](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure22OpenLog.png)    
+![FN37](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure22OpenLog.png)    
 _Figure 37 : Open Log_   
 
 &nbsp;  
@@ -593,7 +593,7 @@ The log folder can be opened from the open logs folder in settings window loggin
 
 &nbsp;  
 
-![FN38](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure23LoggingSettings.png)    
+![FN38](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure23LoggingSettings.png)    
 _Figure 38: Logging Settings_    
   
 &nbsp;  
@@ -602,12 +602,12 @@ The log folder contains the m2m2, JSON and CSV files
 
 &nbsp;  
 
-![FN39](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure24LogFolder.png)    
+![FN39](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure24LogFolder.png)    
 _Figure 39: Log Folder_   
   
 &nbsp;  
 
-![FN40](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure25LogFiles.png)    
+![FN40](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure25LogFiles.png)    
 _Figure 40: Log Files_   
   
 &nbsp;  
@@ -619,14 +619,14 @@ The CSV folder contains the logging data and summary
   
 &nbsp;  
 
-![FN41](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure26CSVFolder.png)    
+![FN41](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure26CSVFolder.png)    
 _Figure 41: CSV Folder_    
   
 &nbsp;  
 
 ADPDAppStream_Combined_CSV log file is shown below  
 &nbsp;  
-![FN42](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure27CSVData.png)    
+![FN42](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure27CSVData.png)    
 _Figure 42: CSV Data_      
   
 &nbsp;  
@@ -635,12 +635,12 @@ JSON folder contains the JSON file which is converted from the m2m2 file
 
 &nbsp;  
 
-![FN43](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure28JSONFolder.png)    
+![FN43](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure28JSONFolder.png)    
 _Figure 43 : JSON Folder_      
 
 &nbsp;  
 
-![FN44](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure29JSONData.png)    
+![FN44](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure29JSONData.png)    
 _Figure 44: JSON Data_      
   
 &nbsp;  
@@ -659,7 +659,7 @@ Logging of data into the Nand flash can be enabled by modifying the settings in 
 - Open Settings -> Log -> Logging  
 &nbsp;  
 
-![FN45](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure30LoggingSettingsinMainwindow.png)    
+![FN45](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure30LoggingSettingsinMainwindow.png)    
 _Figure 45: Logging Settings in Main window_     
   
 &nbsp;  
@@ -668,7 +668,7 @@ _Figure 45: Logging Settings in Main window_
 
 &nbsp;  
 
-![FN46](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure31NANDFlashLoggingSettings.png)    
+![FN46](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure31NANDFlashLoggingSettings.png)    
 _Figure 46: NAND Flash Logging Settings_     
   
 &nbsp;   
@@ -689,7 +689,7 @@ _Figure 46: NAND Flash Logging Settings_
 
 &nbsp;   
 
-![FN47](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure32DownloadLogfromNANDFlash.png)    
+![FN47](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure32DownloadLogfromNANDFlash.png)    
 _Figure 47: Download Log from NAND Flash_     
   
 &nbsp;   
@@ -704,12 +704,12 @@ _Figure 47: Download Log from NAND Flash_
 
 &emsp; If the connection fails, the following alert will be displayed.   
 
-![F33](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure33ConnectionFailed.png)    
+![F33](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure33ConnectionFailed.png)    
 _Figure 33 : Connection Failed_     
   
 &emsp; If BLE doesn’t respond the following alert will be displayed.  
 
-![F34](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure34BLEConnectionFailure.png)    
+![F34](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure34BLEConnectionFailure.png)    
 _Figure 34 : BLE Connection Failure_     
    
 ### &emsp; 4.2 Can I stream data when NAND flash logging is enabled?     
@@ -729,27 +729,27 @@ _Figure 34 : BLE Connection Failure_
 
 &emsp;&emsp; 1. Select the watch COM port. Right click and select properties as like in the below image    
 
-![FN50](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure50WatchCOMportproperties.png)    
+![FN50](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure50WatchCOMportproperties.png)    
 _Figure 50 : Watch COM port properties_     
 
 &emsp;&emsp; 2. Select Driver and click Update Driver      
 
-![FN51](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure51Updatedriver.png)    
+![FN51](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure51Updatedriver.png)    
 _Figure 51 : Update driver_   
 
 &emsp;&emsp; 3. Select Browse my computer for driver software      
 
-![FN52](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure52Browsedriversoftware.png)    
+![FN52](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure52Browsedriversoftware.png)    
 _Figure 52 : Browse driver software_     
 
 &emsp;&emsp; 4. Select let me pick from a list of available drivers on my computer   
 
-![FN53](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure53Picktheavailabledriveroncomputer.png)    
+![FN53](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure53Picktheavailabledriveroncomputer.png)    
 _Figure 53 : Pick the available driver on computer_    
 
 &emsp;&emsp; 5. Deselect Show compatible hardware and select Nordic Semiconductor ASA, then from the Model select nRF Connect USB CDC ACM and click Next to update the driver    
 
-![FN54](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure54Installthedriver.png)    
+![FN54](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure54Installthedriver.png)    
 _Figure 54 : Install the driver_   
 
 &emsp;&emsp; 6. Do the firmware update again    
