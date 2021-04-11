@@ -72,28 +72,28 @@ This device is provided for evaluation and development purposes only. It is not 
 
 ## 2. EVALUATION PLATFORM OVERVIEW
 
-![Figure 1. Overview of ADI VSM Watch Platform](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure1.OverviewofADIVSMWatchPlatform.png)    
+![Figure 1. Overview of ADI VSM Watch Platform](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure1.OverviewofADIVSMWatchPlatform.png)    
 _Figure 1. Overview of ADI VSM Watch Platform_    
 
-![Figure 2. VSM Watch Expanded View](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure2.VSMWatchExpandedView.png)    
+![Figure 2. VSM Watch Expanded View](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure2.VSMWatchExpandedView.png)    
 _Figure 2. VSM Watch Expanded View_    
 
-![Figure 3. Connections and Buttons – Top of Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure3.ConnectionsandButtons%E2%80%93TopofWatch.png)    
+![Figure 3. Connections and Buttons – Top of Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure3.ConnectionsandButtons%E2%80%93TopofWatch.png)    
 _Figure 3. Connections and Buttons – Top of Watch_    
 
-![Figure 4. Connections and Buttons – Bottom of Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure4.ConnectionsandButtons%E2%80%93BottomofWatch.png)    
+![Figure 4. Connections and Buttons – Bottom of Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure4.ConnectionsandButtons%E2%80%93BottomofWatch.png)    
 _Figure 4. Connections and Buttons – Bottom of Watch_    
 
-![Figure 5. Connections and Buttons - Sides](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure5.ConnectionsandButtons-Sides.png)    
+![Figure 5. Connections and Buttons - Sides](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure5.ConnectionsandButtons-Sides.png)    
 _Figure 5. Connections and Buttons - Sides_    
 
-![Figure 6. Charging Cradle](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure6.ChargingCradle.png)    
+![Figure 6. Charging Cradle](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure6.ChargingCradle.png)    
 _Figure 6. Charging Cradle_     
 
-![Figure 7: Firmware Debug Board](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure7.FirmwareDebugBoard.png)    
+![Figure 7: Firmware Debug Board](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure7.FirmwareDebugBoard.png)    
 _Figure 7: Firmware Debug Board_    
 
-![Figure 8. Simplified Electrical Block Diagram ](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure8.SimplifiedElectricalBlockDiagram.png)     
+![Figure 8. Simplified Electrical Block Diagram ](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure8.SimplifiedElectricalBlockDiagram.png)     
 _Figure 8. Simplified Electrical Block Diagram_     
 
 
@@ -122,7 +122,7 @@ The evaluation platform kit contains the following items:
 * Firmware Debug Board
 
 
-![Figure 9. Box Contents ](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure9.BoxContents.png)    
+![Figure 9. Box Contents ](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure9.BoxContents.png)    
 _Figure 9. Box Contents_      
 
 
@@ -145,7 +145,7 @@ The watch is IP68 rated. Despite this rating, please exercise caution if showeri
 
 The VSM Watch platform leverages an off-the-shelf Nordic BLE dongle for communicating wirelessly with a PC. The nRF52840 is available for purchase separately through multiple online vendors. Custom FW for this dongle can be found at https://www.nordicsemi.com/Software-and-tools/Development-Kits/nRF52840-Dongle.  
 
-![Figure 10. BLE USB PC Dongle (nRF52840)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure10.BLEUSBPCDongle(nRF52840).jpg)    
+![Figure 10. BLE USB PC Dongle (nRF52840)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure10.BLEUSBPCDongle(nRF52840).jpg)    
 _Figure 10. BLE USB PC Dongle (nRF52840)_     
 
 
@@ -153,7 +153,7 @@ _Figure 10. BLE USB PC Dongle (nRF52840)_
 
 Two buttons are found on the side of the watch. An explanation of their uses is found in the tables below.  
 
-![Table 1. Button Descriptions](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Table1ButtonDescriptions.PNG)  
+![Table 1. Button Descriptions](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Table1ButtonDescriptions.PNG)  
 _Table 1. Button Descriptions_    
 
 _Table 2. Button Usage in Watch App_  
@@ -180,31 +180,31 @@ _Table 3. Button Usage in Bootloader_
 
 ### **3.6 DISPLAY INDICATORS**  
 
-![Starting Up](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W1StartingUp.png)    
+![Starting Up](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W1StartingUp.png)    
 _Starting Up_    
 
-![Restart from any Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W2RestartfromAnyPage.png)    
+![Restart from any Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W2RestartfromAnyPage.png)    
 _Restart from any Page_     
 
-![Firmware Upgrade Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W3FirmwareUpgrade.png)    
+![Firmware Upgrade Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W3FirmwareUpgrade.png)    
 _Firmware Upgrade Page_  
 
-![Main Page Interface](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W3MainPageInterface.png)    
+![Main Page Interface](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W3MainPageInterface.png)    
 _Main Page Interface_     
 
-![Heart Rate Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W4HeartRatePage.png)     
+![Heart Rate Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W4HeartRatePage.png)     
 _Heart Rate Page_      
 
-![Waveform Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W5WaveformPage.png)    
+![Waveform Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W5WaveformPage.png)    
 _Waveform Page_     
 
-![Low Touch Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W6LowTouchPage.png)     
+![Low Touch Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W6LowTouchPage.png)     
 _Low Touch Page_    
 
-![Settings Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W7SettingsPage.png)    
+![Settings Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W7SettingsPage.png)    
 _Settings Page_   
 
-![About Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/W3AboutPage.png)    
+![About Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W3AboutPage.png)    
 _About Page_    
 
 
@@ -346,7 +346,7 @@ _Table 9. Use Case Table_
 
 All Use Cases are designed to allow for automatic logging to the onboard NAND Flash when the watch detects that it is being worn based on its capacitive sensor. Logging in progress indicator on the watch display (as shown in the figure below) is seen only when this feature is used to indicate active logging and percent of memory used.
 
-![Figure 11. Nand Flash logging indicator with memory used in percent](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure11.NandFlashloggingindicatorwithmemoryusedinpercent.png)   
+![Figure 11. Nand Flash logging indicator with memory used in percent](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure11.NandFlashloggingindicatorwithmemoryusedinpercent.png)   
 _Figure 11. Nand Flash logging indicator with memory used in percent_    
 
 _Table 10. Default ADPD4100 Configuration for each Use Case:_  
