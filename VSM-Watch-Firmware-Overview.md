@@ -11,48 +11,52 @@
 &emsp;1.4 [Acronyms](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#-14-acronyms)    
    
 2. [Overview of VSM Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#2-overview-of-vsm-watch)   
-&emsp;2.1 [Functional Roles of Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#functional-roles-of-watch)  
-&emsp;2.2 [Firmware Architecture](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#firmware-architecture)   
-&emsp;&emsp;2.2.1 Firmware Development  
-&emsp;&emsp;2.2.2 Memory Layout   
-&emsp;&emsp;2.2.3 Bootloader	  
-&emsp;&emsp;2.2.4 Watch Application	  
-&emsp;&emsp;2.2.5 M2M2 Protocol in VSM Watch	  
-&emsp;&emsp;&emsp;2.2.5.1 M2M2 Message Passing – Header Structure	  
-&emsp;&emsp;&emsp;2.2.5.2 M2M2 Message Passing Implementation	  
-&emsp;&emsp;2.2.6 BLE Protocol in VSM Watch	  
-&emsp;&emsp;2.2.7 Timestamps	  
-&emsp;&emsp;2.2.8 Watch UX	  
-&emsp;&emsp;2.2.9 Lightweight File System (LFS)	      
+&emsp;2.1 [Functional Roles of Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#21-functional-roles-of-watch)  
+&emsp;2.2 [Firmware Architecture](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#22-firmware-architecture)   
+&emsp;&emsp;2.2.1 [Firmware Development](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#221-firmware-development)  
+&emsp;&emsp;2.2.2 [Memory Layout](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#222-memory-layout)   
+&emsp;&emsp;2.2.3 [Bootloader](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#223-bootloader)	  
+&emsp;&emsp;2.2.4 [Watch Application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#224-watch-application)	  
+&emsp;&emsp;2.2.5 [M2M2 Protocol in VSM Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#225-m2m2-protocol-in-vsm-watch)	  
+&emsp;&emsp;&emsp;2.2.5.1 [M2M2 Message Passing – Header Structure](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#2251-m2m2-message-passing--header-structure)    	  
+&emsp;&emsp;&emsp;2.2.5.2 [M2M2 Message Passing Implementation](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#2252-m2m2-message-passing-implementation)	  
+&emsp;&emsp;2.2.6 [BLE Protocol in VSM Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#226-ble-protocol-in-vsm-watch)  	  
+&emsp;&emsp;2.2.7 [Timestamps](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#227-timestamps)  	  
+&emsp;&emsp;2.2.8 [Watch UX](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#228-watch-ux)  	  
+&emsp;&emsp;2.2.9 [Lightweight File System (LFS)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#229-lightweight-file-system-lfs)   	      
   
 3. [Configurations and Settings](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#3-configuration-and-settings)    
-&emsp;3.1 Device Configuration Block (DCB)   
+&emsp;3.1 [Device Configuration Block (DCB)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#311-device-configuration-block-dcb)   
   
 4. [Firmware Applications and Packet format](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4-firmware-applications-and-packet-format)    
-&emsp;4.1 [Applications](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#applications)  
-&emsp;&emsp;4.1.1 [ADPD](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#1-adpd)   
+&emsp;4.1 [Applications](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#41-applications)  
+&emsp;&emsp;4.1.1 [ADPD](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#411-adpd)   
 &emsp;&emsp;&emsp;4.1.1.1 AUTOMATIC GAIN CONTROL (AGC)   
-&emsp;&emsp;4.1.2 [ADXL](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#2-adxl)     
-&emsp;&emsp;4.1.3 [Electrocardiogram (ECG)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#3-electrocardiogram-ecg)	  
-&emsp;&emsp;4.1.4 [Electro Dermal Activity (EDA)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4-electro-dermal-activity-eda)     
-&emsp;&emsp;4.1.5 [Bio Impedance Activity (BIA)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#5-bio-impedance-activity-bia)	  
-&emsp;&emsp;4.1.6 [Low Touch (LT) Application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#6-low-touch-lt-application)	    
-&emsp;&emsp;4.1.7 [System application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#7-system-application)   	   
-&emsp;4.2 [Packet format](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#packet-format)      
+&emsp;&emsp;4.1.2 [ADXL](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#412-adxl)     
+&emsp;&emsp;4.1.3 [Electrocardiogram (ECG)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#413-electrocardiogram-ecg)	  
+&emsp;&emsp;4.1.4 [https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#414-electro-dermal-activity-eda)     
+&emsp;&emsp;4.1.5 [Bio Impedance Activity (BIA)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#415-bio-impedance-activity-bia)	  
+&emsp;&emsp;4.1.6 [Low Touch (LT) Application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#416-low-touch-lt-application)	 
+&emsp;&emsp;&emsp;4.1.6.1 [LT Config file creation](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4161-lt-config-file-creation)      
+&emsp;&emsp;&emsp;4.1.6.2 [Wrist on/off detection](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4162-wrist-onoff-detection)   
+&emsp;&emsp;&emsp;4.1.6.3 [LT app in bootup sequence](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4163-lt-app-in-bootup-sequence)    
+&emsp;&emsp;&emsp;4.1.6.4 [LT Application Tuning](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4164-lt-application-tuning)      
+&emsp;&emsp;4.1.7 [System application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#417-system-application)   	   
+&emsp;4.2 [Packet format](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#42-packet-format)      
    
 5. [Embedded Algorithms on Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#5-embedded-algorithms-on-watch)    
-&emsp;5.1 Heart Rate Monitoring (HRM) algorithm    
-&emsp;5.2 Pedometer algorithm    
-&emsp;5.3 Signal Quality Index (SQI) algorithm   
-&emsp;5.4 ECG Heart Rate algorithm   
+&emsp;5.1 [Heart Rate Monitoring (HRM) algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#51-heart-rate-monitoring-hrm-algorithm)    
+&emsp;5.2 [Pedometer algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#52-pedometer-algorithm)    
+&emsp;5.3 [Signal Quality Index (SQI) algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-signal-quality-index-sqi-algorithm)      
+&emsp;5.4 [ECG Heart Rate algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#54-ecg-heart-rate-algorithm)      
       
 6. [FAQs](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#6-faqs)    
-&emsp;6.1 [Watch Usage](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#watch-usage)	  
-&emsp;6.2 [Battery](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#battery)  	  
-&emsp;6.3 [NAND Flash](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#nand-flash)  	  
-&emsp;6.4 [Sensor/Bio-Medical Applications](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#sensorbio-medical-applications)  	    
-&emsp;&emsp;6.4.1 [Accelerometer (ADXL)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#accelerometer-adxl)     
-&emsp;&emsp;6.4.2 [Photo Plethysmography (PPG)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#photo-plethysmography-ppg)    
+&emsp;6.1 [Watch Usage](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#61-watch-usage)	  
+&emsp;6.2 [Battery](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#62-battery)  	  
+&emsp;6.3 [NAND Flash](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#63-nand-flash)  	  
+&emsp;6.4 [Sensor/Bio-Medical Applications](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#64-sensorbio-medical-applications)  	    
+&emsp;&emsp;6.4.1 [Accelerometer (ADXL)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#641-accelerometer-adxl)     
+&emsp;&emsp;6.4.2 [Photo Plethysmography (PPG)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#642-photo-plethysmography-ppg)    
   
 ***
 
@@ -111,7 +115,7 @@ Figure 1 illustrates the main functional roles of the watch.
 ![Figure 1: Functional roles of the watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/Initial_Commit/Wiki/Images/Figure1Functionalrolesofthewatch.png)   
 _Figure 1: Functional roles of the watch_    
 
-### &emsp;2.1 Firmware Architecture    
+### &emsp;2.2 Firmware Architecture    
 
 #### &emsp;2.2.1 Firmware Development     
 _**nRF5_SDK_15.2.0**_ and _**FreeRTOS V10.0.0**_ source code is being used for the firmware development.  
