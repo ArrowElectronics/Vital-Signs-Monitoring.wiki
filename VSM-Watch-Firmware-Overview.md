@@ -241,7 +241,7 @@ The timestamp tick starts from 1st January 2000. All the reference devices’ ti
 #### &emsp;2.2.8 Watch UX  	  
 
 The Watch UX can be used to view current status of the system such as battery status, NAND Flash used space, logging status and view waveforms.   
-Customization of existing pages maybe done from the Watch application’s source code structure, which is organized as shown below:   
+Customisation of existing pages maybe done from the Watch application’s source code structure, which is organized as shown below:   
 
 ![Figure 9: Watch UX Source code directory structure](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure9WatchUXSourcecodedirectorystructure.png)     
 _Figure 9: Watch UX Source code directory structure_    
