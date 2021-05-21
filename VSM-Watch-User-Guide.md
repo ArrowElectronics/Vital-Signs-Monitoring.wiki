@@ -128,8 +128,10 @@ _Figure 8: Wavetool Software Main Window_
   
 ### &emsp; 3.1 Updating Firmware  
 
-If this is your first time using the watch, then please update the firmware. Otherwise you can skip this section and proceed to connecting with the Watch.   
-
+If this is your first time using the watch, then please update the firmware. Otherwise you can skip this section and proceed to connecting with the Watch.    
+### _SOFTWARE LICENSE AGREEMENT:_   
+#### BY DOWNLOADING, REPRODUCING, DISTRIBUTING OR OTHERWISE USING THE SOFTWARE, YOU AGREE TO BE BOUND BY THE TERMS AND CONDITIONS SET FORTH IN THE PROVIDED SOURCE CODE SOFTWARE LICENSE AGREEMENT. IF YOU DO NOT AGREE TO ALL OF THE TERMS AND CONDITIONS, YOU MUST NOT DOWNLOAD, INSTALL OR OTHERWISE USE THE SOFTWARE  DOWNLOADING, REPRODUCING, DISTRIBUTING OR OTHERWISE USING THE SOFTWARE CONSTITUTES ACCEPTANCE OF THIS LICENSE. THE SOFTWARE MAY NOT BE USED EXCEPT AS EXPRESSLY AUTHORIZED UNDER THIS LICENSE.     
+   
 Please follow the steps below to update the firmware for the watch.
 - Please remove all the USB Serial Devices and the BLE Dongle since Wavetool automatically selects the first device COM port for updating the firmware   
 - Attach the watch to the charging cradle.  
