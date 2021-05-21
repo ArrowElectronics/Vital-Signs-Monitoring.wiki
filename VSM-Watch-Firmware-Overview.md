@@ -8,7 +8,8 @@
 &emsp;1.1 [Purpose](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#-11-purpose)    
 &emsp;1.2 [Scope](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#-12-scope)    
 &emsp;1.3 [References](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#-13-references)    
-&emsp;1.4 [Acronyms](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#-14-acronyms)    
+&emsp;1.4 [Acronyms](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#-14-acronyms)   
+&emsp;1.5 [SLA Terms and Conditions](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#-15-sla-terms-and-conditions)     
    
 2. [Overview of VSM Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#2-overview-of-vsm-watch)   
 &emsp;2.1 [Functional Roles of Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#21-functional-roles-of-watch)  
@@ -103,6 +104,14 @@ ADI VSM watch is a product designed to showcase the capabilities of the sensors 
 | UX	| User Experience |  
 | AWT	| Applications Wavetool |  
 
+
+### &emsp; 1.5 SLA Terms and Conditions         
+
+#### _SOFTWARE LICENSE AGREEMENT:_
+#### BY DOWNLOADING, REPRODUCING, DISTRIBUTING OR OTHERWISE USING THE SOFTWARE, YOU AGREE TO BE BOUND BY THE TERMS AND CONDITIONS SET FORTH IN THE PROVIDED SOURCE CODE SOFTWARE LICENSE AGREEMENT. IF YOU DO NOT AGREE TO ALL OF THE TERMS AND CONDITIONS, YOU MUST NOT DOWNLOAD, INSTALL OR OTHERWISE USE THE SOFTWARE  DOWNLOADING, REPRODUCING, DISTRIBUTING OR OTHERWISE USING THE SOFTWARE CONSTITUTES ACCEPTANCE OF THIS LICENSE. THE SOFTWARE MAY NOT BE USED EXCEPT AS EXPRESSLY AUTHORIZED UNDER THIS LICENSE.
+
+&ensp;
+&ensp;
 
 ***
 
