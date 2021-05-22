@@ -68,9 +68,9 @@ This device is provided for evaluation and development purposes only. It is not 
 &nbsp;&nbsp;&nbsp;&nbsp;[4.5 SKIN AND AMBIENT TEMPERATURE](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#45-skin-and-ambient-temperature)    
   [5. USE CASES](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#5-use-cases)  
   [6. EMBEDDED ALGORITHMS FOR EVALUATION](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#6-embedded-algorithms-for-evaluation)  
-  [7. BATTERY LIFE AND MEMORY FOOTPRINT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#7-battery-life-and-memory-footprint)
-  [8. SCHEMATIC LAYOUT AND BLOCK DIAGRAM](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#8-Schematic-Layout-and-Block-Diagram)
-  [9. BILL OF MATERIAL](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#9-BILL-OF-MATERIAL)
+  [7. BATTERY LIFE AND MEMORY FOOTPRINT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#7-battery-life-and-memory-footprint)  
+  [8. SCHEMATIC LAYOUT AND BLOCK DIAGRAM](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#8-Schematic-Layout-and-Block-Diagram)  
+  [9. BILL OF MATERIAL](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#9-BILL-OF-MATERIAL)  
   [10. FCC COMPLIANCE STATEMENT](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki#10-fcc-compliance-statement)  
 
 ***
@@ -464,84 +464,64 @@ _Table 10. Memory Capacity (in Hours) for Different Use Cases_
 
 ## 8. SCHEMATIC, LAYOUT AND BLOCK DIAGRAM
 
-![Figure 12. Microcontroller connections](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure12.MicrocontrollerConnections.png)    
-
+![Figure 12. Microcontroller connections](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure12.MicrocontrollerConnections.png)  
 _Figure 12. Microcontroller connection_ 
 
-![Figure 13. Memory and Buttons](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure13.MemoryandButtons.png)
-
+![Figure 13. Memory and Buttons](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure13.MemoryandButtons.png)  
 _Figure 13. Memory and Buttons_
 
-![Figure 14. Level Shifter + Display Connections](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure14.LevelShifter%2BDisplayConnections.png) 
-
+![Figure 14. Level Shifter + Display Connections](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure14.LevelShifter%2BDisplayConnections.png)  
 _Figure 14. Level Shifter + Display Connections_
 
-![Figure 15. ECG Circuitry](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure15.ECGCircuitry.png)
-
+![Figure 15. ECG Circuitry](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure15.ECGCircuitry.png)  
 _Figure 15. ECG Circuitry_
 
-![Figure 16. AD5940 Circuitry + Connection to Optical Board](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure16.AD5940Circuitry%2BConnectiontoOpticalBoard.png)
-
+![Figure 16. AD5940 Circuitry + Connection to Optical Board](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure16.AD5940Circuitry%2BConnectiontoOpticalBoard.png)  
 _Figure 16. AD5940 Circuitry + Connection to Optical Board_
 
-![Figure 17. PMIC Circuitry](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure17.PMICCircuitry.png)
-
+![Figure 17. PMIC Circuitry](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure17.PMICCircuitry.png)  
 _Figure 17. PMIC Circuitry_
 
-![Figure 18. USB Connection + Test Points](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure18.USBConnection%2BTestPoints.png)
-
+![Figure 18. USB Connection + Test Points](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure18.USBConnection%2BTestPoints.png)  
 _Figure 18. USB Connection + Test Points_
 
-![Figure 19. Voltage Regulation](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure19.VoltageRegulation.png)
-
+![Figure 19. Voltage Regulation](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure19.VoltageRegulation.png)  
 _Figure 19. Voltage Regulation_
 
-![Figure 20. Accelerometer and Capacitive Touch Circuits](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure20.AccelerometerandCapacitiveTouchCIrcuits.png)
-
+![Figure 20. Accelerometer and Capacitive Touch Circuits](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure20.AccelerometerandCapacitiveTouchCIrcuits.png)  
 _Figure 20. Accelerometer and Capacitive Touch Circuits_
 
-![Figure 21. Debug Switch (Communication + FW Programming)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure21.DebugSwitch(Communication%2BFWProgramming).png)
-
+![Figure 21. Debug Switch (Communication + FW Programming)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure21.DebugSwitch(Communication%2BFWProgramming).png)  
 _Figure 21. Debug Switch (Communication + FW Programming)_
 
-![Figure 22. Optical Board Circuitry](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure22.OpticalBoardCircuitry.png)
-
+![Figure 22. Optical Board Circuitry](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure22.OpticalBoardCircuitry.png)  
 _Figure 22. Optical Board Circuitry_
 
-![Figure 23. LED Connections](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure23.LEDConnections.png)
-
+![Figure 23. LED Connections](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure23.LEDConnections.png)  
 _Figure 23. LED Connections_
 
-![Figure 24. Electrode Connections for ADPD4100](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure24.ElectrodeConnectionsforADPD4100.png)
-
+![Figure 24. Electrode Connections for ADPD4100](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure24.ElectrodeConnectionsforADPD4100.png)  
 _Figure 24. Electrode Connections for ADPD4100_
 
-![Figure 25. Debug Board Schematic](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure25.DebugBoardSchematic.png)
-
+![Figure 25. Debug Board Schematic](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure25.DebugBoardSchematic.png)  
 _Figure 25. Debug Board Schematic_
 
-![Figure 26. Debug Board Connector Pinout](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure26.DebugBoardConnectorPinout.png)
-
+![Figure 26. Debug Board Connector Pinout](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure26.DebugBoardConnectorPinout.png)  
 _Figure 26. Debug Board Connector Pinout_
 
-![Figure 27. Main PCB Layout Top View](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure27.MainPCBLayoutTopView.png)
-
+![Figure 27. Main PCB Layout Top View](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure27.MainPCBLayoutTopView.png)  
 _Figure 27. Main PCB Layout Top View_
 
-![Figure 28. Main PCB Layout Bottom View](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure28.MainPCBLayoutBottomView.png)
-
+![Figure 28. Main PCB Layout Bottom View](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure28.MainPCBLayoutBottomView.png)  
 _Figure 28. Main PCB Layout Bottom View_
 
-![Figure 29. Optical/HR PCB Layout Top View](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure29.OpticalHRPCBLayoutTopView.png)
-
+![Figure 29. Optical/HR PCB Layout Top View](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure29.OpticalHRPCBLayoutTopView.png)  
 _Figure 29. Optical/HR PCB Layout Top View_
 
-![Figure 30. Optical/HR PCB Layout Bottom View](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure30.OpticalHRPCBLayoutBottomView.png)
-
+![Figure 30. Optical/HR PCB Layout Bottom View](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure30.OpticalHRPCBLayoutBottomView.png)  
 _Figure 30. Optical/HR PCB Layout Bottom View_
 
-![Figure 31. Debug PCB Layout Top View](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure31.DebugPCBLayoutTopView.png)
-
+![Figure 31. Debug PCB Layout Top View](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure31.DebugPCBLayoutTopView.png)  
 _Figure 31. Debug PCB Layout Top View_
 
 ***
