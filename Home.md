@@ -589,7 +589,7 @@ _Table 11. Electrical Bill of Materials_
 | 55 |	* SMD TVS DIODE			| B-TRON,BTRD02A035 0201,TAP,RoHS2.0+Reach											| BTRD02A035		 	| B-TRON 	| 2	| D15,D16 |
 | 56 |	* SMD INDUCTOR			| MEIJE MGFL1608F100MT-LF10uH±20%0603TAPRoHS2.0+Reach								| MGFL1608F100MT-LF	 	| Meije 	| 1	| L5 |
 | 57 |	* SMD POWER INDUCTOR	| MurataLQP03HQ15NJ0215nH±5%300mA0201TAPRoHS2.0+Reach								| LQP03HQ15NJ02	 		| Murata 	| 1	| L6 |
-| 58 |	* SMD INDUCTOR			| SMD INDUCTOR 0201 3.0nH ±0.1nH 0.25Ω 450mA TAP|RESEARCH PART ROHS2.0,Reach		| LQP03TG3N0B02D	  	| Murata 	| 1	| L4 |
+| 58 |	* SMD INDUCTOR		| SMD INDUCTOR 0201 3.0nH ±0.1nH 0.25Ω 450mA TAP RESEARCH PART ROHS2.0,Reach	| LQP03TG3N0B02D | Murata | 1	| L4 |
 | 59 |	* SMD INDUCTOR			| TDKVLS201612CX-4R7M4.7uH±20%1MHz252mOHM,MAX1.12A2016RoHS2.0+Reach					| VLS201612CX-4R7M	 	| TDK 		| 2	| L2,L3 |
 | 60 |	* SMD BEAD				| Murata,BLM03AG601SN1,600ohm@100MHz,100MA,0201,0201,TAP,RoHS2.0+Reach				| BLM03AG601SN1	 		| Murata 	| 4	| L1,L7,L8,L10 |
 | 61 |	* SMD MOSFET			| MEDICAL SPECIAL Willsemi,WNM2046,nCHANNEL,0.7A,20V,0402,TAP,RoHS2.0+Reach			| WNM2046	 			| Willsemi 	| 1	| Q2 |
@@ -642,7 +642,7 @@ _Table 11. Electrical Bill of Materials_
 | 108 | Infrared emission tube 	| Infrared emission tube SMD1.90*1.37*0.90mm 1A 2.9V ROHS2.0,Reach				|	L1IZ-0940000000000	| LUXEON 	| 1	| D9 |
 | 109 | * SMD LED				| LUXEON,LXZ1-PA01,Red,L1.7xW1.3xH0.59mm,RoHS2.0+Reach							|	LXZ1-PA01	 		| LUXEON 	| 1	| D17|
 | 110 | * SMD LED				| LUXEON,LXZ1-PB01,Blue,L1.7xW1.3xH0.59mm,TAP,RoHS2.0+Reach						|	LXZ1-PB01	 		| LUXEON 	| 1	| D18|
-| 111 | *Silicon PIN Photodiode	| *Silicon PIN Photodiode|SMT IC|TAP|ROHS2.0,Reach								|	VEMD8080 	 		| 			| 2	| D19,D20|
+| 111 | *Silicon PIN Photodiode	| *Silicon PIN Photodiode SMT IC TAP|ROHS2.0,Reach		|	VEMD8080 	 			| 2	| D19,D20|
 | 112 |  *B-B connector 		| ACON,BBR46-10KBS73,Pitch=0.35mm,B-BCONNECTOR,10pin,TAP,RoHS2.0+Reach			|	BBR46-10KBS73	 	| ACON 		| 1	| J9|
 | 113 |  *B-B connector 		| ACON,BB7P4-24K6J01,Pitch=0.4mm,*B-BCONNECTOR,24pin,TAP,RoHS2.0+Reach			|	BB7P4-24K6J01	 	| ACON 		| 1	| J3|
 | 114 | *SMD RESISTOR			| MEDICAL SPECIAL YAGEO RC0201JR-070RL 0Ω 1/20W ±5% 0201 TAP RoHS2.0+Reach		|	RC0201JR-070RL	 	| Yageo 	| 9	| R58,R59,R79,R81,R86,R98,R101,R102,R105|
