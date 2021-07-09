@@ -152,10 +152,12 @@ _Figure 9: Firmware Update Window in Wavetool_
 ### &emsp; 3.2.1 Connecting using USB (Cradle)	 
 
 - Attach the watch to the charging cradle.   
-- Connect the watch to the PC through via USB(Recommended not to use USB hub).   
+- Connect the watch to the PC through via USB(Recommended not to use USB hub).
+  NOTE: Make sure your watch is not be in bootloader mode before connecting. In Bootloader mode, you will see an UP arrow on watch.
+- Open the device manager and check the appropriate COM Port for the connected USB.(ex. It will show NRF Connect USB CDC ACM (COM6)).   
 - Open Wavetool Software.  
 - Click on Connect, then select Cable option.  
-- Select the appropriate COM port of the watch and connect. You can refer the device manager to find the watch COM port.   
+- Select the appropriate COM port of the watch and connect.  
 
 ![F10](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure10USBCableconnectiontotheWatch.png)    
 _Figure 10: USB Cable connection to the Watch_     
