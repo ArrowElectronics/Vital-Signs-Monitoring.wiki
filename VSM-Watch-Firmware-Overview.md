@@ -37,9 +37,9 @@
 &emsp;&emsp;4.1.3 [Electrocardiogram (ECG)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#413-electrocardiogram-ecg)	  
 &emsp;&emsp;4.1.4 [Electro Dermal Activity (EDA)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#414-electro-dermal-activity-eda)     
 &emsp;&emsp;4.1.5 [Bio Impedance Activity (BIA)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#415-bio-impedance-activity-bia)	  
-&emsp;&emsp;4.1.6 [Low Touch (LT) Application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#416-low-touch-lt-application) 
-&emsp;&emsp;&emsp;4.1.6.1 [LT Application Trigger Method](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4161-lt-application-trigger-method)           
-&emsp;&emsp;&emsp;4.1.6.2[LT Config file creation](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4161-lt-config-file-creation)        
+&emsp;&emsp;4.1.6 [Low Touch (LT) Application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#416-low-touch-lt-application)  
+&emsp;&emsp;&emsp;4.1.6.1 [LT Application Trigger Method](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4161-lt-application-trigger-method)  
+&emsp;&emsp;&emsp;4.1.6.2 [LT Config file creation](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4161-lt-config-file-creation)        
 &emsp;&emsp;&emsp;4.1.6.3 [Wrist on/off detection in Mode 0](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4162-wrist-onoff-detection-in-mode-0)   
 &emsp;&emsp;&emsp;4.1.6.3 [LT app in bootup sequence](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4163-lt-app-in-bootup-sequence)    
 &emsp;&emsp;&emsp;4.1.6.4 [LT Application Tuning for Mode 0](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4164-lt-application-tuning-for-mode-0)      
@@ -49,10 +49,10 @@
 5. [Embedded Algorithms on Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#5-embedded-algorithms-on-watch)    
 &emsp;5.1 [Heart Rate Monitoring (HRM) algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#51-heart-rate-monitoring-hrm-algorithm)    
 &emsp;5.2 [Pedometer algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#52-pedometer-algorithm)    
-&emsp;5.3 [Signal Quality Index (SQI) algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-signal-quality-index-sqi-algorithm)   
-&emsp;5.4 [AGC](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-AGC)
-&emsp;&emsp;5.4.1 [Static AGC](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-static-AGC) 
-&emsp;&emsp;5.4.1 [Dynamic AGC](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-dynamic-AGC)     
+&emsp;5.3 [Signal Quality Index (SQI) algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-signal-quality-index-sqi-algorithm)  
+&emsp;5.4 [AGC](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-AGC)  
+&emsp;&emsp;5.4.1 [Static AGC](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-static-AGC)  
+&emsp;&emsp;5.4.1 [Dynamic AGC](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-dynamic-AGC)       
 &emsp;5.5 [ECG Heart Rate algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#54-ecg-heart-rate-algorithm)      
       
 6. [FAQs](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#6-faqs)    
@@ -494,9 +494,7 @@ Current lcfg parameters for LT Application is captured in table below:
 | 1 | LT_APP_LCFG_OFFWR_TIME | 3 sec | Time for the watch to be taken Off Wrist to stop the LT logging |   
 | 2 | LT_APP_LCFG_AIR_CAP_VAL | 1380 uF | Capacitance value sensed by bottom touch sensor when watch is placed on Air |     
 | 3 | LT_APP_LCFG_SKIN_CAP_VAL | 1340 uF | Capacitance value sensed by bottom touch sensor when watch is placed on Skin |  
-| 4 | LT_APP_LCFG_TRIGGER_METHOD | 2 | Trigger mode selection either of Mode0/1/2
-0000-> LT_APP_CAPSENSE_TUNED_TRIGGER 0001-> LT_APP_CAPSENSE_DISPLAY_TRIGGER 0002 -> LT_APP_BUTTON_TRIGGER
-0003-> LT_APP_TRIGGER_INVALID|    
+| 4 | LT_APP_LCFG_TRIGGER_METHOD | 2 | Trigger mode selection either of Mode0/1/2  0000-> LT_APP_CAPSENSE_TUNED_TRIGGER 0001->LT_APP_CAPSENSE_DISPLAY_TRIGGER 0002 -> LT_APP_BUTTON_TRIGGER 0003-> LT_APP_TRIGGER_INVALID |    
 
 
 Firmware provides support to change the default firmware lcfg or write this to DCB as ADI_DCB_LT_APP_LCFG_BLOCK_IDX. Following the instructions from AWT, LT Application can be tuned to make it work consistently and accurately for that person from that Watch. If tuning has been done to modify the default lcfg, it would be lost after a Watch reset. Adding the LT application lcfg into the DCB, would retain it even after a Watch reset. Having a DCB configuration would override the default firmware lcfg.   
@@ -569,9 +567,9 @@ PPG signals collected via wearable devices are prone to noise sources and other 
 Static AGC decides the initial power settings of ADPD (Loop1 settings). ADPD samples are collected and processed to set the initial current and TIA gain based on 70% FSR at a fixed pulse count. Static AGC calibration can be enabled for any of the Green, Red, IR or Blue LEDs present on watch. Re-calibration can also be enabled at run time. 
 
 ![Figure 10: Static AGC Flow Chart](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure10.StaticAGCFlowchart.png)     
-_Figure 10: Static AGC Flow Chart_  
+_Figure 10: Static AGC Flow Chart_    
 
-In Logging, AGC App stream is available to capture the static AGC settings.
+In Logging, AGC App stream is available to capture the static AGC settings.  
 ![Figure 11: AGC Settings](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure11.AGCSettings.png)     
 _Figure 11: AGC Settings_ 
 
@@ -593,15 +591,7 @@ The AGC Stream with the following contents for debugging purpose.
 | Mts3 | Reserved |
 | Mts4 | Reserved |
 | Mts5 | Reserved |
-| Setting0 | AGC state indication:
-  AGCLOG_START = 1 
-  AGCLOG_STOP_NORMAL = 2
-  AGCLOG_STOP_MOTION = 3
-  AGCLOG_ADC_SATURATION = 4
-  AGCLOG_AFE_SATURATION = 5
-  AGCLOG_LOOP1 = 6
-  AGCLOG_STATIC_AGC_FIRST_CAL = 7
-  AGCLOG_STATIC_AGC_RECAL = 8 |
+| Setting0 | AGC state indication: AGCLOG_START = 1 AGCLOG_STOP_NORMAL = 2 AGCLOG_STOP_MOTION = 3 AGCLOG_ADC_SATURATION = 4 AGCLOG_AFE_SATURATION = 5 AGCLOG_LOOP1 = 6 AGCLOG_STATIC_AGC_FIRST_CAL = 7 AGCLOG_STATIC_AGC_RECAL = 8 |
 | Setting1 | LED Current register value for LED_POW12 LED.  (Register 0x0105 + slot) |
 | Setting2 | LED Current register value for LED_POW34 LED.  (Register 0x0106 + slot) |
 | Setting3 | LED pulse setting Register value (Register 0x0107 + slot) |
@@ -610,9 +600,7 @@ The AGC Stream with the following contents for debugging purpose.
 | Setting6 | Reserved |
 | Setting7 | Number of discarded samples during power changed |
 | Setting8 | Reserved |
-| Setting9 | To indicate power change in dynamic AGC, 
-0 - power not changed 
-0xEEEE- power changed |
+| Setting9 | To indicate power change in dynamic AGC, 0 - power not changed 0xEEEE- power changed |  
 
 
 ### 5.5 ECG Heart Rate algorithm     
