@@ -37,19 +37,23 @@
 &emsp;&emsp;4.1.3 [Electrocardiogram (ECG)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#413-electrocardiogram-ecg)	  
 &emsp;&emsp;4.1.4 [Electro Dermal Activity (EDA)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#414-electro-dermal-activity-eda)     
 &emsp;&emsp;4.1.5 [Bio Impedance Activity (BIA)](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#415-bio-impedance-activity-bia)	  
-&emsp;&emsp;4.1.6 [Low Touch (LT) Application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#416-low-touch-lt-application)    
-&emsp;&emsp;&emsp;4.1.6.1 [LT Config file creation](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4161-lt-config-file-creation)        
-&emsp;&emsp;&emsp;4.1.6.2 [Wrist on/off detection](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4162-wrist-onoff-detection)   
+&emsp;&emsp;4.1.6 [Low Touch (LT) Application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#416-low-touch-lt-application) 
+&emsp;&emsp;&emsp;4.1.6.1 [LT Application Trigger Method](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4161-lt-application-trigger-method)           
+&emsp;&emsp;&emsp;4.1.6.2[LT Config file creation](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4161-lt-config-file-creation)        
+&emsp;&emsp;&emsp;4.1.6.3 [Wrist on/off detection in Mode 0](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4162-wrist-onoff-detection-in-mode-0)   
 &emsp;&emsp;&emsp;4.1.6.3 [LT app in bootup sequence](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4163-lt-app-in-bootup-sequence)    
-&emsp;&emsp;&emsp;4.1.6.4 [LT Application Tuning](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4164-lt-application-tuning)      
+&emsp;&emsp;&emsp;4.1.6.4 [LT Application Tuning for Mode 0](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4164-lt-application-tuning-for-mode-0)      
 &emsp;&emsp;4.1.7 [System application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#417-system-application)   	   
 &emsp;4.2 [Packet format](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#42-packet-format)      
    
 5. [Embedded Algorithms on Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#5-embedded-algorithms-on-watch)    
 &emsp;5.1 [Heart Rate Monitoring (HRM) algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#51-heart-rate-monitoring-hrm-algorithm)    
 &emsp;5.2 [Pedometer algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#52-pedometer-algorithm)    
-&emsp;5.3 [Signal Quality Index (SQI) algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-signal-quality-index-sqi-algorithm)      
-&emsp;5.4 [ECG Heart Rate algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#54-ecg-heart-rate-algorithm)      
+&emsp;5.3 [Signal Quality Index (SQI) algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-signal-quality-index-sqi-algorithm)   
+&emsp;5.4 [AGC](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-AGC)
+&emsp;&emsp;5.4.1 [Static AGC](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-static-AGC) 
+&emsp;&emsp;5.4.1 [Dynamic AGC](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-dynamic-AGC)     
+&emsp;5.5 [ECG Heart Rate algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#54-ecg-heart-rate-algorithm)      
       
 6. [FAQs](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#6-faqs)    
 &emsp;6.1 [Watch Usage](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#61-watch-usage)	  
@@ -308,8 +312,9 @@ a. the register address-value pairs
     - ADI_DCB_AD7156_BLOCK_IDX   
 b. library configurations   
 	- ADI_DCB_PPG_BLOCK_IDX  
-	- ADI_DCB_EDA_BLOCK_IDX  
-	- ADI_DCB_WRIST_DETECT_BLOCK_IDX  
+ 	- ADI_DCB_EDA_BLOCK_IDX
+   	- ADI_DCB_EDA_BLOCK_IDX
+	- ADI_DCB_LT_APP_LCFG_BLOCK_IDX  
 
 The various DCB available in the firmware are:  
 
@@ -322,7 +327,7 @@ The various DCB available in the firmware are:
 | ADI_DCB_EDA_BLOCK_IDX | ADI_DCB_USER0_BLOCK_IDX |  
 | ADI_DCB_AD7156_BLOCK_IDX | ADI_DCB_USER1_BLOCK_IDX |  
 | ADI_DCB_GENERAL_BLOCK_IDX | ADI_DCB_USER2_BLOCK_IDX |  
-| ADI_DCB_WRIST_DETECT_BLOCK_IDX | ADI_DCB_USER3_BLOCK_IDX |    
+| ADI_DCB_LT_APP_LCFG_BLOCK_IDX | ADI_DCB_USER3_BLOCK_IDX |    
 
 The DCB is based on the FDS library provided by the nRF5 SDK. 
 For more information, refer:[Nordic Infocenter](https://infocenter.nordicsemi.com/topic/com.nordic.infocenter.sdk5.v15.2.0/index.html)    
@@ -339,7 +344,7 @@ DCB block information is captured in the table below:
 | ADI_DCB_ECG_BLOCK_IDX | ECG lcfg | 2 | ecg_dcb.lcfg |  
 | ADI_DCB_EDA_BLOCK_IDX | EDA lcfg | 2 | eda_dcb.lcfg |  
 | ADI_DCB_AD7156_BLOCK_IDX | register address-value pair | 20 | Not Available yet |     
-| ADI_DCB_WRIST_DETECT_BLOCK_IDX | LT App lcfg | 4 | wrist_detect_dcb.lcfg |    
+| ADI_DCB_LT_APP_LCFG_BLOCK_IDX | LT App lcfg | 5 | lt_app_lcfg_dcb.lcfg |    
 
 &nbsp;  
 _Table 2: DCB block information_  
@@ -400,6 +405,7 @@ This is the ECG sensor application and it is responsible for configuring the AD5
 &emsp;2. PGA Gain – This is specific to the AD5940 configuration   
 &emsp;&emsp;PGA gain tested - 1, 1.5, 2    
 &emsp;3. AFE Power Modes - Power Modes for AD5940 + AD8233 is tested - Low power mode.    
+&emsp;4. ECG Packetization Enable – This flag is used to enable/disable packetization of ecg samples. By default, it is 1 and, in this case, the packetization of ECG will be based on whether the user touches the top leads. If leads-on is detected, then packetization is done, else not. When this flag is set to 0, packetization is done irrespective of leads touch.
 
 #### &emsp;4.1.4 Electro Dermal Activity (EDA)    
 
@@ -432,21 +438,34 @@ This is EDA skin impedance measurement application and it is responsible for con
 
 #### &emsp;4.1.6 Low Touch (LT) Application	
 
-Low touch (LT) allows for a few unique features when using the watch. It essentially allows the watch to be preconfigured to automatically log specific data streams if the watch is on the user’s wrist – when it is off the wrist, the device will stop logging and then go to a lower power state. This mode is used to start/stop logging without the use of button/tool.   
+Low touch (LT) allows for a few unique features when using the watch. It essentially allows the watch to be preconfigured to automatically log specific data streams based on the LT application trigger mode. This mode is used to start/stop logging without the use of tool, once the logging sequence is decided.
 
-#### &emsp;4.1.6.1 LT Config file creation    
+#### &emsp;4.1.6.1 LT Application Trigger Method
 
-The LT application uses the capacitive sensor AD7156 for wrist detection. The configuration of the AD7156 will be available either through a default configuration within the firmware or a customer configuration to be put within ADI_DCB_AD7156_BLOCK_IDX – such that the device can be tuned to specific customer requirements.    
+There are three modes which defines the LT application trigger method:
+Mode 0: Tuning is required to be done by the user, capacitance sensing will trigger LT app. If the watch is on the user’s wrist, then logging starts – when it is off the wrist, the device will stop logging and then go to a lower power state. In this mode, the user needs to use the AWT/tool to set the lt_app_lcfg, to configure the tuning parameters, explained in LT Application Tuning for Mode 0 section.
+
+Mode 1: Tuning is not required, LT app is triggered from Watch display/m2m2 command, LT App is still based on capacitance sensing. In this mode, logging starts, once user enables LT app by pressing the SEL button, from LT app sub-page of the LOW_TOUCH_LOGGING page of the Watch display. Logging stops when the Watch is removed from the wrist. Once logging is done, the user can disable LT app by pressing the SEL button, from LT app sub-page of the LOW_TOUCH_LOGGING page of the Watch display.
+
+Mode 2: LT app is triggered from button press, not based on capacitance sensing. In this mode, logging starts, when the user enters to the LOG_EN sub-page, by pressing SEL button for 5 seconds from the Main page of the Watch display. And then enabled the logging, by pressing SEL button again. Once logging starts, it goes to the Main page of the Watch display, logging in progress NAND icon can be seen here and all buttons are disabled further. To stop logging, Watch needs to be connected to the PC, with the USB cable.
+
+#### &emsp;4.1.6.2 LT Config file creation  
+  
+In Mode 0 and Mode 1, the LT application uses the capacitive sensor AD7156 for wrist detection. The configuration of the AD7156 will be available either through a default configuration within the firmware or a customer configuration to be put within ADI_DCB_AD7156_BLOCK_IDX – such that the device can be tuned to specific customer requirements.    
 
 The LT application makes use of either the DCB block, ADI_DCB_GENERAL_BLOCK_IDX in the NOR flash or the USER_CONFIG.LOG present in the NAND Flash to run the preconfigured M2M2 commands upon wrist detect ON and OFF. When both the DCB config as well as USER_CONFIG are present, the former config takes precedence.    
 
-AWT is to be used to write the LT configuration file – either the DCB file or the NAND config file onto the Watch. Deletion of the config file is also done with the AWT. When Watch is turned ON, the Low Touch application also gets launched, if the config files are present. This means that with Wrist ON or Wrist OFF detected, LT logging also happens for the combination as put in the config files. LT application can be configured from the LT application page on the AWT.    
+AWT is to be used to write the LT configuration file – either the DCB file or the NAND config file onto the Watch. Deletion of the config file is also done with the AWT. When Watch is turned ON and if the config files are present, then the Low Touch application can be launched by enabling the LT app. This is by pressing the SEL button, from LT app sub-page of the LOW_TOUCH_LOGGING page in the Watch display. By default, Mode 2 gets selected if there is no lt_app_lcfg DCB. Current trigger mode can be viewed from LOW_TOUCH_LOGGING page and LT MODE sub-page. 
+
+In Mode 0 and Mode 1, this means that with Wrist ON or Wrist OFF detected, LT logging also happens for the combination as put in the config files. LT application can be configured from the LT application page on the AWT.
+
+In Mode 2, log start would happen once user presses SEL button for 5 seconds from Main page, presses SEL button from the LOG EN sub-page.
 
 Currently the config files supported from the AWT for LT application is for the various use-cases UC1,2,3,4,5 supported from the MultiView. AWT allows the user to select any of the five multi view use-cases with different sensor streams and their configuration settings such as mode of operation, sampling frequency etc. AWT converts the user selected options into corresponding m2m2 commands and loads into the NAND flash/DCB of the watch.    
 
-Once LT config file is written into the Watch from LT Logging View of the MultiView, the user can disconnect from the WT, to do further logging tests. On connecting a Watch to AWT, it detects if LT application is active. User should accept to switch Watch to normal mode to continue using the AWT. The LT config files (both ADI_DCB_GENERAL_BLOCK_IDX and USER_CONFIG.LOG) get deleted when the Watch switches to the normal mode. Switching to normal mode, from LT mode fails, if LT logging is in progress. Watch needs to be taken off the wrist, to stop LT logging. If even after removing the Watch, LT logging continues, this can happen if LT tuning is not proper – user can disable LT app from the Watch display. From LOW_TOUCH_LOGGING page in Display and within that the LT APP sub-page, press select button to disable the LT Application. After this connect Watch to AWT and accept to switch to Normal mode. If there is ADI_DCB_WRIST_DETECT_BLOCK_IDX present, user option will be taken whether to delete this DCB or not. More details on ADI_DCB_WRIST_DETECT_BLOCK_IDX is given in section 4.1.6.4.    
+Once LT config file is written into the Watch from LT Logging View of the MultiView, the user can disconnect from the WT, to do further logging tests. On connecting a Watch to AWT, it detects if LT application is active. User should accept to switch Watch to normal mode to continue using the AWT. The LT config files (both ADI_DCB_GENERAL_BLOCK_IDX and USER_CONFIG.LOG) get deleted when the Watch switches to the normal mode. Switching to normal mode, from LT mode fails, if LT logging is in progress. Watch needs to be taken off the wrist, to stop LT logging. If even after removing the Watch, LT logging continues, this can happen if LT tuning is not proper(mode 0/1) – user can disable LT app from the Watch display. From LOW_TOUCH_LOGGING page in Display and within that the LT APP sub-page, press select button to disable the LT Application. After this connect Watch to AWT and accept to switch to Normal mode. If there is ADI_DCB_LT_APP_LCFG_BLOCK_IDX present, user is prompted whether to delete this DCB or not. More details on ADI_DCB_LT_APP_LCFG_BLOCK_IDX is given in section 4.1.6.5.    
 
-#### &emsp;4.1.6.2 Wrist on/off detection   
+#### &emsp;4.1.6.2 Wrist on/off detection in Mode 0 
 
 The on or off wrist event detection on watch works on the principle of capacitive sensing. When the watch is placed on the skin, the capacitance value goes low, and goes high when it is taken off from the skin. For objects like table, books, mouse pad, metal, wood (except for objects like static shield bags/covers) etc., there will be slight incremental change in the capacitance value, but it is considerably less compared to that of change coming from human skin. Based on this change, firmware will detect whether the watch is on wrist or not. To avoid interpreting the spurious capacitive signals during the watch on/off wrist event, time limits have been put to filter out such signals. The watch must be placed on wrist for at least 5 seconds to consider it as valid watch-on-wrist event. Similarly watch must be placed off the wrist for at least 3 seconds to consider it as valid watch-off-wrist event.   
 
@@ -458,11 +477,12 @@ Error conditions during the start or stop of the low touch logging will be indic
 
 #### &emsp;4.1.6.3 LT app in bootup sequence   
 
-While booting up, the firmware checks whether the config file is stored on the DCB/NAND flash. If the config file is found, then the watch will configure itself in low touch mode, else it continues with normal mode.  
+While booting up, even if the LT config file is stored on the DCB/NAND flash,, it continues with normal mode, until low touch mode is enabled. 
+When Watch is turned ON and if the config files are present, then the Low Touch application can be launched by enabling the LT app. This is by pressing the SEL button, from LT app sub-page of the LOW_TOUCH_LOGGING page in the Watch display. By default, Mode 2 gets selected if there is no lt_app_lcfg DCB. Current trigger mode can be viewed from LOW_TOUCH_LOGGING page and LT MODE sub-page. Before the LT app is enabled, the LT mode shown would be “INVALID”. On enabling LT app, the LT mode would become either Mode 2(default) or if there is lt_app_lcfg DCB, based on the Mode set in that.
 
 Once watch configures in low touch mode, the firmware will start logging the sensor streams mentioned in the config file once the watch-on-wrist event is detected.  
 
-#### &emsp;4.1.6.4 LT Application Tuning  
+#### &emsp;4.1.6.4 LT Application Tuning for Mode 0
 
 The wrist detection is based on capacitance change that is detected by the touch sensor, at watch bottom and connected to AD7156. There would a change in capacitance, when watch is placed on wrist from where it was kept initially – another surface like air or a table. This difference in capacitance is not a fixed value and varies between person to person and even from one watch to another. To improve the accuracy for wrist detection and thus to improve the LT application, the latter works with a default firmware lcfg, which is reconfigurable.   
 
@@ -473,10 +493,13 @@ Current lcfg parameters for LT Application is captured in table below:
 | 0 | LT_APP_LCFG_ONWR_TIME | 5 sec | Time for the watch to be kept On Wrist to start the LT logging |       
 | 1 | LT_APP_LCFG_OFFWR_TIME | 3 sec | Time for the watch to be taken Off Wrist to stop the LT logging |   
 | 2 | LT_APP_LCFG_AIR_CAP_VAL | 1380 uF | Capacitance value sensed by bottom touch sensor when watch is placed on Air |     
-| 3 | LT_APP_LCFG_SKIN_CAP_VAL | 1340 uF | Capacitance value sensed by bottom touch sensor when watch is placed on Skin |    
+| 3 | LT_APP_LCFG_SKIN_CAP_VAL | 1340 uF | Capacitance value sensed by bottom touch sensor when watch is placed on Skin |  
+| 4 | LT_APP_LCFG_TRIGGER_METHOD | 2 | Trigger mode selection either of Mode0/1/2
+0000-> LT_APP_CAPSENSE_TUNED_TRIGGER 0001-> LT_APP_CAPSENSE_DISPLAY_TRIGGER 0002 -> LT_APP_BUTTON_TRIGGER
+0003-> LT_APP_TRIGGER_INVALID|    
 
 
-Firmware provides support to change the default firmware lcfg or write this to DCB as ADI_DCB_WRIST_DETECT_BLOCK_IDX. Following the instructions from AWT, LT Application can be tuned to make it work consistently and accurately for that person from that Watch. If tuning has been done to modify the default lcfg, it would be lost after a Watch reset. Adding the LT application lcfg into the DCB, would retain it even after a Watch reset. Having a DCB configuration would override the default firmware lcfg.   
+Firmware provides support to change the default firmware lcfg or write this to DCB as ADI_DCB_LT_APP_LCFG_BLOCK_IDX. Following the instructions from AWT, LT Application can be tuned to make it work consistently and accurately for that person from that Watch. If tuning has been done to modify the default lcfg, it would be lost after a Watch reset. Adding the LT application lcfg into the DCB, would retain it even after a Watch reset. Having a DCB configuration would override the default firmware lcfg.   
 
 To use the LT Tuning View from the AWT, the user needs to know what is the air capacitance and skin capacitance which needs to be configured. For this, the user needs to connect Watch with AWT via BLE, go to MultiView, select the Low touch logging icon, enter the Tuning View and follow the instructions there. From Tuning view, when Read button against the Current capacitance box is pressed, it reads the LT capacitance. Note down the air capacitance by placing the Watch face in air, without touching bottom touch sensors and then press the read button next to Current Capacitance box, to get the reading for the air capacitance. And similarly, skin capacitance by placing the Watch bottom touch sensor on the wrist with straps tightened. It is suggested to enter the minimum value seen, of some 10 trials for the air capacitance and maximum value seen, of 10 trials for the skin capacitance. These values can be entered from the LT Tuning view of AWT, to fine tune the LT application to make on wrist and off wrist reliable.   
    
@@ -540,7 +563,59 @@ The pedometer algorithm processes the data from the accelerometer and determines
 ### 5.3 Signal Quality Index (SQI) algorithm      
 PPG signals collected via wearable devices are prone to noise sources and other artefacts that negatively impact the measurement accuracy of the sensor. The Signal Quality Index (SQI) algorithm gives a score (index) for each time window/segment of PPG data in order to determine if it is of a sufficiently high quality to be useful for other vital sign extraction or clinical diagnostic algorithms estimate of the heart rate. The SQI feature is supported for PPG signal frequencies ranging from 25-100Hz. The SQI score is a floating-point value between 0(poor signal quality) and 1(excellent quality). The WT has option to display the SQI in all use-case views. The SQI can be calculated on any of the Green, Red, IR or Blue LEDs present on watch.   
 
-### 5.4 ECG Heart Rate algorithm     
+### 5.4 AGC
+
+#### &emsp;5.4.1 Static AGC
+Static AGC decides the initial power settings of ADPD (Loop1 settings). ADPD samples are collected and processed to set the initial current and TIA gain based on 70% FSR at a fixed pulse count. Static AGC calibration can be enabled for any of the Green, Red, IR or Blue LEDs present on watch. Re-calibration can also be enabled at run time. 
+
+![Figure 10: Static AGC Flow Chart](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure10.StaticAGCFlowchart.png)     
+_Figure 10: Static AGC Flow Chart_  
+
+In Logging, AGC App stream is available to capture the static AGC settings.
+![Figure 11: AGC Settings](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure11.AGCSettings.png)     
+_Figure 11: AGC Settings_ 
+
+#### &emsp;5.4.2 Dynamic AGC
+After Loop1/Static AGC, dynamic AGC is used to monitor the ADPD signal quality and accelerometer activity at run time to optimize the ADPD power settings (Loop2 settings). During dynamic AGC, current, pulse, and sample rate are adjusted based on the signal quality. Dynamic AGC can be enabled only for green LED for HRM application. In logging, AGC App stream is available to capture the dynamic AGC settings.
+
+![Figure 12: Dynamic AGC Flow Chart](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure12.DynamicAGCFlowchart.png)     
+_Figure 12: Dynamic AGC Flow Chart_
+
+AGC App stream Logging format for Static/Dynamic AGC
+The AGC Stream with the following contents for debugging purpose.
+
+| Field | Description |  
+|:---|:---|
+| TS | Time stamp during the AGC power changes|
+| Mts0 | SQI signal quality value. Divide by 1024 to get actual value. Higher the value, better the signal quality. Default initial value is 0xFFFF |
+| Mts1 | Reserved |
+| Mts2 | Reserved |
+| Mts3 | Reserved |
+| Mts4 | Reserved |
+| Mts5 | Reserved |
+| Setting0 | AGC state indication:
+  AGCLOG_START = 1 
+  AGCLOG_STOP_NORMAL = 2
+  AGCLOG_STOP_MOTION = 3
+  AGCLOG_ADC_SATURATION = 4
+  AGCLOG_AFE_SATURATION = 5
+  AGCLOG_LOOP1 = 6
+  AGCLOG_STATIC_AGC_FIRST_CAL = 7
+  AGCLOG_STATIC_AGC_RECAL = 8 |
+| Setting1 | LED Current register value for LED_POW12 LED.  (Register 0x0105 + slot) |
+| Setting2 | LED Current register value for LED_POW34 LED.  (Register 0x0106 + slot) |
+| Setting3 | LED pulse setting Register value (Register 0x0107 + slot) |
+| Setting4 | AFE gain setting register value (Register 0x0104 + slot) |
+| Setting5 | Sampling rate (In Hz) |
+| Setting6 | Reserved |
+| Setting7 | Number of discarded samples during power changed |
+| Setting8 | Reserved |
+| Setting9 | To indicate power change in dynamic AGC, 
+0 - power not changed 
+0xEEEE- power changed |
+
+
+### 5.5 ECG Heart Rate algorithm     
 This algorithm measures heart rate from the ECG signal by detecting the QRS peak of the ECG signal. The algorithm is provided as a pre-built Cortex-M4 library along with header file. It is designed to work with ECG signal with ODR up to 200Hz.
   
 
