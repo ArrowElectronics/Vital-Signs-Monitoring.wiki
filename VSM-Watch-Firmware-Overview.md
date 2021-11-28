@@ -41,8 +41,8 @@
 &emsp;&emsp;&emsp;4.1.6.1 [LT Application Trigger Method](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4161-lt-application-trigger-method)  
 &emsp;&emsp;&emsp;4.1.6.2 [LT Config file creation](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4161-lt-config-file-creation)        
 &emsp;&emsp;&emsp;4.1.6.3 [Wrist on/off detection in Mode 0](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4162-wrist-onoff-detection-in-mode-0)   
-&emsp;&emsp;&emsp;4.1.6.3 [LT app in bootup sequence](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4163-lt-app-in-bootup-sequence)    
-&emsp;&emsp;&emsp;4.1.6.4 [LT Application Tuning for Mode 0](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4164-lt-application-tuning-for-mode-0)      
+&emsp;&emsp;&emsp;4.1.6.4 [LT app in bootup sequence](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4163-lt-app-in-bootup-sequence)    
+&emsp;&emsp;&emsp;4.1.6.5 [LT Application Tuning for Mode 0](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#4164-lt-application-tuning-for-mode-0)      
 &emsp;&emsp;4.1.7 [System application](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#417-system-application)   	   
 &emsp;4.2 [Packet format](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#42-packet-format)      
    
@@ -52,7 +52,7 @@
 &emsp;5.3 [Signal Quality Index (SQI) algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-signal-quality-index-sqi-algorithm)  
 &emsp;5.4 [AGC](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-AGC)  
 &emsp;&emsp;5.4.1 [Static AGC](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-static-AGC)  
-&emsp;&emsp;5.4.1 [Dynamic AGC](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-dynamic-AGC)       
+&emsp;&emsp;5.4.2 [Dynamic AGC](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#53-dynamic-AGC)       
 &emsp;5.5 [ECG Heart Rate algorithm](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#54-ecg-heart-rate-algorithm)      
       
 6. [FAQs](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/wiki/VSM-Watch-Firmware-Overview#6-faqs)    
@@ -100,6 +100,7 @@ ADI VSM watch is a product designed to showcase the capabilities of the sensors 
 | FW	| Firmware |  
 | LCD	| Liquid Crystal Display |  
 | LCFG	| Library Configuration |  
+| LT	| Low Touch |  
 | M2M2	| Machine to Machine Version2 |  
 | NUS	| Nordic UART Service |  
 | OTA	| Over The Air |  
@@ -193,7 +194,7 @@ All applications have an M2M2 address and packets are dynamically routed between
 
 #### &emsp;&emsp;2.2.5.2 M2M2 Message Passing Implementation   	
 
-M2M2 provides two entities used to perform message passing.  
+M2M2 provides two entities used to perform message passing.    
 &emsp;1. Post Office - Provides message routing within a processor
 &emsp;&emsp;a. Messages are routed directly from one application to another   
 &emsp;&emsp;b. The message itself is not copied, a pointer is passed instead  
@@ -443,6 +444,7 @@ Low touch (LT) allows for a few unique features when using the watch. It essenti
 #### &emsp;4.1.6.1 LT Application Trigger Method
 
 There are three modes which defines the LT application trigger method:
+
 Mode 0: Tuning is required to be done by the user, capacitance sensing will trigger LT app. If the watch is on the user’s wrist, then logging starts – when it is off the wrist, the device will stop logging and then go to a lower power state. In this mode, the user needs to use the AWT/tool to set the lt_app_lcfg, to configure the tuning parameters, explained in LT Application Tuning for Mode 0 section.
 
 Mode 1: Tuning is not required, LT app is triggered from Watch display/m2m2 command, LT App is still based on capacitance sensing. In this mode, logging starts, once user enables LT app by pressing the SEL button, from LT app sub-page of the LOW_TOUCH_LOGGING page of the Watch display. Logging stops when the Watch is removed from the wrist. Once logging is done, the user can disable LT app by pressing the SEL button, from LT app sub-page of the LOW_TOUCH_LOGGING page of the Watch display.
@@ -465,7 +467,7 @@ Currently the config files supported from the AWT for LT application is for the 
 
 Once LT config file is written into the Watch from LT Logging View of the MultiView, the user can disconnect from the WT, to do further logging tests. On connecting a Watch to AWT, it detects if LT application is active. User should accept to switch Watch to normal mode to continue using the AWT. The LT config files (both ADI_DCB_GENERAL_BLOCK_IDX and USER_CONFIG.LOG) get deleted when the Watch switches to the normal mode. Switching to normal mode, from LT mode fails, if LT logging is in progress. Watch needs to be taken off the wrist, to stop LT logging. If even after removing the Watch, LT logging continues, this can happen if LT tuning is not proper(mode 0/1) – user can disable LT app from the Watch display. From LOW_TOUCH_LOGGING page in Display and within that the LT APP sub-page, press select button to disable the LT Application. After this connect Watch to AWT and accept to switch to Normal mode. If there is ADI_DCB_LT_APP_LCFG_BLOCK_IDX present, user is prompted whether to delete this DCB or not. More details on ADI_DCB_LT_APP_LCFG_BLOCK_IDX is given in section 4.1.6.5.    
 
-#### &emsp;4.1.6.2 Wrist on/off detection in Mode 0 
+#### &emsp;4.1.6.3 Wrist on/off detection in Mode 0 
 
 The on or off wrist event detection on watch works on the principle of capacitive sensing. When the watch is placed on the skin, the capacitance value goes low, and goes high when it is taken off from the skin. For objects like table, books, mouse pad, metal, wood (except for objects like static shield bags/covers) etc., there will be slight incremental change in the capacitance value, but it is considerably less compared to that of change coming from human skin. Based on this change, firmware will detect whether the watch is on wrist or not. To avoid interpreting the spurious capacitive signals during the watch on/off wrist event, time limits have been put to filter out such signals. The watch must be placed on wrist for at least 5 seconds to consider it as valid watch-on-wrist event. Similarly watch must be placed off the wrist for at least 3 seconds to consider it as valid watch-off-wrist event.   
 
@@ -475,14 +477,14 @@ Once the valid watch-off-wrist event is detected, firmware will send the command
 
 Error conditions during the start or stop of the low touch logging will be indicated on the Watch display. The error response will be sent to the tool if it is connected.   
 
-#### &emsp;4.1.6.3 LT app in bootup sequence   
+#### &emsp;4.1.6.4 LT app in bootup sequence   
 
 While booting up, even if the LT config file is stored on the DCB/NAND flash,, it continues with normal mode, until low touch mode is enabled. 
 When Watch is turned ON and if the config files are present, then the Low Touch application can be launched by enabling the LT app. This is by pressing the SEL button, from LT app sub-page of the LOW_TOUCH_LOGGING page in the Watch display. By default, Mode 2 gets selected if there is no lt_app_lcfg DCB. Current trigger mode can be viewed from LOW_TOUCH_LOGGING page and LT MODE sub-page. Before the LT app is enabled, the LT mode shown would be “INVALID”. On enabling LT app, the LT mode would become either Mode 2(default) or if there is lt_app_lcfg DCB, based on the Mode set in that.
 
 Once watch configures in low touch mode, the firmware will start logging the sensor streams mentioned in the config file once the watch-on-wrist event is detected.  
 
-#### &emsp;4.1.6.4 LT Application Tuning for Mode 0
+#### &emsp;4.1.6.5 LT Application Tuning for Mode 0
 
 The wrist detection is based on capacitance change that is detected by the touch sensor, at watch bottom and connected to AD7156. There would a change in capacitance, when watch is placed on wrist from where it was kept initially – another surface like air or a table. This difference in capacitance is not a fixed value and varies between person to person and even from one watch to another. To improve the accuracy for wrist detection and thus to improve the LT application, the latter works with a default firmware lcfg, which is reconfigurable.   
 
@@ -597,7 +599,7 @@ The AGC Stream with the following contents for debugging purpose.
 | Setting3 | LED pulse setting Register value (Register 0x0107 + slot) |
 | Setting4 | AFE gain setting register value (Register 0x0104 + slot) |
 | Setting5 | Sampling rate (In Hz) |
-| Setting6 | Reserved |
+| Setting6 | ADPD slot number (e.g., slotA-0, slotB-1, slotC-2 , slotD-3 ..) |
 | Setting7 | Number of discarded samples during power changed |
 | Setting8 | Reserved |
 | Setting9 | To indicate power change in dynamic AGC, 0 - power not changed 0xEEEE- power changed |  
