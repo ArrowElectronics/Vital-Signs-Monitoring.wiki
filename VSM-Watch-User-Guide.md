@@ -157,7 +157,8 @@ _Figure 9: Firmware Update Window in Wavetool_
 - Open the device manager and check the appropriate COM Port for the connected USB.(ex. It will show NRF Connect USB CDC ACM (COM6)).   
 - Open Wavetool Software.  
 - Click on Connect, then select Cable option.  
-- Select the appropriate COM port of the watch and connect.  
+- Select the appropriate COM port of the watch and connect.You can refer the device 
+manager to find the watch COM port.   
 
 ![F10](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure10USBCableconnectiontotheWatch.png)    
 _Figure 10: USB Cable connection to the Watch_     
@@ -597,7 +598,7 @@ The log folder can be opened from the open logs folder in settings window loggin
 
 &nbsp;  
 
-![FN38](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure23LoggingSettings.png)    
+![FN38](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/figure_38_logging_settings.png)    
 _Figure 38: Logging Settings_    
   
 &nbsp;  
@@ -663,7 +664,7 @@ Logging of data into the Nand flash can be enabled by modifying the settings in 
 - Open Settings -> Log -> Logging  
 &nbsp;  
 
-![FN45](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure30LoggingSettingsinMainwindow.png)    
+![FN45](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure_45_Logging_Settings_in_Main_window.png)    
 _Figure 45: Logging Settings in Main window_     
   
 &nbsp;  
