@@ -77,8 +77,6 @@ This device is provided for evaluation and development purposes only. It is not 
 
 ## 2. EVALUATION PLATFORM OVERVIEW
 ![Figure 1. Overview of ADI VSM Watch Platform](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/figure1.Overview_of_ADI_VSM_Watch_Platform.jpg)    
-_Figure 1. Overview of ADI VSM Watch Platform_  
-![Figure 1. Overview of ADI VSM Watch Platform](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure1.OverviewofADIVSMWatchPlatform.png)    
 _Figure 1. Overview of ADI VSM Watch Platform_    
 
 ![Figure 2. VSM Watch Expanded View](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure2.VSMWatchExpandedView.png)    
