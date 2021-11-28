@@ -208,7 +208,7 @@ _Low Touch Page_
 ![Settings Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W7SettingsPage.png)    
 _Settings Page_   
 
-![About Pa](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W3AboutPage.png)    
+![About Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W3AboutPage.png)    
 _About Page_    
 
 
