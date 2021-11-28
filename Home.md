@@ -209,7 +209,7 @@ _Low Touch Page_
 _Settings Page_   
 
 ![About Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W3AboutPage.png)    
-_About Page_    
+_About Pag_    
 
 
 ### **3.7 SOFTWARE TOOLS**  
