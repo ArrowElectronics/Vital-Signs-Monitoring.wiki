@@ -187,7 +187,10 @@ _Table 3. Button Usage in Bootloader_
 ![Starting Up](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W1StartingUp.png)    
 _Starting Up_    
 
-![Restart from any Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/power_on_screen.png)    
+![Power on](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/power_on_screen.png)    
+_Power on_     
+
+![Restart from any Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Restart_screen.png)    
 _Restart from any Page_     
 
 ![Firmware Upgrade Page](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/W3FirmwareUpgrade.png)    
