@@ -83,8 +83,6 @@ _Figure 1. Overview of ADI VSM Watch Platform_
 _Figure 2. VSM Watch Expanded View_    
 
 ![Figure 3. Connections and Buttons – Top of Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/figure3.Connectins_and_Buttons_–_Top_of_Watch.png)    
-_Figure 3. Connections and Buttons – Top of Watch_
-![Figure 3. Connections and Buttons – Top of Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure3.ConnectionsandButtons%E2%80%93TopofWatch.png)    
 _Figure 3. Connections and Buttons – Top of Watch_    
 
 ![Figure 4. Connections and Buttons – Bottom of Watch](https://github.com/ArrowElectronics/Vital-Signs-Monitoring/blob/main/Wiki/Images/Figure4.ConnectionsandButtons%E2%80%93BottomofWatch.png)    
